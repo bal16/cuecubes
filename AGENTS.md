@@ -184,31 +184,88 @@ the framework-mandated route files below.
 
 ## Data conventions
 
-- Algorithms live in `src/data/algorithms.ts` (or per-category JSON modules):
-  `id` (slug, e.g. `oll-21`, `pll-aa`), `name`, `category`, `alg`,
-  `setupAlg?`, `recognition`, `fingertricks?`, `mirrorOf?`, `order`.
-  Notation entries live in `src/data/notation.ts`.
+- Algorithms live in `src/features/algorithm-catalog/data/algorithms.ts`
+  (or per-category JSON modules in the same folder): `id` (slug, e.g.
+  `oll-21`, `pll-aa`), `name`, `category`, `alg`, `setupAlg?`,
+  `recognition`, `fingertricks?`, `mirrorOf?`, `order`.
+  Notation entries live in `src/features/notation/data/notation.ts`.
 - Every `alg`/`setupAlg` string **must** be validated in tests by parsing
   with `cubing/alg` (`new Alg(...)`). An invalid dataset entry fails the
   build — this test is the reason Vitest exists in MVP.
 - Notation follows WCA/SiGN. Explanatory copy (recognition tips,
   fingertricks) is original writing, not scraped text.
 
-## Repo layout (target)
+## Folder structure (feature-based)
+
+Adapted from [bulletproof-react](https://github.com/alan2207/bulletproof-react)
+to TanStack Start: most code lives in `src/features/<feature>/`, and route
+files stay **thin** — they only declare the route and render a screen
+component imported from a feature. Create directories only when a task
+needs them; do not pre-scaffold empties or unused subfolders.
 
 ```
 src/
-  routes/            # TanStack file-based routes
-  components/
-    cube/            # CubeViewer wrapper (only place touching cubing.js)
-    ui/              # shadcn/ui components (generated; wrap, don't fork)
-  data/              # algorithms.ts, notation.ts (+ *.test.ts validators)
-  i18n/              # message catalogs; en is the source locale
-  lib/               # pure helpers, storage (note: cn comes from the `cn` package)
-docs/                # research + specs (source of truth, see top)
+  routes/                  # THIN TanStack route files only (see below)
+  features/                # feature modules; each owns its screens & logic
+    algorithm-catalog/     #   screens/, components/, hooks/, data/, types/, utils/, stores/, api/
+    notation/              #   screens/, components/, data/, ...
+    trainer/               #   (Phase 2)
+    favorites/             #   (Phase 2)
+    home/                  #   screens/HomeScreen.tsx
+  components/              # shared components used by 2+ features
+    cube/                  #   CubeViewer wrapper (only place touching cubing.js)
+    ui/                    #   shadcn/ui components (generated; wrap, don't fork)
+    layout/                #   shared layout (header/nav/footer shells)
+  hooks/                   # shared hooks used by 2+ features
+  lib/                     # preconfigured reusable helpers & storage
+                           #   (note: cn comes from the `cn` package)
+  types/                   # types shared across the whole app (rare)
+  config/                  # app-wide config & validated env access
+  i18n/                    # message catalogs; en is the source locale
+  testing/                 # test utilities, factories, mocks
+  router.tsx               # TanStack router setup (framework entry)
+docs/                      # research + specs (source of truth, see top)
 ```
 
-Create directories only when a task needs them; do not pre-scaffold empties.
+### Routes are thin
+
+A file in `src/routes/` contains only: `createFileRoute(...)` with route
+options (`loader`, `head`, `ssr`, validated search params) and
+`component: <Something>Screen` imported from a feature. No JSX markup, no
+state, no data logic in route files. `__root.tsx` is the framework-mandated
+exception (root document/head), and route files _may_ compose components
+from multiple features when a page genuinely combines them — composition
+only, never logic.
+
+### Inside a feature
+
+One folder per feature (`kebab-case`), containing only the subfolders it
+actually needs: `screens/` (one `<Name>Screen.tsx` per route-level page),
+`components/`, `hooks/`, `api/` (server functions & data fetching for the
+feature), `data/` (datasets + their `*.test.ts` validators), `types/`,
+`utils/`, `stores/` (feature-local state). Feature types and helpers stay
+inside the feature; promote code to shared folders only when a second
+feature needs it.
+
+### Dependency rules (unidirectional)
+
+Code flows one way: **shared → features → routes**. Enforced by review
+(and by lint rules when tooling supports them):
+
+- Shared folders (`components/`, `hooks/`, `lib/`, `types/`, `config/`,
+  `i18n/`) never import from `features/` or `routes/`.
+- A feature may import shared folders and **its own** files only — never a
+  sibling feature (`features/notation` must not import from
+  `features/algorithm-catalog`). If two features need the same thing,
+  promote it to shared instead of importing across.
+- Features never import from `routes/` or `router.tsx`.
+- Route files may import features (their screens) and shared folders.
+- **No barrel files** (`index.ts` re-exports): import the exact file
+  (`@/features/notation/screens/NotationScreen`) so Vite tree-shaking and
+  bundle splitting stay predictable. Generated/framework files such as
+  `routeTree.gen.ts` are the only exception.
+- Global stores live in `src/stores/` only when state is truly app-wide;
+  anything feature-specific stays in that feature's `stores/`.
 
 ## Git conventions
 
@@ -227,6 +284,7 @@ Create directories only when a task needs them; do not pre-scaffold empties.
 - [ ] `experimental*` cubing APIs touched only inside `CubeViewer`
 - [ ] No new hardcoded UI strings (i18n catalog used)
 - [ ] All new names follow the Naming conventions section
+- [ ] New code sits in the right feature/shared folder; routes stay thin; no cross-feature or barrel imports
 - [ ] Quality gate green: `oxlint`, `oxfmt --check`, `typecheck`, `vitest run`
 - [ ] Dataset changes accompanied by passing Alg-validation tests
 - [ ] Commit(s) small, Conventional, English
