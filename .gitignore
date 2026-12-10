@@ -5,27 +5,35 @@ node_modules/
 
 # build output
 dist/
+dist-ssr/
 build/
 .tanstack/
 .output/
+.nitro/
+.wrangler/
+.vinxi/
 .vercel/
 .netlify/
+__unconfig*
 
-# bun
+# bun (bun.lock itself IS committed; only the old binary lockfile is not)
 bun.lockb
 
 # env & secrets
 .env
 .env.*
 !.env.example
+*.local
 
 # logs & caches
 *.log
 .cache/
 .turbo/
+todos.json
 
 # editor / OS
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea/
 .DS_Store
