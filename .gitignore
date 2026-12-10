@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# build output
+dist/
+build/
+.tanstack/
+.output/
+.vercel/
+.netlify/
+
+# bun
+bun.lockb
+
+# env & secrets
+.env
+.env.*
+!.env.example
+
+# logs & caches
+*.log
+.cache/
+.turbo/
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
