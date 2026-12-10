@@ -1,6 +1,8 @@
 # CueCubes MVP — Design Doc
 
-Date: 2026-12-11 · Status: awaiting user approval before implementation
+Date: 2026-12-11 · Status: foundation scaffolded at the user's direction;
+MVP implementation (Phase 0 spike onward) still awaiting user approval of
+this doc. Last updated: 2026-12-11.
 
 ## Intent & why
 
@@ -10,6 +12,32 @@ layer/slice/wide moves and cannot show the back or bottom faces.
 The user chose two MVP foci at once: **(1) an OLL/PLL catalog** and
 **(4) basic notation learning** — notation as the beginner entry point,
 the catalog as the main content.
+
+## Current state (2026-12-11)
+
+Done — foundation only, no MVP features yet:
+
+- Git repo initialized (branch `main`, small Conventional Commits);
+  research doc, this design doc, and `AGENTS.md` are the source of truth.
+- Minimal TanStack Start scaffold with Bun: `@tanstack/react-start` 1.170.1,
+  `@tanstack/react-router` 1.171.0, React 19, Vite 8, TypeScript strict,
+  `@/` path alias. The app builds and serves a placeholder home page.
+- Toolchain per `AGENTS.md`: oxlint, oxfmt, Vitest (one smoke test),
+  `bun run typecheck` (`bun check --no-script`); the full quality gate
+  (format check + lint + typecheck + tests) is green.
+- Tailwind CSS v4 via `@tailwindcss/vite`; shadcn/ui initialized with
+  **Base UI** primitives (`components.json`: style `base-nova`, neutral
+  base color, CSS variables) — one generated component so far (`Button`
+  in `src/components/ui/`). Icons are **Phosphor** (`@phosphor-icons/react`,
+  `iconLibrary: "phosphor"`); Lucide was migrated away and removed.
+- Feature-based folder structure per `AGENTS.md`: thin files in
+  `src/routes/` that only import a screen component from `src/features/`
+  (the home route already follows this: `features/home/screens/HomeScreen.tsx`).
+
+Not yet built (the MVP below): the `cubing` dependency and `CubeViewer`
+(the Phase 0 spike has not run), all datasets (OLL/PLL/notation), every
+page beyond the placeholder home, the i18n message catalog, and
+localStorage favorites.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -63,9 +91,11 @@ Anti-goals (the MVP has failed if any of these happen):
 4. 2D SVG only — used solely for list thumbnails, not as the main viewer.
 
 User decisions: framework **TanStack Start**, MVP focus **OLL/PLL catalog +
-notation**.
-Development conventions — **Bun + Tailwind/shadcn + Vitest/oxlint/oxfmt/
-`bun check`**, everything in English and i18n-ready — are governed by
+notation**; UI primitives from **Base UI** (via shadcn), icons from
+**Phosphor** (not Lucide).
+Development conventions — **Bun + Tailwind CSS v4 + shadcn/ui (Base UI) +
+Phosphor + Vitest/oxlint/oxfmt/`bun check`**, everything in English and
+i18n-ready, feature-based folders with thin routes — are governed by
 `AGENTS.md` (repo root). Agent responses to the user are in Indonesian;
 all repository documents and code are in English.
 
@@ -73,8 +103,17 @@ all repository documents and code are in English.
 
 ### Stack
 
-- TanStack Start (`@tanstack/react-start` 1.170.1 at research time) +
-  TanStack Router file-based routes, TypeScript.
+- TanStack Start (`@tanstack/react-start` 1.170.1) + TanStack Router
+  1.171.0 file-based routes, TypeScript (strict), React 19, Vite 8 —
+  scaffolded and building (see Current state).
+- Tailwind CSS v4 through `@tailwindcss/vite` (plugin order in
+  `vite.config.ts`: `tanstackStart()`, `tailwindcss()`, `viteReact()`);
+  shadcn/ui with Base UI primitives only (no Radix), Phosphor icons only,
+  `cn` imported from the `cn` package in generated components.
+- Folder structure and thin-route rule per `AGENTS.md`: route files in
+  `src/routes/` only declare the route (with route options) and render a
+  feature screen component; screens and feature logic live in
+  `src/features/<feature>/`.
 - `cubing` pinned (e.g. `0.66.1`) and imported client-only:
   - Catalog & notation routes: SSR for SEO/text content; viewer loaded
     client-only.
@@ -82,16 +121,20 @@ all repository documents and code are in English.
     the route, or the `CubeViewer` component with `ssr: 'data-only'` +
     dynamic import — chosen in the Phase 0 spike based on actual
     hydration behavior.
-- Single `CubeViewer` wrapper (React): creates/mounts `<twisty-player>`
+- Single shared `CubeViewer` wrapper (React) at
+  `src/components/cube/CubeViewer.tsx` (shared because notation, catalog,
+  and the detail playground all use it): creates/mounts `<twisty-player>`
   via ref/effect, exposes a limited prop surface (`alg`, `setupAlg`,
   `stickering`, `visualization`, `backView`, `speed`, `onCurrentMove`),
   and wraps all `experimental*` access in one file. TSX custom intrinsic
-  elements are used only inside this wrapper.
+  elements are used only inside this wrapper. Not built yet — the
+  Phase 0 spike creates it.
 
 ### Pages & routes (MVP)
 
 - `/` — home learning path: start from Notation → PLL → OLL; an
-  "algorithm of the day" card; favorites access.
+  "algorithm of the day" card; favorites access. (Currently only a
+  placeholder `HomeScreen` exists; the learning path is not built.)
 - `/notation` and `/notation/$move` — move list + looping detail
   (minimal control panel, hint-facelets none), explanations, and a
   "see it in an algorithm" button linking to the mini-playground on
@@ -113,11 +156,12 @@ shuffled `setupAlg` + stickering as questions.)
 
 ### Data
 
-- `src/data/algorithms.ts` (or per-category JSON): 57 OLL + 21 PLL with
-  fields `id,name,category,alg,setupAlg?,recognition,fingertricks?,mirrorOf?,order`.
+- `src/features/algorithm-catalog/data/algorithms.ts` (or per-category
+  JSON modules in the same folder): 57 OLL + 21 PLL with fields
+  `id,name,category,alg,setupAlg?,recognition,fingertricks?,mirrorOf?,order`.
   `setupAlg` is optional; when empty the detail uses `setup-anchor=end` only.
-- `src/data/notation.ts`: basic + wide/slice/rotation moves: English
-  name, meaning, single-move alg, combined examples.
+- `src/features/notation/data/notation.ts`: basic + wide/slice/rotation
+  moves: English name, meaning, single-move alg, combined examples.
 - Every `alg` is validated at build/test time with the `cubing/alg`
   parser (`new Alg(...)`) — an invalid dataset entry fails the test build.
 - Notation source: Speedsolving wiki standard (notation facts);
@@ -151,8 +195,13 @@ only) and self-generated 2D SVG thumbnails.
 ## Remaining builder decisions
 
 - How 2D thumbnails are generated (reuse player visualization vs.
-  render SVG), decided by the spike,
+  render SVG), decided by the spike.
 - Hosting strategy (fully static vs. Start server) per deployment target.
-- Tooling setup follows `AGENTS.md` exactly (Bun, oxlint/oxfmt,
-  `bun check --no-script`, Vitest, Tailwind + shadcn/ui); verify library
-  APIs via Context7 during setup.
+- The detail-route SSR strategy (`ssr: false` vs. `ssr: 'data-only'`),
+  decided by the spike's hydration behavior.
+- i18n catalog implementation, chosen when the first real UI strings
+  land (source locale `en`; no library is installed for this yet).
+
+Tooling is already settled and installed per `AGENTS.md` (Bun, oxlint/
+oxfmt, `bun check --no-script`, Vitest, Tailwind v4, shadcn/Base UI,
+Phosphor); verify library APIs via Context7 before using them.
