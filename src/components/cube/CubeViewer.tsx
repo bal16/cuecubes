@@ -80,6 +80,9 @@ export function CubeViewer({
         alg,
         controlPanel: showControls ? "bottom-row" : "none",
         background: "none",
+        // Floating ghost facelets clutter the view (spike finding);
+        // use backView instead when the back face matters.
+        hintFacelets: "none",
       };
       if (setupAlg !== undefined) config.experimentalSetupAlg = setupAlg;
       if (setupAnchor !== undefined) {
@@ -132,5 +135,11 @@ export function CubeViewer({
     }
   }, [speed]);
 
-  return <div ref={hostRef} className={className} />;
+  // Note: plain string join, not cn() — tailwind-merge would drop the
+  // arbitrary-variant sizing classes as conflicts with the caller's
+  // own w-/h- utilities.
+  const hostClassName = "[&>twisty-player]:block [&>twisty-player]:h-full [&>twisty-player]:w-full";
+  return (
+    <div ref={hostRef} className={className ? `${hostClassName} ${className}` : hostClassName} />
+  );
 }
