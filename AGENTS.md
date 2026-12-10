@@ -25,18 +25,18 @@ with either document, stop and ask instead of improvising.
 
 ## Stack (pinned decisions)
 
-| Concern | Choice | Notes |
-|---|---|---|
-| Runtime & package manager | **Bun** only | No npm/pnpm/yarn. Commit `bun.lock`; never edit it by hand. |
-| Framework | TanStack Start + TanStack Router (file-based routes), TypeScript | SSR for catalog/text routes; cube routes are client-only (see SSR rules). |
-| 3D cube | `cubing` npm **0.66.1** (pin exact) | License `MPL-2.0 OR GPL-3.0-or-later` — rely on MPL-2.0 only. Pre-1.0: treat all `experimental*` APIs as unstable. |
-| Styling / UI | Tailwind CSS + shadcn/ui | shadcn components live in `src/components/ui/`; prefer wrapping over editing generated components. |
-| Unit tests | Vitest | Dataset validation tests are mandatory (see Data). |
-| Lint | oxlint | Config: `.oxlintrc.json` (created via `bunx oxlint --init` at setup). |
-| Format | oxfmt | Config: `.oxfmtrc.json` (created via `bunx oxfmt --init` at setup). |
-| Typecheck | Bun native: `bun check --no-script` | Reads the same `tsconfig.json` as `tsc`. See the `check`-script trap below. |
-| Language | All English, i18n-ready | Code, comments, commits, **all repository docs**, and the source locale (`en`). No hardcoded user-visible strings in components — use the message catalog (see i18n). |
-| Agent responses | Indonesian | Reply to the user in Bahasa Indonesia. Repository artifacts (docs, code, commits) stay in English regardless. |
+| Concern                   | Choice                                                           | Notes                                                                                                                                                                 |
+| ------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime & package manager | **Bun** only                                                     | No npm/pnpm/yarn. Commit `bun.lock`; never edit it by hand.                                                                                                           |
+| Framework                 | TanStack Start + TanStack Router (file-based routes), TypeScript | SSR for catalog/text routes; cube routes are client-only (see SSR rules).                                                                                             |
+| 3D cube                   | `cubing` npm **0.66.1** (pin exact)                              | License `MPL-2.0 OR GPL-3.0-or-later` — rely on MPL-2.0 only. Pre-1.0: treat all `experimental*` APIs as unstable.                                                    |
+| Styling / UI              | Tailwind CSS + shadcn/ui                                         | shadcn components live in `src/components/ui/`; prefer wrapping over editing generated components.                                                                    |
+| Unit tests                | Vitest                                                           | Dataset validation tests are mandatory (see Data).                                                                                                                    |
+| Lint                      | oxlint                                                           | Config: `.oxlintrc.json` (created via `bunx oxlint --init` at setup).                                                                                                 |
+| Format                    | oxfmt                                                            | Config: `.oxfmtrc.json` (created via `bunx oxfmt --init` at setup).                                                                                                   |
+| Typecheck                 | Bun native: `bun check --no-script`                              | Reads the same `tsconfig.json` as `tsc`. See the `check`-script trap below.                                                                                           |
+| Language                  | All English, i18n-ready                                          | Code, comments, commits, **all repository docs**, and the source locale (`en`). No hardcoded user-visible strings in components — use the message catalog (see i18n). |
+| Agent responses           | Indonesian                                                       | Reply to the user in Bahasa Indonesia. Repository artifacts (docs, code, commits) stay in English regardless.                                                         |
 
 **Forbidden fallback tooling:** ESLint, Prettier, Biome, Jest. If a tool is
 missing, add the chosen one above; do not substitute.
@@ -82,7 +82,7 @@ skip tests, or add `@ts-ignore`/`as any` to get green.
 - TypeScript everywhere; strict mode on. No `any`, no `@ts-ignore` without a
   comment explaining why and a tracking issue/follow-up.
 - English identifiers, comments, commit messages, and **all docs in this
-  repo** (filenames included). Comments explain *why*, not *what*; keep
+  repo** (filenames included). Comments explain _why_, not _what_; keep
   them short. Chat replies to the user are in Bahasa Indonesia; that rule
   never changes the language of anything committed to the repo.
 - Small focused modules. Pure logic (dataset validation, Alg parsing helpers,
@@ -102,37 +102,37 @@ Names are English, descriptive, and never abbreviated cryptically
 `strUserName`); no underscores inside identifiers except in constants and
 the framework-mandated route files below.
 
-| Thing | Convention | Examples |
-| --- | --- | --- |
-| Variables & parameters | `camelCase` | `setupAlg`, `currentMove`, `speed` |
-| Boolean variables | `is` / `has` / `can` / `should` / `must` prefix | `isMastered`, `hasSetupAlg`, `canStepForward` |
-| Functions & methods | `camelCase`, verb-first | `parseAlgorithm()`, `validateNotation()`, `formatSpeed()` |
-| Event handler functions | `handle` + event | `handlePlayClick`, `handleSpeedChange` |
-| Event handler props (callbacks) | `on` + event | `onPlay`, `onCurrentMove`, `onSpeedChange` |
-| Hooks | `camelCase` starting with `use` | `useFavorites`, `usePlaybackSpeed` |
-| React components | `PascalCase` nouns | `CubeViewer`, `AlgorithmCard`, `NotationGrid` |
-| Component props types | Component name + `Props` | `CubeViewerProps`, `AlgorithmCardProps` |
-| Classes | `PascalCase` nouns, no `I` prefix | `AlgParser`, `FavoritesStore` (only when a class is truly needed) |
-| Types & interfaces | `PascalCase`, descriptive | `Algorithm`, `NotationMove`, `AlgorithmCategory` |
-| Generic type parameters | Single capital, semantic when clear | `T`, `TItem`, `TKey` (never `Type`, `Obj`) |
-| Constants (module-level, enum-like) | `UPPER_SNAKE_CASE` | `MAX_FAVORITES`, `STORAGE_KEYS`, `OLL_COUNT` |
-| Enum-like value sets | `const` object + union type (no TS `enum`) | `const Category = { Oll: "OLL", Pll: "PLL" } as const` |
-| Object keys that mirror constants | `UPPER_SNAKE_CASE` | `STORAGE_KEYS.FAVORITES` |
-| Environment variables | `UPPER_SNAKE_CASE`, `VITE_` prefix when exposed to client | `VITE_APP_TITLE` |
+| Thing                               | Convention                                                | Examples                                                          |
+| ----------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------- |
+| Variables & parameters              | `camelCase`                                               | `setupAlg`, `currentMove`, `speed`                                |
+| Boolean variables                   | `is` / `has` / `can` / `should` / `must` prefix           | `isMastered`, `hasSetupAlg`, `canStepForward`                     |
+| Functions & methods                 | `camelCase`, verb-first                                   | `parseAlgorithm()`, `validateNotation()`, `formatSpeed()`         |
+| Event handler functions             | `handle` + event                                          | `handlePlayClick`, `handleSpeedChange`                            |
+| Event handler props (callbacks)     | `on` + event                                              | `onPlay`, `onCurrentMove`, `onSpeedChange`                        |
+| Hooks                               | `camelCase` starting with `use`                           | `useFavorites`, `usePlaybackSpeed`                                |
+| React components                    | `PascalCase` nouns                                        | `CubeViewer`, `AlgorithmCard`, `NotationGrid`                     |
+| Component props types               | Component name + `Props`                                  | `CubeViewerProps`, `AlgorithmCardProps`                           |
+| Classes                             | `PascalCase` nouns, no `I` prefix                         | `AlgParser`, `FavoritesStore` (only when a class is truly needed) |
+| Types & interfaces                  | `PascalCase`, descriptive                                 | `Algorithm`, `NotationMove`, `AlgorithmCategory`                  |
+| Generic type parameters             | Single capital, semantic when clear                       | `T`, `TItem`, `TKey` (never `Type`, `Obj`)                        |
+| Constants (module-level, enum-like) | `UPPER_SNAKE_CASE`                                        | `MAX_FAVORITES`, `STORAGE_KEYS`, `OLL_COUNT`                      |
+| Enum-like value sets                | `const` object + union type (no TS `enum`)                | `const Category = { Oll: "OLL", Pll: "PLL" } as const`            |
+| Object keys that mirror constants   | `UPPER_SNAKE_CASE`                                        | `STORAGE_KEYS.FAVORITES`                                          |
+| Environment variables               | `UPPER_SNAKE_CASE`, `VITE_` prefix when exposed to client | `VITE_APP_TITLE`                                                  |
 
 ### Files & directories
 
-| Thing | Convention | Examples |
-| --- | --- | --- |
-| Component files | `PascalCase.tsx`, filename = component name | `CubeViewer.tsx`, `AlgorithmCard.tsx` |
-| Hook files | `kebab-case.ts` starting with `use-` | `use-favorites.ts`, `use-playback-speed.ts` |
-| Utility / lib files | `kebab-case.ts` | `storage.ts`, `alg-validation.ts` |
-| Data files | `kebab-case.ts`, plural where collecting items | `algorithms.ts`, `notation.ts` |
-| Test files | Colocated: source name + `.test.ts(x)` | `alg-validation.test.ts` |
-| Route files (TanStack) | `kebab-case` segments; framework files stay literal | `routes/algorithms.$id.tsx`, `routes/notation.$move.tsx`, `__root.tsx`, `index.tsx` |
-| Other directories | `kebab-case` | `components/cube/`, `components/ui/`, `data/`, `i18n/`, `lib/` |
-| CSS files & CSS variables | `kebab-case` | `globals.css`, `--color-surface` |
-| Docs | `kebab-case.md` | `research-library-and-concept.md` |
+| Thing                     | Convention                                          | Examples                                                                            |
+| ------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Component files           | `PascalCase.tsx`, filename = component name         | `CubeViewer.tsx`, `AlgorithmCard.tsx`                                               |
+| Hook files                | `kebab-case.ts` starting with `use-`                | `use-favorites.ts`, `use-playback-speed.ts`                                         |
+| Utility / lib files       | `kebab-case.ts`                                     | `storage.ts`, `alg-validation.ts`                                                   |
+| Data files                | `kebab-case.ts`, plural where collecting items      | `algorithms.ts`, `notation.ts`                                                      |
+| Test files                | Colocated: source name + `.test.ts(x)`              | `alg-validation.test.ts`                                                            |
+| Route files (TanStack)    | `kebab-case` segments; framework files stay literal | `routes/algorithms.$id.tsx`, `routes/notation.$move.tsx`, `__root.tsx`, `index.tsx` |
+| Other directories         | `kebab-case`                                        | `components/cube/`, `components/ui/`, `data/`, `i18n/`, `lib/`                      |
+| CSS files & CSS variables | `kebab-case`                                        | `globals.css`, `--color-surface`                                                    |
+| Docs                      | `kebab-case.md`                                     | `research-library-and-concept.md`                                                   |
 
 ### Keys, values & misc
 

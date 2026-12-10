@@ -21,13 +21,13 @@ Sources: official docs <https://js.cubing.net/cubing/> and
 <https://js.cubing.net/cubing/twisty/>, GitHub `cubing/cubing.js`,
 `npm view cubing` (checked 2026-12-11).
 
-| Aspect | Fact |
-| --- | --- |
-| npm package | `cubing`, version `0.66.1` (pre-1.0) — **pin the version**; expect breaking changes in `experimental*` APIs |
-| License | `MPL-2.0 OR GPL-3.0-or-later` → rely on MPL-2.0 so closed/commercial use stays safe; do not mix in GPL code |
-| Size | ≈ 2.1 MB unpacked including Three.js `^0.170.0` — lazy-load per detail page, never in lists |
-| API shape | Web Component `<twisty-player>` (vanilla-friendly) plus modules `cubing/alg`, `cubing/scramble`, `cubing/twisty`, `cubing/bluetooth` |
-| v0 CDN | `https://cdn.cubing.net/v0/js/cubing/twisty` for prototyping; production should use npm + bundler |
+| Aspect      | Fact                                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| npm package | `cubing`, version `0.66.1` (pre-1.0) — **pin the version**; expect breaking changes in `experimental*` APIs                          |
+| License     | `MPL-2.0 OR GPL-3.0-or-later` → rely on MPL-2.0 so closed/commercial use stays safe; do not mix in GPL code                          |
+| Size        | ≈ 2.1 MB unpacked including Three.js `^0.170.0` — lazy-load per detail page, never in lists                                          |
+| API shape   | Web Component `<twisty-player>` (vanilla-friendly) plus modules `cubing/alg`, `cubing/scramble`, `cubing/twisty`, `cubing/bluetooth` |
+| v0 CDN      | `https://cdn.cubing.net/v0/js/cubing/twisty` for prototyping; production should use npm + bundler                                    |
 
 ### Relevant built-in features (no need to build them)
 
@@ -83,14 +83,14 @@ Minimal example (from the official docs):
 
 ## 3. Alternatives compared
 
-| Option | Pros | Cons | Verdict |
-| --- | --- | --- | --- |
-| **A. cubing.js TwistyPlayer** | Everything above; community standard; 2D+3D; scramble & bluetooth included | Pre-1.0, experimental APIs | **Choose for MVP** |
-| B. Three.js from scratch | Full control: lighting, arrows, colors, theme | Must build notation parser, kpuzzle, facelet mapping, layer/slice/wide/rotation animation — weeks of work and notation bugs | Later phase if A hits a wall |
-| C. Three.js + `cubing/kpuzzle` model | Custom renderer, puzzle logic still from cubing.js | Still a renderer investment; hooks into experimental cubing.js state | Middle path if branding requires it |
-| D. 2D SVG only | Lightweight, good for a 57-algorithm list | No orbit, no back/bottom views | Use **as list thumbnails**, not as the viewer |
-| E. `cubejs` (Kociemba solver) | Fast 3x3 solver | Not a visualization; only useful for a "solve my scramble" feature | Optional late feature |
-| F. Embed Twizzle/alg.cubing.net | Zero work | No branding/own data, broken UX | Reference/comparison only |
+| Option                               | Pros                                                                       | Cons                                                                                                                        | Verdict                                       |
+| ------------------------------------ | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| **A. cubing.js TwistyPlayer**        | Everything above; community standard; 2D+3D; scramble & bluetooth included | Pre-1.0, experimental APIs                                                                                                  | **Choose for MVP**                            |
+| B. Three.js from scratch             | Full control: lighting, arrows, colors, theme                              | Must build notation parser, kpuzzle, facelet mapping, layer/slice/wide/rotation animation — weeks of work and notation bugs | Later phase if A hits a wall                  |
+| C. Three.js + `cubing/kpuzzle` model | Custom renderer, puzzle logic still from cubing.js                         | Still a renderer investment; hooks into experimental cubing.js state                                                        | Middle path if branding requires it           |
+| D. 2D SVG only                       | Lightweight, good for a 57-algorithm list                                  | No orbit, no back/bottom views                                                                                              | Use **as list thumbnails**, not as the viewer |
+| E. `cubejs` (Kociemba solver)        | Fast 3x3 solver                                                            | Not a visualization; only useful for a "solve my scramble" feature                                                          | Optional late feature                         |
+| F. Embed Twizzle/alg.cubing.net      | Zero work                                                                  | No branding/own data, broken UX                                                                                             | Reference/comparison only                     |
 
 Competitors/references whose patterns are worth studying (not copying):
 Twizzle (successor to alg.cubing.net, built on cubing.js), AlgDB (now a
