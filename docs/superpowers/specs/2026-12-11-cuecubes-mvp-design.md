@@ -1,8 +1,7 @@
 # CueCubes MVP — Design Doc
 
-Date: 2026-12-11 · Status: foundation scaffolded at the user's direction;
-MVP implementation (Phase 0 spike onward) still awaiting user approval of
-this doc. Last updated: 2026-12-11.
+Date: 2026-12-11 · Status: APPROVED by the user on 2026-12-11; Phase 0
+spike in progress. Last updated: 2026-12-11.
 
 ## Intent & why
 
