@@ -34,7 +34,8 @@ Done — foundation only, no MVP features yet:
   `src/routes/` that only import a screen component from `src/features/`
   (the home route already follows this: `features/home/screens/HomeScreen.tsx`).
 
-Not yet built (the MVP below): the `cubing` dependency and `CubeViewer`
+Zustand is installed for client state (`zustand` 5.x), with no stores
+created yet. Not yet built (the MVP below): the `cubing` dependency and `CubeViewer`
 (the Phase 0 spike has not run), all datasets (OLL/PLL/notation), every
 page beyond the placeholder home, the i18n message catalog, and
 localStorage favorites.
@@ -114,6 +115,10 @@ all repository documents and code are in English.
   `src/routes/` only declare the route (with route options) and render a
   feature screen component; screens and feature logic live in
   `src/features/<feature>/`.
+- Client/UI state with **Zustand** (installed, no stores yet): favorites,
+  mastered flags, and playback/UI preferences only. Dataset/server data
+  never lives in a store. Persisted stores use Zustand `persist` with
+  versioned keys and migrations (see Local state).
 - `cubing` pinned (e.g. `0.66.1`) and imported client-only:
   - Catalog & notation routes: SSR for SEO/text content; viewer loaded
     client-only.
@@ -166,6 +171,15 @@ shuffled `setupAlg` + stickering as questions.)
   parser (`new Alg(...)`) — an invalid dataset entry fails the test build.
 - Notation source: Speedsolving wiki standard (notation facts);
   explanatory copy is written by us.
+- Datasets are **CMS/database-ready by design** (full rules in
+  `AGENTS.md` → Data conventions): domain objects are plain serializable
+  data with stable slug ids, id-based relations, an explicit `order`
+  field, and a per-dataset `DATASET_VERSION`; raw entries are validated
+  into domain types at the boundary. Screens/components never import raw
+  dataset modules — they call the feature's `api/` hooks over a
+  repository interface (`getById`/`list`/`search`, async-shaped from
+  day one). Swapping the local dataset for a CMS/DB client later changes
+  only the repository implementation, not components or types.
 
 ### Performance & accessibility
 
@@ -179,9 +193,13 @@ shuffled `setupAlg` + stickering as questions.)
 
 ### Local state
 
-- Versioned `localStorage` keys (`cuecubes:favorites:v1`,
-  `cuecubes:mastered:v1`) read only on the client (related routes use
-  `ssr: false`, or effects).
+- Zustand stores, one per feature (`src/features/<feature>/stores/`),
+  subscribed via selector functions (see `AGENTS.md` → State management).
+- Favorites/mastered persist through Zustand `persist` +
+  `createJSONStorage(() => localStorage)` with versioned names
+  (`cuecubes:favorites:v1`, `cuecubes:mastered:v1`), an explicit
+  `version`, and a `migrate` function for shape changes. Persisted
+  stores are client-only modules, never imported during SSR rendering.
 
 ## Phase 0 spike (before the full MVP, throwaway)
 

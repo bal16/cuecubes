@@ -31,6 +31,7 @@ with either document, stop and ask instead of improvising.
 | Framework                 | TanStack Start + TanStack Router (file-based routes), TypeScript | SSR for catalog/text routes; cube routes are client-only (see SSR rules).                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | 3D cube                   | `cubing` npm **0.66.1** (pin exact)                              | License `MPL-2.0 OR GPL-3.0-or-later` — rely on MPL-2.0 only. Pre-1.0: treat all `experimental*` APIs as unstable.                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Styling / UI              | Tailwind CSS v4 + shadcn/ui (Base UI primitives)                 | shadcn components live in `src/components/ui/`; prefer wrapping over editing generated components. Primitives come from `@base-ui/react` (config in `components.json`, `style: "base-nova"`); do not add Radix. Icons: Phosphor (`@phosphor-icons/react`, `iconLibrary: "phosphor"`) only — do not use Lucide or any other icon library. Prefer Phosphor's `weight` prop (`fill` / `duotone`) for transport and category emphasis; default weight is `regular`. Generated code imports `cn` from the `cn` package directly. |
+| Client state              | **Zustand**                                                      | Client/UI state only (favorites, mastered, playback/UI prefs). Dataset/server data never lives in Zustand — it comes through the data layer below.                                                                                                                                                                                                                                                                                                                                                                          |
 | Unit tests                | Vitest                                                           | Dataset validation tests are mandatory (see Data).                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Lint                      | oxlint                                                           | Config: `.oxlintrc.json` (created via `bunx oxlint --init` at setup).                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Format                    | oxfmt                                                            | Config: `.oxfmtrc.json` (created via `bunx oxfmt --init` at setup).                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
@@ -182,7 +183,33 @@ the framework-mandated route files below.
 - Catalog and text content should SSR for SEO/shareability.
 - `localStorage` access only in effects/handlers, never during render.
 
-## Data conventions
+## State management (Zustand)
+
+Zustand is the only client-state library. It holds **client/UI state
+only**: favorites, mastered flags, playback/UI preferences, ephemeral UI
+state. Dataset and server data never go into a store — they are read
+through the feature's data layer (`api/` hooks over a repository).
+
+- One store per feature in `src/features/<feature>/stores/<feature>-store.ts`
+  (exported hook `use<Feature>Store`, e.g. `useFavoritesStore`); a store in
+  `src/stores/` only when the state is truly app-wide. Split a growing
+  store into slices inside the same file instead of adding more stores.
+- Components subscribe with **selector functions**
+  (`useFavoritesStore((s) => s.favoriteIds)`), never the whole store, so
+  unrelated components do not re-render.
+- Persisted stores use Zustand's `persist` middleware with
+  `createJSONStorage(() => localStorage)`, a versioned `name`
+  (`cuecubes:<feature>:v<n>`, matching the localStorage key convention),
+  an explicit `version`, and a `migrate` function that narrows `unknown`
+  persisted state (no `any`). Bump `version` and write a migration for
+  every persisted shape change; never break existing user data silently.
+- Persisted stores are client-only modules: import them lazily from
+  client components/effects, never during SSR rendering (see SSR rules).
+  Stores must be safe to create on the server (default state only).
+- Store logic (actions/reducers of state transitions) stays pure and
+  unit-testable in Vitest without React.
+
+## Data conventions (CMS/database-ready datasets)
 
 - Algorithms live in `src/features/algorithm-catalog/data/algorithms.ts`
   (or per-category JSON modules in the same folder): `id` (slug, e.g.
@@ -194,6 +221,38 @@ the framework-mandated route files below.
   build — this test is the reason Vitest exists in MVP.
 - Notation follows WCA/SiGN. Explanatory copy (recognition tips,
   fingertricks) is original writing, not scraped text.
+
+### Dataset objects must be portable (local data today, CMS/DB tomorrow)
+
+Domain objects are designed as if they already came from a CMS or a
+database table — swapping the local dataset for an API/DB later changes
+only the repository implementation, never components or types:
+
+- **Plain serializable data only**: strings, numbers, booleans, `null`,
+  arrays, and nested plain objects. No class instances, functions,
+  `Date`, `Map`/`Set`, React components, or icon references in domain
+  types. Timestamps are ISO strings; absent values are `null`/omitted
+  optional fields, never `undefined` sentinels.
+- **Stable identity**: every entity has an `id` slug that never changes
+  (never an array index). Relations reference ids (`mirrorOf`,
+  `prerequisites: string[]`), never nested copies of other entities.
+- **Explicit ordering**: list order comes from the `order` field, never
+  from file/array position.
+- **Schema-versioned**: each dataset module exports its version
+  (`DATASET_VERSION`); a shape change bumps it and updates the schema
+  and tests in the same commit.
+- **Validated at the boundary**: raw dataset entries are parsed/validated
+  into domain types (schema check + `Alg` parse) before use; tests run
+  the same validation, so a future CMS/DB payload is checked identically.
+- **No UI concerns in data**: no Tailwind classes, colors, or layout
+  hints in domain objects. Presentation derives from fields such as
+  `category` in components.
+- **Repository pattern**: components and screens never import raw dataset
+  modules. They call the feature's `api/` hooks, which wrap a repository
+  interface (`getById`, `list`, `search` …) implemented today by the
+  local dataset and tomorrow by a CMS/DB client. Repository methods are
+  async-shaped (`Promise<…>`) from day one, even while data is local
+  and synchronous under the hood.
 
 ## Folder structure (feature-based)
 
