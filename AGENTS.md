@@ -95,6 +95,67 @@ skip tests, or add `@ts-ignore`/`as any` to get green.
   keyboard-operable playback controls, visible focus states, status never
   conveyed by color alone, and `prefers-reduced-motion` disables autoplay.
 
+## Naming conventions
+
+Names are English, descriptive, and never abbreviated cryptically
+(`algorithmId`, not `algID` / `a`). No Hungarian notation (`userName`, not
+`strUserName`); no underscores inside identifiers except in constants and
+the framework-mandated route files below.
+
+| Thing | Convention | Examples |
+| --- | --- | --- |
+| Variables & parameters | `camelCase` | `setupAlg`, `currentMove`, `speed` |
+| Boolean variables | `is` / `has` / `can` / `should` / `must` prefix | `isMastered`, `hasSetupAlg`, `canStepForward` |
+| Functions & methods | `camelCase`, verb-first | `parseAlgorithm()`, `validateNotation()`, `formatSpeed()` |
+| Event handler functions | `handle` + event | `handlePlayClick`, `handleSpeedChange` |
+| Event handler props (callbacks) | `on` + event | `onPlay`, `onCurrentMove`, `onSpeedChange` |
+| Hooks | `camelCase` starting with `use` | `useFavorites`, `usePlaybackSpeed` |
+| React components | `PascalCase` nouns | `CubeViewer`, `AlgorithmCard`, `NotationGrid` |
+| Component props types | Component name + `Props` | `CubeViewerProps`, `AlgorithmCardProps` |
+| Classes | `PascalCase` nouns, no `I` prefix | `AlgParser`, `FavoritesStore` (only when a class is truly needed) |
+| Types & interfaces | `PascalCase`, descriptive | `Algorithm`, `NotationMove`, `AlgorithmCategory` |
+| Generic type parameters | Single capital, semantic when clear | `T`, `TItem`, `TKey` (never `Type`, `Obj`) |
+| Constants (module-level, enum-like) | `UPPER_SNAKE_CASE` | `MAX_FAVORITES`, `STORAGE_KEYS`, `OLL_COUNT` |
+| Enum-like value sets | `const` object + union type (no TS `enum`) | `const Category = { Oll: "OLL", Pll: "PLL" } as const` |
+| Object keys that mirror constants | `UPPER_SNAKE_CASE` | `STORAGE_KEYS.FAVORITES` |
+| Environment variables | `UPPER_SNAKE_CASE`, `VITE_` prefix when exposed to client | `VITE_APP_TITLE` |
+
+### Files & directories
+
+| Thing | Convention | Examples |
+| --- | --- | --- |
+| Component files | `PascalCase.tsx`, filename = component name | `CubeViewer.tsx`, `AlgorithmCard.tsx` |
+| Hook files | `kebab-case.ts` starting with `use-` | `use-favorites.ts`, `use-playback-speed.ts` |
+| Utility / lib files | `kebab-case.ts` | `storage.ts`, `alg-validation.ts` |
+| Data files | `kebab-case.ts`, plural where collecting items | `algorithms.ts`, `notation.ts` |
+| Test files | Colocated: source name + `.test.ts(x)` | `alg-validation.test.ts` |
+| Route files (TanStack) | `kebab-case` segments; framework files stay literal | `routes/algorithms.$id.tsx`, `routes/notation.$move.tsx`, `__root.tsx`, `index.tsx` |
+| Other directories | `kebab-case` | `components/cube/`, `components/ui/`, `data/`, `i18n/`, `lib/` |
+| CSS files & CSS variables | `kebab-case` | `globals.css`, `--color-surface` |
+| Docs | `kebab-case.md` | `research-library-and-concept.md` |
+
+### Keys, values & misc
+
+- **i18n message keys**: dot-separated `camelCase`, namespaced by feature —
+  `catalog.filters.searchPlaceholder`, `viewer.controls.play`.
+- **localStorage keys**: `cuecubes:<kebab-feature>:v<n>` —
+  `cuecubes:favorites:v1`, `cuecubes:mastered:v1`.
+- **Algorithm/notation IDs**: lowercase kebab-case slugs —
+  `oll-21`, `pll-aa`, `r`, `rw`, `m`.
+- **Acronyms are treated as one word** in camel/PascalCase:
+  `algorithmId` (not `algorithmID`), `CubeViewer`, `apiUrl`.
+  All-caps acronyms survive only inside `UPPER_SNAKE_CASE` constants
+  (`OLL_COUNT`) and well-known initialisms in display names.
+- **Magic numbers/strings** get named constants (`UPPER_SNAKE_CASE`);
+  do not sprinkle bare literals (`0.5`, `"OLL"`) through components.
+- **Exported functions**: `export function name(...)` declarations.
+  Local callbacks and helpers inside a component/file may use arrow
+  functions (`const handleX = () => {}`).
+- **Git branches**: `<type>/<kebab-english-summary>` —
+  `feat/oll-catalog-list`, `fix/viewer-pause-on-hidden`.
+- One default export per route file only (TanStack convention); all other
+  modules use **named exports** so renames are refactor-safe.
+
 ## Cubing.js isolation (critical)
 
 `cubing` is pre-1.0 and its `experimental*` surface may break on upgrade.
@@ -165,6 +226,7 @@ Create directories only when a task needs them; do not pre-scaffold empties.
 - [ ] Library APIs used were verified via Context7 in this session
 - [ ] `experimental*` cubing APIs touched only inside `CubeViewer`
 - [ ] No new hardcoded UI strings (i18n catalog used)
+- [ ] All new names follow the Naming conventions section
 - [ ] Quality gate green: `oxlint`, `oxfmt --check`, `typecheck`, `vitest run`
 - [ ] Dataset changes accompanied by passing Alg-validation tests
 - [ ] Commit(s) small, Conventional, English
