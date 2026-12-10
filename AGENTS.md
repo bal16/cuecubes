@@ -3,7 +3,7 @@
 Webapp for learning 3x3 Rubik's-cube algorithms (OLL/PLL, notation) with
 interactive 3D visualization. Read these first, in order:
 
-1. `docs/research-library-dan-konsep.md` — library research & product concept
+1. `docs/research-library-and-concept.md` — library research & product concept
 2. `docs/superpowers/specs/2026-12-11-cuecubes-mvp-design.md` — approved MVP design
 
 Nothing in this file overrides the design doc's scope. If a task conflicts
@@ -35,7 +35,8 @@ with either document, stop and ask instead of improvising.
 | Lint | oxlint | Config: `.oxlintrc.json` (created via `bunx oxlint --init` at setup). |
 | Format | oxfmt | Config: `.oxfmtrc.json` (created via `bunx oxfmt --init` at setup). |
 | Typecheck | Bun native: `bun check --no-script` | Reads the same `tsconfig.json` as `tsc`. See the `check`-script trap below. |
-| Language | All English, i18n-ready | Code, comments, commits, docs, and the source locale (`en`). No hardcoded user-visible strings in components — use the message catalog (see i18n). |
+| Language | All English, i18n-ready | Code, comments, commits, **all repository docs**, and the source locale (`en`). No hardcoded user-visible strings in components — use the message catalog (see i18n). |
+| Agent responses | Indonesian | Reply to the user in Bahasa Indonesia. Repository artifacts (docs, code, commits) stay in English regardless. |
 
 **Forbidden fallback tooling:** ESLint, Prettier, Biome, Jest. If a tool is
 missing, add the chosen one above; do not substitute.
@@ -80,8 +81,10 @@ skip tests, or add `@ts-ignore`/`as any` to get green.
 
 - TypeScript everywhere; strict mode on. No `any`, no `@ts-ignore` without a
   comment explaining why and a tracking issue/follow-up.
-- English identifiers, comments, and commit messages. Comments explain *why*,
-  not *what*; keep them short.
+- English identifiers, comments, commit messages, and **all docs in this
+  repo** (filenames included). Comments explain *why*, not *what*; keep
+  them short. Chat replies to the user are in Bahasa Indonesia; that rule
+  never changes the language of anything committed to the repo.
 - Small focused modules. Pure logic (dataset validation, Alg parsing helpers,
   storage) must be testable without React or the DOM.
 - Paths: use the `@/` alias for `src/` imports; no deep relative `../../` chains.

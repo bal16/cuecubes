@@ -1,130 +1,158 @@
 # CueCubes MVP — Design Doc
 
-Tanggal: 2026-12-11 · Status: menunggu approval user sebelum implementasi
+Date: 2026-12-11 · Status: awaiting user approval before implementation
 
 ## Intent & why
 
-Webapp belajar algoritma Rubik 3x3 dengan visualisasi 3D interaktif, karena
-panah 2D tunggal membingungkan untuk gerakan layer/slice/wide dan tidak bisa
-menunjukkan sisi belakang/bawah. Pengguna memilih dua fokus MVP sekaligus:
-**(1) katalog OLL/PLL** dan **(4) belajar notasi dasar** — notasi sebagai pintu
-masuk pemula, katalog sebagai isi utama.
+A webapp for learning 3x3 Rubik's-cube algorithms with interactive 3D
+visualization, because a single 2D arrow diagram is confusing for
+layer/slice/wide moves and cannot show the back or bottom faces.
+The user chose two MVP foci at once: **(1) an OLL/PLL catalog** and
+**(4) basic notation learning** — notation as the beginner entry point,
+the catalog as the main content.
 
 ## Goals / Non-goals / Anti-goals
 
-Goals MVP:
+MVP goals:
 
-- Katalog 57 OLL + 21 PLL: list ringan (thumbnail 2D-LL), detail dengan **satu**
-  viewer 3D, setup-alg kasus, stickering OLL, playback + step + kecepatan,
-  sorotan token notasi yang sedang berjalan.
-- Halaman Notasi: kartu per gerakan (`R R' R2 Rw M S E x y z` dst.) dengan
-  mini-viewer looping pelan dan penjelasan bahasa Indonesia.
-- Favorit lokal (localStorage), UI i18n-ready dengan source locale Inggris (`en`);
-  locale lain (termasuk `id`) cukup menambah katalog pesan — lihat `AGENTS.md`.
+- Catalog of 57 OLL + 21 PLL: lightweight list (2D-LL thumbnails), detail
+  views with **one** 3D viewer, case setup algs, OLL stickering,
+  playback + step + speed, and highlighting of the currently executing
+  notation token.
+- Notation pages: one card per move (`R R' R2 Rw M S E x y z`, etc.) with
+  a slowly looping mini-viewer and English explanations (i18n catalog,
+  see below).
+- Local favorites (localStorage); i18n-ready UI with English (`en`) as
+  the source locale; other locales (including `id`) only add message
+  catalogs — see `AGENTS.md`.
 
-Non-goals MVP: trainer/kuis recognition, akun/cloud sync, smart-cube bluetooth,
-metode Roux/CFOP lengkap, skema warna bebas, solver Kociemba, PWA offline penuh.
+MVP non-goals: recognition trainer/quiz, accounts/cloud sync, Bluetooth
+smart cubes, full Roux/CFOP methods, free color schemes, Kociemba solver,
+full offline PWA.
 
-Anti-goal (dianggap gagal bila terjadi):
+Anti-goals (the MVP has failed if any of these happen):
 
-- List katalog menjalankan puluhan instance WebGL sekaligus.
-- Kode produk bergantung langsung pada API `experimental*` cubing.js di banyak tempat.
-- Dataset OLL/PLL hasil scrape mentah tanpa kurasi/validasi parser.
+- The catalog list mounts dozens of WebGL instances at once.
+- Product code depends on cubing.js `experimental*` APIs in many places.
+- The OLL/PLL dataset is raw-scraped without curation/parser validation.
 
-## Constraints (terverifikasi)
+## Constraints (verified)
 
-- `cubing` npm `0.66.1`, lisensi `MPL-2.0 OR GPL-3.0-or-later` → pin versi, pilih MPL-2.0.
-- cubing.js pre-1.0; atribut `experimental-*` dan `experimentalModel` dapat berubah.
-- Bundle cubing ≈2,1 MB (termasuk three) → lazy-load hanya di halaman yang butuh 3D.
-- Scramble `cubing/scramble` butuh origin http(s)/localhost, tidak jalan di `file://`.
+- `cubing` npm `0.66.1`, license `MPL-2.0 OR GPL-3.0-or-later` → pin the
+  version, rely on MPL-2.0.
+- cubing.js is pre-1.0; `experimental-*` attributes and `experimentalModel`
+  may change.
+- cubing bundle ≈ 2.1 MB (includes three) → lazy-load only on pages that
+  need 3D.
+- `cubing/scramble` needs an http(s)/localhost origin; it does not run
+  on `file://`.
 
 ## Approaches considered
 
-1. **cubing.js TwistyPlayer langsung (DIPILIH)** — parser WCA/SiGN, kpuzzle,
-   animasi layer/slice/wide/rotasi, setup-alg, stickering, 2D-LL, scramble sudah ada.
-   Tradeoff: kustomisasi visual terbatas API experimental; dimitigasi wrapper tunggal.
-2. Three.js + `cubing/kpuzzle` — renderer kustom, logika puzzle tetap dari cubing.js.
-   Ditunda: investasi renderer belum terbukti perlu untuk MVP.
-3. Three.js dari nol — kontrol penuh, tapi parser+model+animasi dari nol; dibuang
-   untuk MVP karena biaya/risiko notasi tinggi tanpa manfaat pengguna awal.
-4. SVG 2D saja — hanya dipakai sebagai thumbnail list, bukan viewer utama.
+1. **cubing.js TwistyPlayer directly (CHOSEN)** — WCA/SiGN parser, kpuzzle,
+   layer/slice/wide/rotation animation, setup algs, stickering, 2D-LL,
+   and scrambles already exist.
+   Tradeoff: visual customization is limited by experimental APIs;
+   mitigated by a single wrapper component.
+2. Three.js + `cubing/kpuzzle` — custom renderer, puzzle logic still from
+   cubing.js. Deferred: the renderer investment is not yet proven
+   necessary for the MVP.
+3. Three.js from scratch — full control, but parser + model + animation
+   from zero; rejected for the MVP due to notation cost/risk without
+   early user benefit.
+4. 2D SVG only — used solely for list thumbnails, not as the main viewer.
 
-Keputusan user: framework **TanStack Start**, fokus MVP **katalog OLL/PLL + notasi**.
-Konvensi pengembangan **Bun + Tailwind/shadcn + Vitest/oxlint/oxfmt/`bun check`**,
-semua dalam Bahasa Inggris i18n-ready, diatur di `AGENTS.md` (repo root).
+User decisions: framework **TanStack Start**, MVP focus **OLL/PLL catalog +
+notation**.
+Development conventions — **Bun + Tailwind/shadcn + Vitest/oxlint/oxfmt/
+`bun check`**, everything in English and i18n-ready — are governed by
+`AGENTS.md` (repo root). Agent responses to the user are in Indonesian;
+all repository documents and code are in English.
 
-## Bagian “how” yang diputuskan
+## Decided "how"
 
 ### Stack
 
-- TanStack Start (`@tanstack/react-start` 1.170.1 saat riset) + TanStack Router
-  file-based routes, TypeScript.
-- `cubing` dipin (mis. `0.66.1`) dan hanya diimpor di client:
-  - Route katalog & notasi: SSR untuk SEO/konten teks; viewer dimuat client-only.
-  - Route detail alg/notasi yang butuh WebGL: `ssr: false` pada route,
-    atau komponen `CubeViewer` dengan `ssr: 'data-only'` + dynamic import —
-    dipilih di spike Fase 0 berdasarkan perilaku hydration aktual.
-- Wrapper tunggal `CubeViewer` (React): membuat/memasang `<twisty-player>`
-  via ref/effect, mengekspos props terbatas (`alg`, `setupAlg`, `stickering`,
-  `visualization`, `backView`, `speed`, `onCurrentMove`) dan membungkus semua
-  akses `experimental*` dalam satu file. TSX memakai intrinsic element kustom
-  hanya di dalam wrapper ini.
+- TanStack Start (`@tanstack/react-start` 1.170.1 at research time) +
+  TanStack Router file-based routes, TypeScript.
+- `cubing` pinned (e.g. `0.66.1`) and imported client-only:
+  - Catalog & notation routes: SSR for SEO/text content; viewer loaded
+    client-only.
+  - Algorithm/notation detail routes that need WebGL: `ssr: false` on
+    the route, or the `CubeViewer` component with `ssr: 'data-only'` +
+    dynamic import — chosen in the Phase 0 spike based on actual
+    hydration behavior.
+- Single `CubeViewer` wrapper (React): creates/mounts `<twisty-player>`
+  via ref/effect, exposes a limited prop surface (`alg`, `setupAlg`,
+  `stickering`, `visualization`, `backView`, `speed`, `onCurrentMove`),
+  and wraps all `experimental*` access in one file. TSX custom intrinsic
+  elements are used only inside this wrapper.
 
-### Halaman & rute (MVP)
+### Pages & routes (MVP)
 
-- `/` — beranda jalur belajar: mulai dari Notasi → PLL → OLL; kartu
-  “alg hari ini”; akses favorit.
-- `/notasi` dan `/notasi/$move` — daftar gerakan + detail looping
-  (`control-panel` minimal, hint-facelets none), penjelasan ID, tombol
-  “lihat dalam alg” yang menaut ke playground mini di detail.
-- `/algoritma` — katalog; query `?kategori=OLL|PLL`; list memakai thumbnail
-  2D-LL statis/on-demand, **tanpa** WebGL; filter teks & status favorit/mastered.
-- `/algoritma/$id` — detail: satu CubeViewer besar (`setup-anchor=end`,
-  stickering sesuai kategori bila didukung), kontrol play/pause/step,
-  slider kecepatan, token notasi tersorot sinkron (`currentMoveInfo`),
-  tombol AUF/putar kamera preset, back-view side-by-side,
-  recognition tips + fingertricks (teks kurasi sendiri), algoritma cermin bila ada,
-  input alg kustom (playground mini: validasi via `Alg`, tampilkan error posisi).
-- `/favorit` — daftar dari localStorage; tandai mastered; export JSON.
+- `/` — home learning path: start from Notation → PLL → OLL; an
+  "algorithm of the day" card; favorites access.
+- `/notation` and `/notation/$move` — move list + looping detail
+  (minimal control panel, hint-facelets none), explanations, and a
+  "see it in an algorithm" button linking to the mini-playground on
+  the detail page.
+- `/algorithms` — catalog; `?category=OLL|PLL` query; the list uses
+  static/on-demand 2D-LL thumbnails with **no** WebGL; text filter and
+  favorite/mastered status.
+- `/algorithms/$id` — detail: one large CubeViewer (`setup-anchor=end`,
+  stickering per category where supported), play/pause/step controls,
+  speed slider, notation tokens highlighted in sync (`currentMoveInfo`),
+  AUF/camera-preset buttons, side-by-side back view,
+  recognition tips + fingertricks (self-written copy), mirror algorithm
+  when available, custom-alg input (mini-playground: validated via
+  `Alg`, error position shown).
+- `/favorites` — localStorage-backed list; mark mastered; JSON export.
 
-(Stream trainer `/latihan` sengaja fase 2 dengan data yang sama: shuffle
-`setupAlg` + stickering sebagai soal.)
+(The `/trainer` stream is deliberately Phase 2, reusing the same data:
+shuffled `setupAlg` + stickering as questions.)
 
 ### Data
 
-- `src/data/algorithms.ts` (atau JSON per kategori): 57 OLL + 21 PLL dengan
+- `src/data/algorithms.ts` (or per-category JSON): 57 OLL + 21 PLL with
   fields `id,name,category,alg,setupAlg?,recognition,fingertricks?,mirrorOf?,order`.
-  `setupAlg` opsional; bila kosong detail memakai `setup-anchor=end` saja.
-- `src/data/notation.ts`: gerakan dasar + wide/slice/rotasi: nama ID, arti,
-  alg satu gerakan, contoh gabungan.
-- Semua `alg` divalidasi saat build/test dengan parser `cubing/alg` (`new Alg(...)`)
-  — dataset tidak valid = build test gagal.
-- Sumber notasi: standar Speedsolving wiki (fakta notasi); teks penjelasan ditulis sendiri.
+  `setupAlg` is optional; when empty the detail uses `setup-anchor=end` only.
+- `src/data/notation.ts`: basic + wide/slice/rotation moves: English
+  name, meaning, single-move alg, combined examples.
+- Every `alg` is validated at build/test time with the `cubing/alg`
+  parser (`new Alg(...)`) — an invalid dataset entry fails the test build.
+- Notation source: Speedsolving wiki standard (notation facts);
+  explanatory copy is written by us.
 
-### Performa & aksesibilitas
+### Performance & accessibility
 
-- Dynamic import `cubing/twisty` hanya saat viewer pertama kali terlihat/mount.
-- Viewer di-pause/dispose saat unmount; halaman list tidak me-mount WebGL sama sekali.
-- Kontrol playback ≥44px untuk sentuh; orbit dengan pointer/touch bawaan player.
-- Hormati `prefers-reduced-motion`: autoplay mati, step mode.
-- Warna stiker/status bukan satu-satunya penanda (label teks pada kasus).
+- Dynamic-import `cubing/twisty` only when the viewer first
+  mounts/becomes visible.
+- Pause/dispose the viewer on unmount; list pages never mount WebGL.
+- Playback controls ≥ 44px touch targets; pointer/touch orbit provided
+  by the player itself.
+- Respect `prefers-reduced-motion`: no autoplay, step mode.
+- Sticker/status color is never the only indicator (text labels on cases).
 
-### State lokal
+### Local state
 
-- `localStorage` keys berversi (`cuecubes:favorites:v1`, `cuecubes:mastered:v1`)
-  dibaca hanya di client (route terkait `ssr:false` atau effect).
+- Versioned `localStorage` keys (`cuecubes:favorites:v1`,
+  `cuecubes:mastered:v1`) read only on the client (related routes use
+  `ssr: false`, or effects).
 
-## Spike Fase 0 (sebelum MVP penuh, throwaway)
+## Phase 0 spike (before the full MVP, throwaway)
 
-Satu halaman membuktikan: (a) CubeViewer di TanStack Start tanpa hydration error,
-(b) `experimental-stickering="OLL"` + `setup-anchor=end` untuk 1 OLL & 1 PLL,
-(c) thumbnail 2D-LL untuk 10 item list & biayanya, (d) highlight token via
-`currentMoveInfo`, (e) kecepatan playback. Kegagalan (b)/(c) → fallback:
-detail tanpa stickering (setup-anchor saja) dan thumbnail SVG 2D generatif sendiri.
+One page proving: (a) CubeViewer in TanStack Start without hydration
+errors, (b) `experimental-stickering="OLL"` + `setup-anchor=end` for
+1 OLL & 1 PLL, (c) 2D-LL thumbnails for a 10-item list and their cost,
+(d) token highlighting via `currentMoveInfo`, (e) playback speed.
+If (b)/(c) fail → fallback: detail without stickering (setup-anchor
+only) and self-generated 2D SVG thumbnails.
 
-## Yang tersisa untuk builder
+## Remaining builder decisions
 
-- Cara generatif thumbnail 2D (reuse visualisasi player vs render SVG), diputus dari spike,
-- Strategi hosting (statis penuh vs server Start) sesuai deploy target.
-- Setup tooling mengikuti `AGENTS.md` persis (Bun, oxlint/oxfmt, `bun check --no-script`,
-  Vitest, Tailwind + shadcn/ui); verifikasi API library via Context7 saat setup.
+- How 2D thumbnails are generated (reuse player visualization vs.
+  render SVG), decided by the spike,
+- Hosting strategy (fully static vs. Start server) per deployment target.
+- Tooling setup follows `AGENTS.md` exactly (Bun, oxlint/oxfmt,
+  `bun check --no-script`, Vitest, Tailwind + shadcn/ui); verify library
+  APIs via Context7 during setup.
