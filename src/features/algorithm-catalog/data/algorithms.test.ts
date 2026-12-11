@@ -9,6 +9,7 @@ describe("algorithm dataset", () => {
   it("contains the 3x3x3 and 2x2x2 Ortega sets", () => {
     const count = (puzzleId: string, category: string) =>
       ALGORITHMS.filter((a) => a.puzzleId === puzzleId && a.category === category).length;
+    expect(count("3x3x3", "F2L")).toBe(41);
     expect(count("3x3x3", "OLL")).toBe(57);
     expect(count("3x3x3", "PLL")).toBe(21);
     expect(count("2x2x2", "OLL")).toBe(7);
