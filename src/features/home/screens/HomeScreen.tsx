@@ -166,24 +166,27 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-10">
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold">Learn algorithms with 3D playback</h1>
+        <h1 className="text-3xl font-semibold">{t(language, "home.heroTitle")}</h1>
         <p className="max-w-2xl leading-relaxed text-muted-foreground">
           {t(language, "home.heroDescription")}
         </p>
       </div>
 
-      <section aria-label="Learning path" className="flex flex-col gap-3">
-        <h2 className={SECTION_HEADING_CLASS_NAME}>Learning path</h2>
+      <section aria-label={t(language, "home.learningPathHeading")} className="flex flex-col gap-3">
+        <h2 className={SECTION_HEADING_CLASS_NAME}>{t(language, "home.learningPathHeading")}</h2>
         {renderCards(LEARNING_PATH_LINKS, "grid gap-4 sm:grid-cols-2 lg:grid-cols-4")}
       </section>
 
-      <section aria-label="More puzzles" className="flex flex-col gap-3">
-        <h2 className={SECTION_HEADING_CLASS_NAME}>More puzzles</h2>
+      <section aria-label={t(language, "home.morePuzzlesHeading")} className="flex flex-col gap-3">
+        <h2 className={SECTION_HEADING_CLASS_NAME}>{t(language, "home.morePuzzlesHeading")}</h2>
         {renderCards(PUZZLE_LINKS, "grid gap-4 sm:grid-cols-2 lg:grid-cols-4")}
       </section>
 
-      <section aria-label="Algorithm of the day" className="flex flex-col gap-3">
-        <h2 className={SECTION_HEADING_CLASS_NAME}>Algorithm of the day</h2>
+      <section
+        aria-label={t(language, "home.algorithmOfDayHeading")}
+        className="flex flex-col gap-3"
+      >
+        <h2 className={SECTION_HEADING_CLASS_NAME}>{t(language, "home.algorithmOfDayHeading")}</h2>
         <Card className="px-4 sm:flex-row sm:items-center">
           <div className="aspect-[4/3] w-full shrink-0 rounded-lg bg-muted/40 p-3 sm:w-52">
             <AlgorithmThumbnail algorithm={algorithmOfDay} />
@@ -208,8 +211,8 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
         </Card>
       </section>
 
-      <section aria-label="Timer" className="flex flex-col gap-3">
-        <h2 className={SECTION_HEADING_CLASS_NAME}>Timer</h2>
+      <section aria-label={t(language, "home.timerHeading")} className="flex flex-col gap-3">
+        <h2 className={SECTION_HEADING_CLASS_NAME}>{t(language, "home.timerHeading")}</h2>
         <Link
           to="/timer"
           className="hatch-behind-hover relative block focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
@@ -221,8 +224,8 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
         </Link>
       </section>
 
-      <section aria-label="Your favorites" className="flex flex-col gap-3">
-        <h2 className={SECTION_HEADING_CLASS_NAME}>Your favorites</h2>
+      <section aria-label={t(language, "home.favoritesHeading")} className="flex flex-col gap-3">
+        <h2 className={SECTION_HEADING_CLASS_NAME}>{t(language, "home.favoritesHeading")}</h2>
         <Link
           to="/favorites"
           className="hatch-behind-hover relative block focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"

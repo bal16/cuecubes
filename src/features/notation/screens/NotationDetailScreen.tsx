@@ -39,7 +39,7 @@ export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
         className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
       >
         <ArrowLeftIcon />
-        Notation
+        {t(language, "notation.title")}
       </Link>
       <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <section className="flex flex-col items-start gap-3">
@@ -63,7 +63,11 @@ export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
               className="h-80 w-full"
             />
           </div>
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Move variant">
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label={t(language, "notation.variantLabel")}
+          >
             {VARIANTS.map((suffix) => (
               <Button
                 key={suffix || "plain"}

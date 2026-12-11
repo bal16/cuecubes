@@ -6,7 +6,7 @@ import { Link } from "@tanstack/react-router";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { formatMessage, t } from "@/i18n/messages";
+import { formatMessage, t, type MessageKey } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 import { cn } from "cn";
 
@@ -21,29 +21,33 @@ export interface AlgorithmCatalogScreenProps {
 }
 
 const CATEGORY_TABS_BY_PUZZLE: Partial<
-  Record<PuzzleId, { label: string; value?: AlgorithmCategory }[]>
+  Record<PuzzleId, { labelKey: MessageKey; value?: AlgorithmCategory }[]>
 > = {
   "3x3x3": [
-    { label: "All" },
-    { label: "F2L", value: "F2L" },
-    { label: "OLL", value: "OLL" },
-    { label: "PLL", value: "PLL" },
-    { label: "Patterns", value: "PATTERNS" },
+    { labelKey: "catalog.tabAll" },
+    { labelKey: "catalog.tabF2l", value: "F2L" },
+    { labelKey: "catalog.tabOll", value: "OLL" },
+    { labelKey: "catalog.tabPll", value: "PLL" },
+    { labelKey: "catalog.tabPatterns", value: "PATTERNS" },
   ],
-  "2x2x2": [{ label: "All" }, { label: "OLL", value: "OLL" }, { label: "PBL", value: "PBL" }],
-  pyraminx: [{ label: "All" }, { label: "LL", value: "LL" }],
+  "2x2x2": [
+    { labelKey: "catalog.tabAll" },
+    { labelKey: "catalog.tabOll", value: "OLL" },
+    { labelKey: "catalog.tabPbl", value: "PBL" },
+  ],
+  pyraminx: [{ labelKey: "catalog.tabAll" }, { labelKey: "catalog.tabLl", value: "LL" }],
   megaminx: [
-    { label: "All" },
-    { label: "LL", value: "LL" },
-    { label: "OLL", value: "OLL" },
-    { label: "PLL", value: "PLL" },
+    { labelKey: "catalog.tabAll" },
+    { labelKey: "catalog.tabLl", value: "LL" },
+    { labelKey: "catalog.tabOll", value: "OLL" },
+    { labelKey: "catalog.tabPll", value: "PLL" },
   ],
   "4x4x4": [
-    { label: "All" },
-    { label: "Edges", value: "EDGES" },
-    { label: "Parity", value: "PARITY" },
-    { label: "OLL", value: "OLL" },
-    { label: "PLL", value: "PLL" },
+    { labelKey: "catalog.tabAll" },
+    { labelKey: "catalog.tabEdges", value: "EDGES" },
+    { labelKey: "catalog.tabParity", value: "PARITY" },
+    { labelKey: "catalog.tabOll", value: "OLL" },
+    { labelKey: "catalog.tabPll", value: "PLL" },
   ],
 };
 
@@ -77,7 +81,7 @@ export function AlgorithmCatalogScreen({
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10">
       <div className="flex flex-col gap-1">
-        <h1 className="text-3xl font-semibold">Algorithms</h1>
+        <h1 className="text-3xl font-semibold">{t(language, "catalog.title")}</h1>
         <p className="text-muted-foreground">
           {formatMessage(t(language, "catalog.subtitle"), {
             count: algorithms.length,
@@ -87,15 +91,15 @@ export function AlgorithmCatalogScreen({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1" role="group" aria-label="Category">
+        <div className="flex gap-1" role="group" aria-label={t(language, "catalog.categoryLabel")}>
           {categoryTabs.map((tab) => (
             <Link
-              key={tab.label}
+              key={tab.labelKey}
               to="/algorithms"
               search={{ puzzle: puzzleId, category: tab.value }}
               className={catalogTabClassName(activeCategory === tab.value)}
             >
-              {tab.label}
+              {t(language, tab.labelKey)}
             </Link>
           ))}
         </div>
