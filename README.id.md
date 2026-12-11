@@ -10,9 +10,10 @@
 [![Didukung cubing.js](https://img.shields.io/badge/Powered%20by-cubing.js%200.66.1-orange?style=flat-square)](#technology-stack)
 
 CueCubes adalah web app untuk mempelajari algoritma speedcubing di berbagai
-puzzle. Jelajahi katalog algoritma dengan pola yang mudah dikenali, pelajari
-setiap kasus di kubus 3D interaktif, kuasai notasinya, dan berlatih dengan
-timer bawaan serta scramble dari pembuatan acak yang wajar.
+puzzle. Jelajahi katalog algoritma dengan thumbnail pola hasil generate
+untuk setiap kasus, pelajari setiap kasus di kubus 3D interaktif, kuasai
+notasinya, dan berlatih dengan timer bawaan serta scramble yang dibuat di
+browser.
 
 ## Sorotan
 
@@ -24,17 +25,17 @@ timer bawaan serta scramble dari pembuatan acak yang wajar.
   gerakan per gerakan, klik token mana pun untuk melompat ke gerakan itu,
   sesuaikan kecepatan playback, dan coba algoritma khusus di playground.
 - **Referensi notasi** dalam notasi WCA/SiGN: setiap simbol putaran, slice,
-  dan rotasi dijelaskan dengan demo 3D berulang.
-- **Timer dengan scramble yang benar**: mulai tahan-untuk-arm (keyboard
+  dan rotasi dijelaskan pada kubus 3D.
+- **Timer dengan scramble standar**: mulai tahan-untuk-arm (keyboard
   atau sentuh), scramble random-state bila didukung, statistik best / Ao5 /
   Ao12 per puzzle, dan riwayat solve yang persisten. Scramble selalu
   mengikuti puzzle yang sedang dipilih.
 - **Pelacakan favorit dan mastered** yang tersimpan secara lokal.
-- **Antarmuka yang terasa seperti aplikasi native**: layout dokumentasi
-  terinspirasi Scalar (sidebar dua lapis, rel penampil sticky), desain
-  dark-first dengan mode terang pastel krem, deskripsi dan petunjuk dalam
-  bahasa Inggris, Indonesia, dan Jawa, serta aksesibilitas keyboard dan
-  sentuh penuh.
+- **Antarmuka bergaya dokumentasi**: layout dokumentasi terinspirasi
+  Scalar (sidebar dua lapis, rel penampil sticky), desain dark-first
+  dengan mode terang pastel krem, deskripsi dan petunjuk dalam bahasa
+  Inggris, Indonesia, dan Jawa, serta kontrol yang bisa dioperasikan lewat
+  keyboard.
 - **Jalur belajar di home** dari notasi melalui F2L, OLL, sampai PLL, plus
   algoritma hari ini.
 
