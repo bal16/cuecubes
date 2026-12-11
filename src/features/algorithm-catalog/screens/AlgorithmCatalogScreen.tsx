@@ -81,10 +81,9 @@ export function AlgorithmCatalogScreen({
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visible.map((algorithm) => (
             <li key={algorithm.id} className="h-full">
-              {/* Cast until the algorithm detail route exists. */}
               <Link
-                to={"/algorithms/$id" as never}
-                params={{ id: algorithm.slug } as never}
+                to="/algorithms/$id"
+                params={{ id: algorithm.slug }}
                 className="flex h-full flex-col overflow-hidden rounded-xl border transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 <div className="aspect-[4/3] w-full bg-muted/40 p-3">

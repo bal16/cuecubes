@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAlgorithmsIndexRouteImport } from './routes/_app/algorithms/index'
+import { Route as AppAlgorithmsIdRouteImport } from './routes/_app/algorithms/$id'
 import { Route as AppNotationIndexRouteImport } from './routes/_app/notation/index'
 import { Route as AppNotationMoveRouteImport } from './routes/_app/notation/$move'
 
@@ -29,6 +30,11 @@ const AppAlgorithmsIndexRoute = AppAlgorithmsIndexRouteImport.update({
   path: '/algorithms/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAlgorithmsIdRoute = AppAlgorithmsIdRouteImport.update({
+  id: '/algorithms/$id',
+  path: '/algorithms/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppNotationIndexRoute = AppNotationIndexRouteImport.update({
   id: '/notation/',
   path: '/notation/',
@@ -42,12 +48,14 @@ const AppNotationMoveRoute = AppNotationMoveRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/algorithms/$id': typeof AppAlgorithmsIdRoute
   '/notation/$move': typeof AppNotationMoveRoute
   '/algorithms/': typeof AppAlgorithmsIndexRoute
   '/notation/': typeof AppNotationIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/algorithms/$id': typeof AppAlgorithmsIdRoute
   '/notation/$move': typeof AppNotationMoveRoute
   '/algorithms': typeof AppAlgorithmsIndexRoute
   '/notation': typeof AppNotationIndexRoute
@@ -56,19 +64,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/algorithms/$id': typeof AppAlgorithmsIdRoute
   '/_app/notation/$move': typeof AppNotationMoveRoute
   '/_app/algorithms/': typeof AppAlgorithmsIndexRoute
   '/_app/notation/': typeof AppNotationIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/notation/$move' | '/algorithms/' | '/notation/'
+  fullPaths:
+    '/' | '/algorithms/$id' | '/notation/$move' | '/algorithms/' | '/notation/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/notation/$move' | '/algorithms' | '/notation'
+  to: '/' | '/algorithms/$id' | '/notation/$move' | '/algorithms' | '/notation'
   id:
     | '__root__'
     | '/_app'
     | '/_app/'
+    | '/_app/algorithms/$id'
     | '/_app/notation/$move'
     | '/_app/algorithms/'
     | '/_app/notation/'
@@ -101,6 +112,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAlgorithmsIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/algorithms/$id': {
+      id: '/_app/algorithms/$id'
+      path: '/algorithms/$id'
+      fullPath: '/algorithms/$id'
+      preLoaderRoute: typeof AppAlgorithmsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/notation/': {
       id: '/_app/notation/'
       path: '/notation'
@@ -120,6 +138,7 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppAlgorithmsIdRoute: typeof AppAlgorithmsIdRoute
   AppNotationMoveRoute: typeof AppNotationMoveRoute
   AppAlgorithmsIndexRoute: typeof AppAlgorithmsIndexRoute
   AppNotationIndexRoute: typeof AppNotationIndexRoute
@@ -127,6 +146,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppAlgorithmsIdRoute: AppAlgorithmsIdRoute,
   AppNotationMoveRoute: AppNotationMoveRoute,
   AppAlgorithmsIndexRoute: AppAlgorithmsIndexRoute,
   AppNotationIndexRoute: AppNotationIndexRoute,
