@@ -91,10 +91,10 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
   const ao12Ms = averageOf(times, 12);
   const formatStat = (value: number | null) => (value === null ? "—" : formatTime(value));
   const stats = [
-    { label: "Best", display: formatStat(bestMs) },
-    { label: "Ao5", display: formatStat(ao5Ms) },
-    { label: "Ao12", display: formatStat(ao12Ms) },
-    { label: "Solves", display: String(times.length) },
+    { label: t(language, "timer.statBest"), display: formatStat(bestMs) },
+    { label: t(language, "timer.statAo5"), display: formatStat(ao5Ms) },
+    { label: t(language, "timer.statAo12"), display: formatStat(ao12Ms) },
+    { label: t(language, "timer.statSolves"), display: String(times.length) },
   ];
 
   const sharedResult = useMemo(
@@ -153,7 +153,7 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
     <main className="mx-auto w-full max-w-6xl px-4 py-10">
       <Toaster />
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl font-semibold">Timer</h1>
+        <h1 className="text-3xl font-semibold">{t(language, "timer.title")}</h1>
         <span className="inline-flex items-center rounded-md border-2 border-foreground/60 px-2.5 py-0.5 text-xs font-medium tracking-wider uppercase">
           {activePuzzle}
         </span>
@@ -172,7 +172,7 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
           <Card>
             <CardContent>
               <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Scramble
+                {t(language, "timer.scrambleLabel")}
               </p>
               <p className="mt-2 font-mono text-lg leading-relaxed break-all">
                 {scramble ?? t(language, "timer.generatingScramble")}
@@ -201,7 +201,7 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
           <div className="flex flex-wrap items-center gap-2">
             <Button type="button" className="min-h-11" onClick={handleNewScramble}>
               <ArrowClockwiseIcon />
-              New scramble
+              {t(language, "timer.newScramble")}
             </Button>
             {phase === "result" && latestEntry ? (
               <ShareButton entry={latestEntry} stats={statsForEntry(latestEntry)} />

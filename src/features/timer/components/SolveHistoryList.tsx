@@ -26,9 +26,12 @@ export function SolveHistoryList({
   onDelete,
 }: SolveHistoryListProps) {
   return (
-    <section aria-label="Solve history" className="mt-8 flex flex-col gap-3">
+    <section
+      aria-label={t(language, "timer.solveHistoryLabel")}
+      className="mt-8 flex flex-col gap-3"
+    >
       <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-        History
+        {t(language, "timer.historyHeading")}
       </h2>
       {entries.length === 0 ? (
         <p className="text-sm text-muted-foreground">

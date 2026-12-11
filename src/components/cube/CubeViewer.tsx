@@ -11,6 +11,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { t } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 import type {
   ExperimentalLeafIndex,
@@ -166,6 +167,7 @@ export function CubeViewer({
   );
 
   const autoplay = useSettingsStore((s) => s.autoplay);
+  const language = useSettingsStore((s) => s.language);
   useEffect(
     function applyAutoplaySetting() {
       const player = playerRef.current;
@@ -199,7 +201,7 @@ export function CubeViewer({
       !document.createElement("canvas").getContext("webgl2")
     ) {
       console.error("[CubeViewer] WebGL2 unavailable in this browser");
-      setLoadError("3D cube requires WebGL2, which this browser could not provide.");
+      setLoadError(t(language, "viewer.webglUnavailable"));
       return;
     }
 
@@ -258,7 +260,7 @@ export function CubeViewer({
       .catch((error: unknown) => {
         console.error("[CubeViewer] failed to load cubing/twisty", error);
         if (!cancelled) {
-          setLoadError("3D cube failed to load in this browser.");
+          setLoadError(t(language, "viewer.loadFailed"));
         }
       });
 
@@ -426,13 +428,15 @@ function CubeControls({
   onScrubCommit,
   onToggleFullscreen,
 }: CubeControlsProps) {
+  const language = useSettingsStore((s) => s.language);
+
   return (
     <div className="mt-2 flex items-center gap-1">
       <Button
         type="button"
         variant="ghost"
         size="icon"
-        aria-label="Restart"
+        aria-label={t(language, "viewer.restart")}
         disabled={!isReady}
         onClick={onRestart}
       >
@@ -442,7 +446,7 @@ function CubeControls({
         type="button"
         variant="ghost"
         size="icon"
-        aria-label="Previous move"
+        aria-label={t(language, "viewer.previousMove")}
         disabled={!isReady || currentIndex === null || currentIndex <= 0}
         onClick={onPreviousMove}
       >
@@ -452,7 +456,7 @@ function CubeControls({
         type="button"
         variant="ghost"
         size="icon"
-        aria-label={isPlaying ? "Pause" : "Play"}
+        aria-label={isPlaying ? t(language, "viewer.pause") : t(language, "viewer.play")}
         aria-keyshortcuts="Space"
         disabled={!isReady}
         onClick={onTogglePlay}
@@ -463,7 +467,7 @@ function CubeControls({
         type="button"
         variant="ghost"
         size="icon"
-        aria-label="Next move"
+        aria-label={t(language, "viewer.nextMove")}
         disabled={!isReady || currentIndex === null || currentIndex >= totalMoves - 1}
         onClick={onNextMove}
       >
@@ -476,7 +480,7 @@ function CubeControls({
         step={1}
         value={[timestampMs]}
         disabled={!isReady}
-        aria-label="Playback position"
+        aria-label={t(language, "viewer.playbackPosition")}
         onValueChange={(value) => onScrub(Array.isArray(value) ? (value[0] ?? 0) : value)}
         onValueCommitted={(value) => onScrubCommit(Array.isArray(value) ? (value[0] ?? 0) : value)}
       />
@@ -484,7 +488,7 @@ function CubeControls({
         type="button"
         variant="ghost"
         size="icon"
-        aria-label="Toggle fullscreen"
+        aria-label={t(language, "viewer.toggleFullscreen")}
         onClick={onToggleFullscreen}
       >
         <CornersOutIcon />
