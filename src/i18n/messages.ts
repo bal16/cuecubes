@@ -54,7 +54,7 @@ const en = {
     "On 3x3x3, follow CFOP in order: notation first, then F2L, OLL, and PLL. The other puzzles have their own paths. Ortega is the path for 2x2x2 and layer-by-layer is the path for Pyraminx. Megaminx uses a staged last layer, and 4x4x4 uses reduction plus parity. Start from the puzzle switcher in the sidebar.",
   "about.sourcesHeading": "Data sources and credits",
   "about.sourcesDescription":
-    "Algorithms are curated from the Speedsolving Wiki and SpeedCubeDB (first-listed algorithm per case, verified against the cubing.js puzzle model); all recognition text is original writing. 3D playback and scrambles are powered by cubing.js, used under the MPL-2.0 license.",
+    "We curate algorithms from the Speedsolving Wiki and SpeedCubeDB, taking the first-listed algorithm per case and verifying it against the cubing.js puzzle model. All recognition text is original writing. The 3D playback and scrambles use cubing.js under the MPL-2.0 license.",
   "about.licenseDescription":
     "CueCubes is released under the PolyForm Noncommercial License 1.0.0, free for personal and noncommercial use. Copyright © 2026 CueCubes contributors.",
   "about.contributeHeading": "Contribute",
@@ -172,7 +172,7 @@ const id: Record<MessageKey, string> = {
     "Di 3x3x3, ikuti CFOP secara berurutan: notasi dulu, lalu F2L, OLL, dan PLL. Puzzle lain punya jalurnya sendiri. Ortega untuk 2x2x2 dan layer-by-layer untuk Pyraminx. Megaminx memakai last layer bertahap, sedangkan 4x4x4 memakai reduksi plus parity. Mulai dari pengalih puzzle di sidebar.",
   "about.sourcesHeading": "Sumber data dan kredit",
   "about.sourcesDescription":
-    "Algoritma dikurasi dari Speedsolving Wiki dan SpeedCubeDB (algoritma pertama per kasus, terverifikasi melawan model puzzle cubing.js); semua teks recognition adalah tulisan asli. Playback 3D dan scramble didukung oleh cubing.js dengan lisensi MPL-2.0.",
+    "Kami mengkurasi algoritma dari Speedsolving Wiki dan SpeedCubeDB, memakai algoritma pertama per kasus yang terverifikasi melawan model puzzle cubing.js. Semua teks recognition adalah tulisan asli. Playback 3D dan scramble memakai cubing.js dengan lisensi MPL-2.0.",
   "about.licenseDescription":
     "CueCubes dirilis dengan PolyForm Noncommercial License 1.0.0, gratis untuk penggunaan pribadi dan nonkomersial. Copyright © 2026 kontributor CueCubes.",
   "about.contributeHeading": "Berkontribusi",
@@ -282,7 +282,7 @@ const jv: Record<MessageKey, string> = {
     "Ing 3x3x3, melu CFOP kanthi urutan: notasi dhisik, banjur F2L, OLL, lan PLL. Puzzle liyane nduweni dalane dhewe. Ortega kanggo 2x2x2 lan layer-by-layer kanggo Pyraminx. Megaminx nganggo last layer bertahap, dene 4x4x4 nganggo reduksi plus parity. Awitna saka pangalih puzzle ing sidebar.",
   "about.sourcesHeading": "Sumber data lan kredit",
   "about.sourcesDescription":
-    "Algoritma dikurasi saka Speedsolving Wiki lan SpeedCubeDB (algoritma pisanan saben kasus, diverifikasi nglawan model puzzle cubing.js); kabeh teks recognition iku tulisan asli. Playback 3D lan scramble didhukung cubing.js kanthi lisensi MPL-2.0.",
+    "Kita ngkurasi algoritma saka Speedsolving Wiki lan SpeedCubeDB, nganggo algoritma pisanan saben kasus sing diverifikasi nglawan model puzzle cubing.js. Kabeh teks recognition iku tulisan asli. Playback 3D lan scramble nganggo cubing.js kanthi lisensi MPL-2.0.",
   "about.licenseDescription":
     "CueCubes dirilis nganggo PolyForm Noncommercial License 1.0.0, gratis kanggo panggunaan pribadi lan nonkomersial. Copyright © 2026 kontributor CueCubes.",
   "about.contributeHeading": "Nyumbang",
