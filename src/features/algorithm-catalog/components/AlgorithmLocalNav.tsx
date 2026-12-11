@@ -17,7 +17,10 @@ import { localAlgorithmRepository } from "../api/algorithm-repository";
 import type { Algorithm, AlgorithmCategory } from "../types/algorithm";
 import type { PuzzleId } from "@/types/puzzle-id";
 
-const NAV_CATEGORIES: AlgorithmCategory[] = ["OLL", "PLL"];
+const NAV_CATEGORIES_BY_PUZZLE: Partial<Record<PuzzleId, AlgorithmCategory[]>> = {
+  "3x3x3": ["OLL", "PLL"],
+  "2x2x2": ["OLL", "PBL"],
+};
 
 export function AlgorithmLocalNav() {
   const search = useRouterState({ select: (s) => s.location.search });
@@ -34,7 +37,7 @@ export function AlgorithmLocalNav() {
 
   useEffect(() => {
     let cancelled = false;
-    void localAlgorithmRepository.list({ puzzleId: puzzle }).then((list) => {
+    void localAlgorithmRepository.list().then((list) => {
       if (!cancelled) {
         setAlgorithms(list);
       }
@@ -42,23 +45,43 @@ export function AlgorithmLocalNav() {
     return () => {
       cancelled = true;
     };
-  }, [puzzle]);
+  }, []);
+
+  const currentAlgorithm = algorithms.find((algorithm) => algorithm.slug === currentSlug);
+  const activePuzzle = currentAlgorithm?.puzzleId ?? puzzle;
+
+  const navCategories = useMemo<AlgorithmCategory[]>(() => {
+    const known = NAV_CATEGORIES_BY_PUZZLE[activePuzzle];
+    if (known) {
+      return known;
+    }
+    return [
+      ...new Set(
+        algorithms
+          .filter((algorithm) => algorithm.puzzleId === activePuzzle)
+          .map((algorithm) => algorithm.category),
+      ),
+    ];
+  }, [activePuzzle, algorithms]);
 
   const grouped = useMemo(() => {
     const groups = new Map<AlgorithmCategory, Algorithm[]>(
-      NAV_CATEGORIES.map((category) => [category, []]),
+      navCategories.map((category) => [category, []]),
     );
     for (const algorithm of algorithms) {
+      if (algorithm.puzzleId !== activePuzzle) {
+        continue;
+      }
       groups.get(algorithm.category)?.push(algorithm);
     }
-    return NAV_CATEGORIES.map((category) => ({
+    return navCategories.map((category) => ({
       category,
       algorithms: groups.get(category) ?? [],
     }));
-  }, [algorithms]);
+  }, [algorithms, navCategories, activePuzzle]);
 
   const autoOpenCategory =
-    activeCategory && NAV_CATEGORIES.includes(activeCategory)
+    activeCategory && navCategories.includes(activeCategory)
       ? activeCategory
       : algorithms.find((algorithm) => algorithm.slug === currentSlug)?.category;
 
@@ -75,7 +98,7 @@ export function AlgorithmLocalNav() {
       <SidebarMenuItem>
         <SidebarMenuButton
           tooltip="All algorithms"
-          render={<Link to="/algorithms" search={{ puzzle, category: undefined }} />}
+          render={<Link to="/algorithms" search={{ puzzle: activePuzzle, category: undefined }} />}
           isActive={pathname === "/algorithms" && !activeCategory}
         >
           <SquaresFour />

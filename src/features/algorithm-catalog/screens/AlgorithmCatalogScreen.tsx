@@ -17,11 +17,24 @@ export interface AlgorithmCatalogScreenProps {
   puzzleId: PuzzleId;
 }
 
-const CATEGORY_TABS: { label: string; value?: AlgorithmCategory }[] = [
-  { label: "All" },
-  { label: "OLL", value: "OLL" },
-  { label: "PLL", value: "PLL" },
+const PUZZLE_TABS: { label: string; value: PuzzleId }[] = [
+  { label: "3x3x3", value: "3x3x3" },
+  { label: "2x2x2", value: "2x2x2" },
 ];
+
+const CATEGORY_TABS_BY_PUZZLE: Partial<
+  Record<PuzzleId, { label: string; value?: AlgorithmCategory }[]>
+> = {
+  "3x3x3": [{ label: "All" }, { label: "OLL", value: "OLL" }, { label: "PLL", value: "PLL" }],
+  "2x2x2": [{ label: "All" }, { label: "OLL", value: "OLL" }, { label: "PBL", value: "PBL" }],
+};
+
+function catalogTabClassName(isActive: boolean): string {
+  return cn(
+    "inline-flex min-h-11 items-center rounded-md border-2 border-transparent px-3 text-sm font-medium transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground",
+    isActive ? "border-foreground/70 bg-muted text-foreground" : "text-muted-foreground",
+  );
+}
 
 function matchesSearch(algorithm: Algorithm, search: string): boolean {
   const needle = search.trim().toLowerCase();
@@ -39,28 +52,39 @@ export function AlgorithmCatalogScreen({
   puzzleId,
 }: AlgorithmCatalogScreenProps) {
   const [search, setSearch] = useState("");
+  const categoryTabs = CATEGORY_TABS_BY_PUZZLE[puzzleId] ?? CATEGORY_TABS_BY_PUZZLE["3x3x3"] ?? [];
   const visible = algorithms.filter((a) => matchesSearch(a, search));
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10">
       <div className="flex flex-col gap-1">
         <h1 className="text-3xl font-semibold">Algorithms</h1>
-        <p className="text-muted-foreground">{algorithms.length} algorithms for 3x3x3.</p>
+        <p className="text-muted-foreground">
+          {algorithms.length} algorithms for {puzzleId}.
+        </p>
+      </div>
+
+      <div className="flex gap-1" role="group" aria-label="Puzzle">
+        {PUZZLE_TABS.map((tab) => (
+          <Link
+            key={tab.value}
+            to="/algorithms"
+            search={{ puzzle: tab.value, category: undefined }}
+            className={catalogTabClassName(puzzleId === tab.value)}
+          >
+            {tab.label}
+          </Link>
+        ))}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-1" role="group" aria-label="Category">
-          {CATEGORY_TABS.map((tab) => (
+          {categoryTabs.map((tab) => (
             <Link
               key={tab.label}
               to="/algorithms"
               search={{ puzzle: puzzleId, category: tab.value }}
-              className={cn(
-                "inline-flex min-h-11 items-center rounded-md border-2 border-transparent px-3 text-sm font-medium transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground",
-                activeCategory === tab.value
-                  ? "border-foreground/70 bg-muted text-foreground"
-                  : "text-muted-foreground",
-              )}
+              className={catalogTabClassName(activeCategory === tab.value)}
             >
               {tab.label}
             </Link>

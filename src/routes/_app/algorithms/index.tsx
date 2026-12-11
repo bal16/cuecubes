@@ -26,21 +26,21 @@ function parsePuzzleId(value: unknown): PuzzleId {
     : "3x3x3";
 }
 
-function parseCategory(value: unknown): AlgorithmCategory | undefined {
-  return value === "OLL" ||
-    value === "PLL" ||
-    value === "PBL" ||
-    value === "COLL" ||
-    value === "ZBLL"
-    ? value
-    : undefined;
+const CATEGORIES_BY_PUZZLE: Partial<Record<PuzzleId, AlgorithmCategory[]>> = {
+  "3x3x3": ["OLL", "PLL", "COLL", "ZBLL"],
+  "2x2x2": ["OLL", "PBL"],
+};
+
+function parseCategory(value: unknown, puzzle: PuzzleId): AlgorithmCategory | undefined {
+  const valid = CATEGORIES_BY_PUZZLE[puzzle] ?? ["OLL", "PLL", "COLL", "ZBLL"];
+  return valid.includes(value as AlgorithmCategory) ? (value as AlgorithmCategory) : undefined;
 }
 
 export const Route = createFileRoute("/_app/algorithms/")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    puzzle: parsePuzzleId(search.puzzle),
-    category: parseCategory(search.category),
-  }),
+  validateSearch: (search: Record<string, unknown>) => {
+    const puzzle = parsePuzzleId(search.puzzle);
+    return { puzzle, category: parseCategory(search.category, puzzle) };
+  },
   loaderDeps: ({ search }) => ({ puzzle: search.puzzle, category: search.category }),
   loader: async ({ deps }) =>
     localAlgorithmRepository.list({
