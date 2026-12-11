@@ -166,9 +166,13 @@ same shell and patterns:
   viewer centered, answer area below.
 - **Theme**: dark-first (`.dark` on `<html>` by default, already applied
   in `__root.tsx`); light remains possible since the shadcn token set
-  defines both. Visual vocabulary: small uppercase section labels, thin
-  borders, monospace notation, restrained radius — no fake
-  request/response metaphors.
+  defines both. Visual vocabulary: small uppercase section labels,
+  monospace notation, small radius — no fake request/response metaphors.
+  Skin (user decision, 2026-12-11): neo-brutalist-lite over the Scalar
+  layout grammar above — layout/structure unchanged, but frames, cards,
+  and primary buttons carry 2px borders and a hatch (arsiran) offset
+  layer in place of solid hard shadows; dense lists (sidebar, catalog
+  grid) stay flat and hatch appears only on interactive elements.
 
 ### Pages & routes (MVP)
 
