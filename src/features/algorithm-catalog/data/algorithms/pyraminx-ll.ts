@@ -1,0 +1,57 @@
+import type { Algorithm } from "../../types/algorithm";
+
+export const ALGORITHMS: Algorithm[] = [
+  {
+    id: "01a263c6-cc8a-7000-9e6c-6f37c4c2678f",
+    slug: "pyraminx-ll-flip-2",
+    puzzleId: "pyraminx",
+    name: "LL Flip 2 Edges",
+    aliases: ["Flip 2"],
+    category: "LL",
+    alg: "R' L R L' U L' U' L",
+    recognition: { en: "Last-layer case: two edges are flipped, none are permuted." },
+    order: 1,
+  },
+  {
+    id: "01a263c6-cc8c-7100-897d-e4cf11b6b158",
+    slug: "pyraminx-ll-cycle-cw",
+    puzzleId: "pyraminx",
+    name: "LL Cycle CW",
+    category: "LL",
+    alg: "R' U' R U' R' U' R",
+    recognition: { en: "Last-layer case: the three edges cycle clockwise." },
+    order: 2,
+  },
+  {
+    id: "01a263c6-cc8c-7200-95cf-3a6388415450",
+    slug: "pyraminx-ll-cycle-ccw",
+    puzzleId: "pyraminx",
+    name: "LL Cycle CCW",
+    category: "LL",
+    alg: "R' U R U R' U R",
+    recognition: { en: "Last-layer case: the three edges cycle counter-clockwise." },
+    order: 3,
+  },
+  {
+    id: "01a263c6-cc8d-7300-90ef-618de5c5eb8c",
+    slug: "pyraminx-ll-flip-cycle-cw",
+    puzzleId: "pyraminx",
+    name: "LL Flip + Cycle CW",
+    category: "LL",
+    alg: "L U R U' R' L'",
+    recognition: { en: "Last-layer case: two edges flip while the three edges cycle clockwise." },
+    order: 4,
+  },
+  {
+    id: "01a263c6-cc8d-7400-ba19-46e5a982b2c4",
+    slug: "pyraminx-ll-flip-cycle-ccw",
+    puzzleId: "pyraminx",
+    name: "LL Flip + Cycle CCW",
+    category: "LL",
+    alg: "R' U' L' U L R",
+    recognition: {
+      en: "Last-layer case: two edges flip while the three edges cycle counter-clockwise.",
+    },
+    order: 5,
+  },
+];

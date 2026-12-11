@@ -1,0 +1,136 @@
+import type { NotationMove } from "../../types/notation-move";
+
+export const NOTATION_MOVES: NotationMove[] = [
+  {
+    id: "01a263c6-cc8d-7502-ba6f-2a14c378b72b",
+    token: "U",
+    puzzleId: "pyraminx",
+    name: "Up face",
+    description: {
+      en: "Turn the upright face clockwise, as viewed from the front.",
+      id: "Putar face tegak searah jarum jam, dilihat dari depan.",
+      jv: "Puteren face jejeg searah puteran jam, dideleng saka ngarep.",
+    },
+    order: 1,
+  },
+  {
+    id: "01a263c6-cc8d-7602-b1dc-57db27674731",
+    token: "L",
+    puzzleId: "pyraminx",
+    name: "Left face",
+    description: {
+      en: "Turn the left face clockwise, as viewed from the left.",
+      id: "Putar face kiri searah jarum jam, dilihat dari kiri.",
+      jv: "Puteren face kiwa searah puteran jam, dideleng saka kiwa.",
+    },
+    order: 2,
+  },
+  {
+    id: "01a263c6-cc8d-7702-ac98-28e027215433",
+    token: "R",
+    puzzleId: "pyraminx",
+    name: "Right face",
+    description: {
+      en: "Turn the right face clockwise, as viewed from the right.",
+      id: "Putar face kanan searah jarum jam, dilihat dari kanan.",
+      jv: "Puteren face tengen searah puteran jam, dideleng saka tengen.",
+    },
+    order: 3,
+  },
+  {
+    id: "01a263c6-cc8d-7802-aee0-7dc058872102",
+    token: "B",
+    puzzleId: "pyraminx",
+    name: "Back face",
+    description: {
+      en: "Turn the back face clockwise, as viewed from behind.",
+      id: "Putar face belakang searah jarum jam, dilihat dari belakang.",
+      jv: "Puteren face buri searah puteran jam, dideleng saka buri.",
+    },
+    order: 4,
+  },
+  {
+    id: "01a263c6-cc8d-7902-978e-241854d61f90",
+    token: "u",
+    puzzleId: "pyraminx",
+    name: "Up tip",
+    description: {
+      en: "Turn only the small tip piece at the top vertex.",
+      id: "Putar hanya potongan tip kecil di vertex atas.",
+      jv: "Puteren mung potongan tip cilik ing vertex ndhuwur.",
+    },
+    order: 5,
+  },
+  {
+    id: "01a263c6-cc8d-7a02-bc3a-40325ea4c775",
+    token: "l",
+    puzzleId: "pyraminx",
+    name: "Left tip",
+    description: {
+      en: "Turn only the small tip piece at the left vertex.",
+      id: "Putar hanya potongan tip kecil di vertex kiri.",
+      jv: "Puteren mung potongan tip cilik ing vertex kiwa.",
+    },
+    order: 6,
+  },
+  {
+    id: "01a263c6-cc8d-7b02-be97-b7781ae2543c",
+    token: "r",
+    puzzleId: "pyraminx",
+    name: "Right tip",
+    description: {
+      en: "Turn only the small tip piece at the right vertex.",
+      id: "Putar hanya potongan tip kecil di vertex kanan.",
+      jv: "Puteren mung potongan tip cilik ing vertex tengen.",
+    },
+    order: 7,
+  },
+  {
+    id: "01a263c6-cc8d-7c02-9b52-28a9c4d7230b",
+    token: "b",
+    puzzleId: "pyraminx",
+    name: "Back tip",
+    description: {
+      en: "Turn only the small tip piece at the back vertex.",
+      id: "Putar hanya potongan tip kecil di vertex belakang.",
+      jv: "Puteren mung potongan tip cilik ing vertex buri.",
+    },
+    order: 8,
+  },
+  {
+    id: "01a263c6-cc8d-7d02-8dec-5a66db3aa372",
+    token: "x",
+    puzzleId: "pyraminx",
+    name: "Rotate whole puzzle around the R axis",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as an R turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran R.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran R.",
+    },
+    order: 9,
+  },
+  {
+    id: "01a263c6-cc8d-7e02-9c44-d64e626a526d",
+    token: "y",
+    puzzleId: "pyraminx",
+    name: "Rotate whole puzzle around the U axis",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as a U turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran U.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran U.",
+    },
+    order: 10,
+  },
+  {
+    id: "01a263c6-cc8d-7f02-98d1-4346277b9db1",
+    token: "z",
+    puzzleId: "pyraminx",
+    name: "Rotate whole puzzle around the F axis",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as an F turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran F.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran F.",
+    },
+    order: 11,
+  },
+];

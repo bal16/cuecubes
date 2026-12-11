@@ -1,0 +1,136 @@
+import type { NotationMove } from "../../types/notation-move";
+
+export const NOTATION_MOVES: NotationMove[] = [
+  {
+    id: "01a263c6-cc8d-7003-8b35-ca8cb734e013",
+    token: "U",
+    puzzleId: "megaminx",
+    name: "Up face",
+    description: {
+      en: "Turn the top face clockwise, as viewed from above.",
+      id: "Putar face atas searah jarum jam, dilihat dari atas.",
+      jv: "Puteren face ndhuwur searah puteran jam, dideleng saka ndhuwur.",
+    },
+    order: 1,
+  },
+  {
+    id: "01a263c6-cc8d-7103-9435-547fa487fe58",
+    token: "F",
+    puzzleId: "megaminx",
+    name: "Front face",
+    description: {
+      en: "Turn the front face clockwise, as viewed from the front.",
+      id: "Putar face depan searah jarum jam, dilihat dari depan.",
+      jv: "Puteren face ngarep searah puteran jam, dideleng saka ngarep.",
+    },
+    order: 2,
+  },
+  {
+    id: "01a263c6-cc8d-7203-aff4-19a3929275bd",
+    token: "R",
+    puzzleId: "megaminx",
+    name: "Right face",
+    description: {
+      en: "Turn the right face clockwise, as viewed from the right.",
+      id: "Putar face kanan searah jarum jam, dilihat dari kanan.",
+      jv: "Puteren face tengen searah puteran jam, dideleng saka tengen.",
+    },
+    order: 3,
+  },
+  {
+    id: "01a263c6-cc8d-7303-969a-ea147ae0d2b9",
+    token: "BR",
+    puzzleId: "megaminx",
+    name: "Back-right face",
+    description: {
+      en: "Turn the back-right face clockwise, as viewed from outside that face.",
+      id: "Putar face belakang-kanan searah jarum jam, dilihat dari luar face itu.",
+      jv: "Puteren face buri-tengen searah puteran jam, dideleng saka njaba face iku.",
+    },
+    order: 4,
+  },
+  {
+    id: "01a263c6-cc8d-7403-bdf7-5b5c41bb12d2",
+    token: "BL",
+    puzzleId: "megaminx",
+    name: "Back-left face",
+    description: {
+      en: "Turn the back-left face clockwise, as viewed from outside that face.",
+      id: "Putar face belakang-kiri searah jarum jam, dilihat dari luar face itu.",
+      jv: "Puteren face buri-kiwa searah puteran jam, dideleng saka njaba face iku.",
+    },
+    order: 5,
+  },
+  {
+    id: "01a263c6-cc8d-7503-b4fe-bea7bf62fb23",
+    token: "L",
+    puzzleId: "megaminx",
+    name: "Left face",
+    description: {
+      en: "Turn the left face clockwise, as viewed from the left.",
+      id: "Putar face kiri searah jarum jam, dilihat dari kiri.",
+      jv: "Puteren face kiwa searah puteran jam, dideleng saka kiwa.",
+    },
+    order: 6,
+  },
+  {
+    id: "01a263c6-cc8d-7603-9ba8-fded7bfa60eb",
+    token: "B",
+    puzzleId: "megaminx",
+    name: "Back face",
+    description: {
+      en: "Turn the back face clockwise, as viewed from behind.",
+      id: "Putar face belakang searah jarum jam, dilihat dari belakang.",
+      jv: "Puteren face buri searah puteran jam, dideleng saka buri.",
+    },
+    order: 7,
+  },
+  {
+    id: "01a263c6-cc8d-7703-b5fd-f316c0257ea7",
+    token: "D",
+    puzzleId: "megaminx",
+    name: "Down face",
+    description: {
+      en: "Turn the bottom face clockwise, as viewed from below.",
+      id: "Putar face bawah searah jarum jam, dilihat dari bawah.",
+      jv: "Puteren face ngisor searah puteran jam, dideleng saka ngisor.",
+    },
+    order: 8,
+  },
+  {
+    id: "01a263c6-cc8d-7803-87f8-083b5977d9de",
+    token: "x",
+    puzzleId: "megaminx",
+    name: "Rotate whole puzzle around the R axis",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as an R turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran R.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran R.",
+    },
+    order: 9,
+  },
+  {
+    id: "01a263c6-cc8d-7903-8efa-50560a52cebf",
+    token: "y",
+    puzzleId: "megaminx",
+    name: "Rotate whole puzzle around the U axis",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as a U turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran U.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran U.",
+    },
+    order: 10,
+  },
+  {
+    id: "01a263c6-cc8d-7a03-8e72-0a847e43b293",
+    token: "z",
+    puzzleId: "megaminx",
+    name: "Rotate whole puzzle around the F axis",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as an F turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran F.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran F.",
+    },
+    order: 11,
+  },
+];
