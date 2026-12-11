@@ -1,7 +1,4 @@
-/**
- * Puzzle identifiers shared across features. Values mirror cubing.js
- * `PuzzleID`s; defined locally so domain types never import `cubing/*`.
- */
+// Local mirror of cubing.js PuzzleID values; domain types must not import cubing.
 export type PuzzleId =
   | "2x2x2"
   | "3x3x3"

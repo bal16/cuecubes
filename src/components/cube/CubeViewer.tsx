@@ -17,7 +17,6 @@ type CurrentMoveInfoListener = Parameters<
 >[0];
 
 export interface CubeViewerProps {
-  /** Any cubing.js puzzle ID (e.g. "3x3x3", "2x2x2"). Defaults to "3x3x3". */
   puzzle?: PuzzleID;
   alg: string;
   setupAlg?: string;
@@ -25,22 +24,14 @@ export interface CubeViewerProps {
   stickering?: CubeStickering;
   visualization?: CubeVisualization;
   backView?: CubeBackView;
-  /** Playback speed multiplier (`tempoScale` in cubing.js). */
+  /** Speed multiplier; 1 = normal speed. */
   speed?: number;
-  /** Show the built-in playback control panel. Defaults to true. */
   showControls?: boolean;
-  /** Called with the executing move (e.g. "R", "U'") or null when idle. */
   onCurrentMove?: (move: string | null) => void;
   className?: string;
 }
 
-/**
- * The only component allowed to import `cubing/*`.
- *
- * `cubing/twisty` is loaded lazily on the client so SSR routes and list
- * pages never pay for (or execute) the 3D player. All `experimental*`
- * cubing.js access is confined to this file.
- */
+// Sole cubing/twisty importer; lazy client-only import keeps SSR/list pages 3D-free.
 export function CubeViewer({
   puzzle = "3x3x3",
   alg,
@@ -63,9 +54,7 @@ export function CubeViewer({
     onCurrentMoveRef.current = onCurrentMove;
   }, [onCurrentMove]);
 
-  // Create the player once (client-only, lazy import). Alg/speed changes
-  // after mount are applied by the effects below instead of recreating
-  // the player.
+  // Mount once; alg/speed updates run through the effects below.
   useEffect(() => {
     const host = hostRef.current;
     if (!host) {
@@ -85,8 +74,7 @@ export function CubeViewer({
         alg,
         controlPanel: showControls ? "bottom-row" : "none",
         background: "none",
-        // Floating ghost facelets clutter the view (spike finding);
-        // use backView instead when the back face matters.
+        // Ghost facelets clutter the view; use backView for the back face.
         hintFacelets: "none",
       };
       if (setupAlg !== undefined) config.experimentalSetupAlg = setupAlg;
@@ -123,7 +111,6 @@ export function CubeViewer({
       playerRef.current = null;
       host.replaceChildren();
     };
-    // Mount-only by design (see comment above).
   }, []);
 
   useEffect(() => {
@@ -140,9 +127,7 @@ export function CubeViewer({
     }
   }, [speed]);
 
-  // Note: plain string join, not cn() — tailwind-merge would drop the
-  // arbitrary-variant sizing classes as conflicts with the caller's
-  // own w-/h- utilities.
+  // Plain join, not cn(): tailwind-merge drops these as w-/h- conflicts.
   const hostClassName = "[&>twisty-player]:block [&>twisty-player]:h-full [&>twisty-player]:w-full";
   return (
     <div ref={hostRef} className={className ? `${hostClassName} ${className}` : hostClassName} />

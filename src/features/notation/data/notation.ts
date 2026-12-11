@@ -1,14 +1,9 @@
 import type { NotationMove } from "../types/notation-move";
 
-/** Schema version of this dataset; bump on any shape change. */
+/** Bump on shape change. */
 export const DATASET_VERSION = 1;
 
-/**
- * Base notation moves for 3x3x3 (WCA notation). Each entry is the base
- * token without modifiers: append nothing for clockwise, `'` for
- * counter-clockwise, and `2` for a double turn (e.g. `R`, `R'`, `R2`).
- * IDs are UUIDv7s generated once at curation time and stored literally.
- */
+// Base tokens only; modifiers appended by users: none = clockwise, ' = counter-clockwise, 2 = double.
 export const NOTATION_MOVES: NotationMove[] = [
   {
     id: "01a2626c-1898-7226-8c53-d3df2be14ccd",

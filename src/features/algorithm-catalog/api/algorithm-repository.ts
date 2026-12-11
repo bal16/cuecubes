@@ -5,16 +5,9 @@ import type { PuzzleId } from "@/types/puzzle-id";
 export interface AlgorithmFilter {
   puzzleId?: PuzzleId;
   category?: AlgorithmCategory;
-  /** Case-insensitive substring match over name, slug, and aliases. */
   search?: string;
 }
 
-/**
- * Data-access boundary for algorithms. Implemented today by the local
- * curated dataset; a CMS/database client can replace this implementation
- * without touching components or types. All methods are async-shaped
- * from day one.
- */
 export interface AlgorithmRepository {
   list(filter?: AlgorithmFilter): Promise<Algorithm[]>;
   getBySlug(slug: string): Promise<Algorithm | null>;

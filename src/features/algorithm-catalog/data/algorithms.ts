@@ -1,16 +1,9 @@
 import type { Algorithm } from "../types/algorithm";
 
-/** Schema version of this dataset; bump on any shape change. */
+/** Bump on shape change. */
 export const DATASET_VERSION = 1;
 
-/**
- * Curated 3x3x3 OLL (57) and PLL (21) algorithms.
- *
- * Notation facts sourced from the Speedsolving wiki (OLL/PLL pages,
- * accessed 2026-12-11); primary (first-listed) algorithm per case,
- * pre-AUF stripped and repeat groups expanded. IDs are UUIDv7s
- * generated once at curation time and stored literally.
- */
+// Source: Speedsolving wiki OLL/PLL (accessed 2026-12-11), first-listed alg per case, pre-AUF stripped, repeats expanded.
 export const ALGORITHMS: Algorithm[] = [
   {
     id: "01a2626d-4c5f-76b6-a2a5-69f36c0262f6",
