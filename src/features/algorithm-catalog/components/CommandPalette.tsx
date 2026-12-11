@@ -102,12 +102,22 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
 
   const trimmedQuery = query.trim();
 
+  // Prefix shortcuts: ">" site settings, "#" pages, "@" algorithms only.
+  type PaletteMode = "all" | "algorithms" | "pages" | "settings";
+  const PREFIX_MODES: Record<string, PaletteMode> = {
+    ">": "settings",
+    "#": "pages",
+    "@": "algorithms",
+  };
+  const mode: PaletteMode = PREFIX_MODES[trimmedQuery[0] ?? ""] ?? "all";
+  const effectiveQuery = mode === "all" ? trimmedQuery : trimmedQuery.slice(1).trim();
+
   const algorithmResults = useMemo(() => {
-    if (!trimmedQuery || !index) {
+    if (!effectiveQuery || !index || (mode !== "all" && mode !== "algorithms")) {
       return [];
     }
-    return searchAlgorithms(index, trimmedQuery, activePuzzle);
-  }, [index, trimmedQuery, activePuzzle]);
+    return searchAlgorithms(index, effectiveQuery, activePuzzle);
+  }, [index, effectiveQuery, activePuzzle, mode]);
 
   const algorithmGroups = useMemo(
     () =>
@@ -119,11 +129,11 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   );
 
   const favoriteItems = useMemo(() => {
-    if (!index || trimmedQuery) {
+    if (!index || mode !== "all" || effectiveQuery) {
       return [];
     }
     return index.filter((algorithm) => favoriteIds.includes(algorithm.slug)).slice(0, 8);
-  }, [favoriteIds, index, trimmedQuery]);
+  }, [favoriteIds, index, effectiveQuery, mode]);
 
   const pages = [
     {
@@ -164,14 +174,18 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     },
   ] as const;
 
-  const visiblePages = trimmedQuery
-    ? pages.filter((page) =>
-        `${page.title} ${page.keywords}`
-          .toLowerCase()
-          .split(" ")
-          .some((token) => token.includes(trimmedQuery.toLowerCase().split(" ")[0] as string)),
-      )
-    : pages;
+  const matchesFirstToken = (text: string) =>
+    text
+      .toLowerCase()
+      .split(" ")
+      .some((token) => token.includes(effectiveQuery.toLowerCase().split(" ")[0] as string));
+
+  const visiblePages =
+    mode === "settings" || mode === "algorithms"
+      ? []
+      : effectiveQuery
+        ? pages.filter((page) => matchesFirstToken(`${page.title} ${page.keywords}`))
+        : pages;
 
   function selectPuzzle(puzzleId: ContentPuzzleId) {
     setActivePuzzle(puzzleId);
@@ -233,14 +247,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     })),
   ];
 
-  const visibleSettings = trimmedQuery
-    ? settingsItems.filter((item) =>
-        `${item.title} ${item.keywords}`
-          .toLowerCase()
-          .split(" ")
-          .some((token) => token.includes(trimmedQuery.toLowerCase().split(" ")[0] as string)),
-      )
-    : settingsItems;
+  const visibleSettings =
+    mode === "pages" || mode === "algorithms"
+      ? []
+      : effectiveQuery
+        ? settingsItems.filter((item) => matchesFirstToken(`${item.title} ${item.keywords}`))
+        : settingsItems;
 
   function renderSettingsItem(item: SettingsItem) {
     const Icon = item.icon;
@@ -299,6 +311,17 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           value={query}
           onValueChange={setQuery}
         />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 pt-2 text-xs text-muted-foreground">
+          <span>
+            <span className="font-mono font-medium text-foreground">&gt;</span> settings
+          </span>
+          <span>
+            <span className="font-mono font-medium text-foreground">@</span> algorithms
+          </span>
+          <span>
+            <span className="font-mono font-medium text-foreground">#</span> pages
+          </span>
+        </div>
         <CommandList className="max-h-80">
           <CommandEmpty>{t(language, "search.empty")}</CommandEmpty>
           {index === null ? (
