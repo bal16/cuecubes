@@ -59,6 +59,13 @@ memorizing cases, and anyone who wants to paste an algorithm and see it in
 7. **Everything localized.** UI copy comes from the message catalog
    (`en` source, plus `id` and `jv`); see §9.
 
+**Dials:** ENERGY 1 / RHYTHM 2 / MOTION 1. Calm documentation energy; a
+consistent system with page-type breaks (card grids, two-pane detail,
+timer); hover and transition motion only, with the theme wipe as functional
+feedback that respects reduced motion. Design Read: a reference and
+learning tool for cubers, in a documentation grammar with a
+neo-brutalist-lite skin.
+
 ## 3. Brand
 
 - **Wordmark:** `Cue` + `Cubes` in `--brand-accent`, set in Bricolage
