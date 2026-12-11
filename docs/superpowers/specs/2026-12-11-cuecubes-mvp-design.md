@@ -136,6 +136,35 @@ all repository documents and code are in English.
   elements are used only inside this wrapper. Built and verified by the
   Phase 0 spike (see spike results below).
 
+### UI direction: Scalar-inspired layout language
+
+Adopted from Scalar's API-reference design (`https://github.com/scalar/scalar`)
+as a layout grammar — **not** the `@scalar/api-reference` package, which
+renders OpenAPI documents rather than our React pages. Every page uses the
+same shell and patterns:
+
+- **App shell**: left sidebar (logo; Notation; Algorithms with OLL/PLL
+  entries; Favorites), collapsible to a drawer/top-bar on mobile. A
+  command-palette search (Cmd+K) over algorithms is planned for a later
+  phase.
+- **Detail pages (two-pane)**: content column on the left (title, chips,
+  recognition, fingertricks, mirror/prev/next), sticky `CubeViewer` rail
+  on the right with token bar and playback controls under it — the
+  position Scalar reserves for its always-visible sample panel. On mobile
+  this stacks (viewer first, no sticky rail).
+- **List pages**: catalog and favorites render algorithm cards with
+  generated SVG thumbnails in a grid; notation renders move cards with
+  large monospace tokens.
+- **Home**: learning-path sections/cards (Notation → PLL → OLL) plus an
+  algorithm-of-the-day card, inside the same shell.
+- **Trainer (Phase 2, the one exception)**: focus mode — sidebar hidden,
+  viewer centered, answer area below.
+- **Theme**: dark-first (`.dark` on `<html>` by default, already applied
+  in `__root.tsx`); light remains possible since the shadcn token set
+  defines both. Visual vocabulary: small uppercase section labels, thin
+  borders, monospace notation, restrained radius — no fake
+  request/response metaphors.
+
 ### Pages & routes (MVP)
 
 - `/` — home learning path: start from Notation → PLL → OLL; an
@@ -149,7 +178,8 @@ all repository documents and code are in English.
   (default puzzle `3x3x3`); the list uses generated SVG thumbnails from
   the per-puzzle strategy registry with **no** WebGL; text filter and
   favorite/mastered status.
-- `/algorithms/$id` — detail: one large CubeViewer (`setup-anchor=end`,
+- `/algorithms/$id` — detail (two-pane, Scalar-inspired; `$id` is the
+  algorithm slug): one large CubeViewer (`setup-anchor=end`,
   stickering per category where supported), play/pause/step controls,
   speed slider, notation tokens highlighted in sync (`currentMoveInfo`),
   AUF/camera-preset buttons, side-by-side back view,
