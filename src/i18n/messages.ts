@@ -13,6 +13,8 @@ const en = {
     "Every turn symbol for your current puzzle, from face moves to rotations.",
   "home.pllDescription": "Permute the last layer. Start with the most common cases.",
   "home.ollDescription": "Orient the last layer. Fifty-seven cases, one pattern at a time.",
+  "home.f2lDescription":
+    "Pair a corner with its edge and insert both at once — the first two layers in one move.",
   "home.twoByTwoDescription":
     "Ortega method: 7 OLL and 8 PBL algorithms built from the 3x3 cases you know.",
   "home.pyraminxDescription":
@@ -65,6 +67,8 @@ const id: Record<MessageKey, string> = {
   "home.pllDescription": "Permutasi lapisan terakhir. Mulai dari kasus yang paling umum.",
   "home.ollDescription":
     "Orientasi lapisan terakhir. Lima puluh tujuh kasus, satu pola pada satu waktu.",
+  "home.f2lDescription":
+    "Pasangkan corner dengan edge-nya lalu masukkan keduanya sekaligus — dua layer pertama dalam satu gerakan.",
   "home.twoByTwoDescription":
     "Metode Ortega: 7 OLL dan 8 PBL dibangun dari kasus 3x3 yang sudah kamu tahu.",
   "home.pyraminxDescription":
