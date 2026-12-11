@@ -46,9 +46,9 @@ const en = {
   "about.featureNotation":
     "Notation reference for every puzzle, from face turns and slices to wide and inner-slice moves, each explained with a 3D demo.",
   "about.featureTimer":
-    "A built-in timer with official scrambles for the selected puzzle, hold-to-arm start, and best / Ao5 / Ao12 statistics with a persistent solve history.",
+    "A built-in timer with WCA-format scrambles for the selected puzzle, hold-to-arm start, and best / Ao5 / Ao12 statistics with a persistent solve history.",
   "about.featureFavorites":
-    "Favorites and mastered tracking, instant search (Cmd/Ctrl+K), dark mode, and three interface languages. All preferences stay in your browser.",
+    "Favorites and mastered tracking, search from the command palette (Cmd/Ctrl+K), dark mode, and three interface languages. All preferences stay in your browser.",
   "about.learningHeading": "How to learn with CueCubes",
   "about.learningDescription":
     "On 3x3x3, follow CFOP in order: notation first, then F2L, OLL, and PLL. The other puzzles have their own paths: Ortega for 2x2x2, layer-by-layer for Pyraminx, a staged last layer for Megaminx, and reduction plus parity for 4x4x4. Start from the puzzle switcher in the sidebar.",
@@ -164,9 +164,9 @@ const id: Record<MessageKey, string> = {
   "about.featureNotation":
     "Referensi notasi untuk setiap puzzle, dari gerakan wajah dan slice sampai wide dan inner-slice, masing-masing dijelaskan dengan demo 3D.",
   "about.featureTimer":
-    "Timer bawaan dengan scramble resmi untuk puzzle terpilih, mulai dengan tahan-untuk-arm, dan statistik best / Ao5 / Ao12 dengan riwayat solve yang tersimpan.",
+    "Timer bawaan dengan scramble format WCA untuk puzzle terpilih, mulai dengan tahan-untuk-arm, dan statistik best / Ao5 / Ao12 dengan riwayat solve yang tersimpan.",
   "about.featureFavorites":
-    "Pelacakan favorit dan mastered, pencarian instan (Cmd/Ctrl+K), mode gelap, dan tiga bahasa antarmuka. Semua preferensi tetap di browsermu.",
+    "Pelacakan favorit dan mastered, pencarian lewat palet perintah (Cmd/Ctrl+K), mode gelap, dan tiga bahasa antarmuka. Semua preferensi tetap di browsermu.",
   "about.learningHeading": "Cara belajar dengan CueCubes",
   "about.learningDescription":
     "Di 3x3x3, ikuti CFOP secara berurutan: notasi dulu, lalu F2L, OLL, dan PLL. Puzzle lain punya jalurnya sendiri: Ortega untuk 2x2x2, layer-by-layer untuk Pyraminx, last layer bertahap untuk Megaminx, dan reduksi plus parity untuk 4x4x4. Mulai dari pengalih puzzle di sidebar.",
@@ -274,9 +274,9 @@ const jv: Record<MessageKey, string> = {
   "about.featureNotation":
     "Referensi notasi kanggo saben puzzle, saka gerakan wajah lan slice nganti wide lan inner-slice, saben-saben dijlentrehake nganggo demo 3D.",
   "about.featureTimer":
-    "Timer bawaan kanthi scramble resmi kanggo puzzle sing dipilih, miwiti karo tahan-kanggo-arm, lan statistik best / Ao5 / Ao12 kanthi riwayat solve sing kesimpen.",
+    "Timer bawaan kanthi scramble format WCA kanggo puzzle sing dipilih, miwiti karo tahan-kanggo-arm, lan statistik best / Ao5 / Ao12 kanthi riwayat solve sing kesimpen.",
   "about.featureFavorites":
-    "Pelacakan favorit lan mastered, panelusuran cepet (Cmd/Ctrl+K), mode peteng, lan telung basa antarmuka. Kabeh pilihan tetep ing browsermu.",
+    "Pelacakan favorit lan mastered, panelusuran liwat palet prentah (Cmd/Ctrl+K), mode peteng, lan telung basa antarmuka. Kabeh pilihan tetep ing browsermu.",
   "about.learningHeading": "Carane sinau nganggo CueCubes",
   "about.learningDescription":
     "Ing 3x3x3, melu CFOP kanthi urutan: notasi dhisik, banjur F2L, OLL, lan PLL. Puzzle liyane nduweni dalane dhewe: Ortega kanggo 2x2x2, layer-by-layer kanggo Pyraminx, last layer bertahap kanggo Megaminx, lan reduksi plus parity kanggo 4x4x4. Awitna saka pangalih puzzle ing sidebar.",
