@@ -5,6 +5,7 @@ import {
   HeartIcon,
   PentagonIcon,
   SquaresFourIcon,
+  StackIcon,
   TextAaIcon,
   TriangleIcon,
 } from "@phosphor-icons/react";
@@ -49,11 +50,11 @@ const LEARNING_PATH_LINKS: PathLink[] = [
   },
   {
     kind: "algorithms",
-    title: "PLL",
-    descriptionKey: "home.pllDescription",
-    icon: SquaresFourIcon,
+    title: "F2L",
+    descriptionKey: "home.f2lDescription",
+    icon: StackIcon,
     puzzle: "3x3x3",
-    category: "PLL",
+    category: "F2L",
   },
   {
     kind: "algorithms",
@@ -62,6 +63,14 @@ const LEARNING_PATH_LINKS: PathLink[] = [
     icon: SquaresFourIcon,
     puzzle: "3x3x3",
     category: "OLL",
+  },
+  {
+    kind: "algorithms",
+    title: "PLL",
+    descriptionKey: "home.pllDescription",
+    icon: SquaresFourIcon,
+    puzzle: "3x3x3",
+    category: "PLL",
   },
 ];
 
@@ -157,7 +166,7 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
 
       <section aria-label="Learning path" className="flex flex-col gap-3">
         <h2 className={SECTION_HEADING_CLASS_NAME}>Learning path</h2>
-        {renderCards(LEARNING_PATH_LINKS)}
+        {renderCards(LEARNING_PATH_LINKS, "grid gap-4 sm:grid-cols-2 lg:grid-cols-4")}
       </section>
 
       <section aria-label="More puzzles" className="flex flex-col gap-3">
