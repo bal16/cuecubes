@@ -172,7 +172,7 @@ the framework-mandated route files below.
   The one exception is the stable `cubing/alg` parser (`Alg`), which data
   validation code and tests may import to parse/validate notation strings.
   A second narrow exception is the catalog thumbnail renderer
-  (`features/algorithm-catalog/thumbnails/`), which may dynamically import
+  (`src/components/algorithm-thumbnail/`), which may dynamically import
   `cubing/puzzles` + `ExperimentalSVGAnimator` client-only to draw static
   SVG thumbnails from patterns — never in list-page SSR.
 - `CubeViewer` exposes a small typed prop surface (`puzzle`, `alg`,
@@ -245,7 +245,7 @@ through the feature's data layer (`api/` hooks over a repository).
   and must be a value valid for that entity's puzzle.
 - **Thumbnails are derived, never stored**: list thumbnails are generated
   from algorithm data (alg/setupAlg/pattern) by a per-puzzle strategy
-  registry in the catalog feature (`features/algorithm-catalog/thumbnails/`),
+  registry in the catalog feature (`src/components/algorithm-thumbnail/`),
   keyed by `puzzleId`. The spike proved small 2D-LL players render blank,
   so the 3x3 strategy is a self-generated SVG; other puzzles register
   their own strategy (or an explicit fallback) instead of hardcoding 3x3

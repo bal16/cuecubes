@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import type { Algorithm } from "../types/algorithm";
+import type { Algorithm } from "@/features/algorithm-catalog/types/algorithm";
 import type { KPuzzle } from "cubing/kpuzzle";
 import type { PuzzleId } from "@/types/puzzle-id";
 

@@ -7,7 +7,7 @@ import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { Input } from "@/components/ui/input";
 import { cn } from "cn";
 
-import { AlgorithmThumbnail } from "../thumbnails/AlgorithmThumbnail";
+import { AlgorithmThumbnail } from "@/components/algorithm-thumbnail/AlgorithmThumbnail";
 import type { Algorithm, AlgorithmCategory } from "../types/algorithm";
 import type { PuzzleId } from "@/types/puzzle-id";
 
