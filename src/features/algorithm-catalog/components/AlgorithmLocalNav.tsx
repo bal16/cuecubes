@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { CaretRight } from "@phosphor-icons/react";
+import { CaretRight, SquaresFour } from "@phosphor-icons/react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "cn";
 
@@ -72,6 +72,16 @@ export function AlgorithmLocalNav() {
 
   return (
     <SidebarMenu className="px-2">
+      <SidebarMenuItem>
+        <SidebarMenuButton
+          tooltip="All algorithms"
+          render={<Link to="/algorithms" search={{ puzzle, category: undefined }} />}
+          isActive={pathname === "/algorithms" && !activeCategory}
+        >
+          <SquaresFour />
+          <span>All algorithms</span>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
       {grouped.map(({ category, algorithms: categoryAlgorithms }) => (
         <SidebarMenuItem key={category}>
           <Collapsible
