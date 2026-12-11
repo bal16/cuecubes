@@ -9,7 +9,7 @@ import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { MasteredToggleButton } from "@/components/favorites/MasteredToggleButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { resolveLocalizedText, t } from "@/i18n/messages";
+import { formatMessage, resolveLocalizedText, t, type MessageKey } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 import { cn } from "cn";
 
@@ -37,7 +37,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
   const [seekRequest, setSeekRequest] = useState<{ index: number; nonce: number } | null>(null);
   const [speed, setSpeed] = useState<number>(1);
   const [playgroundInput, setPlaygroundInput] = useState("");
-  const [playgroundError, setPlaygroundError] = useState<string | null>(null);
+  const [playgroundError, setPlaygroundError] = useState<MessageKey | null>(null);
   const [customAlg, setCustomAlg] = useState<string | null>(null);
 
   const displayedAlg = customAlg ?? algorithm.alg;
@@ -62,7 +62,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
       <nav
-        aria-label="Breadcrumb"
+        aria-label={t(language, "detail.breadcrumbLabel")}
         className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground"
       >
         <Link
@@ -70,7 +70,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
           search={{ puzzle: algorithm.puzzleId, category: undefined }}
           className="inline-flex min-h-11 items-center hover:text-foreground"
         >
-          Algorithms
+          {t(language, "catalog.title")}
         </Link>
         <CaretRightIcon className="size-3.5" aria-hidden="true" />
         <Link
@@ -131,7 +131,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
 
           <div>
             <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-              Recognition
+              {t(language, "detail.recognitionHeading")}
             </h2>
             <p className="mt-2 leading-7">
               {resolveLocalizedText(language, algorithm.recognition)}
@@ -141,7 +141,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
           {algorithm.fingertricks ? (
             <div>
               <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Fingertricks
+                {t(language, "detail.fingertricksHeading")}
               </h2>
               <p className="mt-2 leading-7">
                 {resolveLocalizedText(language, algorithm.fingertricks)}
@@ -151,7 +151,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
 
           {algorithm.mirrorOf ? (
             <p className="text-sm text-muted-foreground">
-              Mirror case:{" "}
+              {t(language, "detail.mirrorCase")}{" "}
               <Link
                 to="/algorithms/$id"
                 params={{ id: algorithm.mirrorOf }}
@@ -164,7 +164,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
 
           <div>
             <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-              Playground
+              {t(language, "detail.playgroundHeading")}
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               {t(language, "detail.playgroundDescription")}
@@ -177,16 +177,16 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
                   if (e.key === "Enter") applyPlayground();
                 }}
                 placeholder="R U R' U R U2' R'"
-                aria-label="Custom algorithm"
+                aria-label={t(language, "detail.customAlgLabel")}
                 className="font-mono"
               />
               <Button type="button" onClick={applyPlayground}>
-                Apply
+                {t(language, "detail.apply")}
               </Button>
             </div>
             {playgroundError ? (
               <p role="alert" className="mt-2 text-sm text-destructive">
-                {playgroundError}
+                {t(language, playgroundError)}
               </p>
             ) : null}
             {customAlg ? (
@@ -201,12 +201,15 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
                   setHighlightIndex(null);
                 }}
               >
-                Reset to {algorithm.name}
+                {formatMessage(t(language, "detail.resetTo"), { name: algorithm.name })}
               </Button>
             ) : null}
           </div>
 
-          <nav aria-label="Adjacent algorithms" className="mt-auto flex flex-wrap gap-3 pt-4">
+          <nav
+            aria-label={t(language, "detail.adjacentLabel")}
+            className="mt-auto flex flex-wrap gap-3 pt-4"
+          >
             {previous ? (
               <Link
                 to="/algorithms/$id"
@@ -246,7 +249,9 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
             />
           </div>
           <SpeedSelector speed={speed} onSpeedChange={setSpeed} />
-          <p className="text-sm text-muted-foreground">Active move: {activeMove ?? "—"}</p>
+          <p className="text-sm text-muted-foreground">
+            {formatMessage(t(language, "detail.activeMove"), { move: activeMove ?? "—" })}
+          </p>
         </aside>
       </div>
     </main>
