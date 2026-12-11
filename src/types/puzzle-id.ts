@@ -12,3 +12,12 @@ export type PuzzleId =
   | "clock"
   | "square1"
   | "fto";
+
+/** Puzzles with a curated dataset in this app; the puzzle switcher offers only these. */
+export const CONTENT_PUZZLE_IDS = ["3x3x3", "2x2x2"] as const satisfies readonly PuzzleId[];
+
+export type ContentPuzzleId = (typeof CONTENT_PUZZLE_IDS)[number];
+
+export function isContentPuzzleId(value: unknown): value is ContentPuzzleId {
+  return typeof value === "string" && (CONTENT_PUZZLE_IDS as readonly string[]).includes(value);
+}
