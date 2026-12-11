@@ -122,8 +122,11 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const effectiveQuery = mode === "all" ? trimmedQuery : trimmedQuery.slice(1).trim();
 
   const algorithmResults = useMemo(() => {
-    if (!effectiveQuery || !index || (mode !== "all" && mode !== "algorithms")) {
+    if (!index || (mode !== "all" && mode !== "algorithms")) {
       return [];
+    }
+    if (!effectiveQuery) {
+      return mode === "algorithms" ? index : [];
     }
     return searchAlgorithms(index, effectiveQuery, activePuzzle);
   }, [index, effectiveQuery, activePuzzle, mode]);
