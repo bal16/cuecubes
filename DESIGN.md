@@ -117,6 +117,14 @@ Inter + Space Grotesk are preloaded in production (`src/routes/__root.tsx`).
 | Brand   | Bricolage Grotesque Variable | `font-brand`   | wordmark, share-card wordmark                                      |
 | Mono    | JetBrains Mono Variable      | `font-mono`    | alg tokens, scrambles, timer digits, `⌘K` kbd hints                |
 
+Font reasons: Inter is the neutral UI text face, chosen for legibility at
+`text-sm` in dense navigation and catalog text without a display character
+competing with the notation. Space Grotesk is the display face for
+headings, its geometric, blocky letterforms echoing the cube geometry and
+ink-border shapes of the skin without becoming a novelty face. JetBrains
+Mono carries every notation string so moves align (principle 5 above);
+Bricolage Grotesque is reserved for the wordmark (section 3).
+
 Observed type scale: page `h1` `text-3xl font-semibold`; section labels
 `text-xs font-medium uppercase tracking-wider text-muted-foreground`; body
 `text-sm`–base with `leading-relaxed` (prose on detail pages `leading-7`);
