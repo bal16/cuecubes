@@ -3,6 +3,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { localAlgorithmRepository } from "@/features/algorithm-catalog/api/algorithm-repository";
 import { AlgorithmCatalogScreen } from "@/features/algorithm-catalog/screens/AlgorithmCatalogScreen";
 import type { AlgorithmCategory } from "@/features/algorithm-catalog/types/algorithm";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import { isContentPuzzleId, type PuzzleId } from "@/types/puzzle-id";
 
 const CATEGORIES_BY_PUZZLE: Partial<Record<PuzzleId, AlgorithmCategory[]>> = {
@@ -37,6 +38,18 @@ export const Route = createFileRoute("/_app/algorithms/")({
       puzzleId: deps.puzzle,
       category: deps.category,
     });
+  },
+  head: ({ match }) => {
+    const puzzle = match.search.puzzle ?? "3x3x3";
+    const category = match.search.category;
+    const title = category ? `${category} algorithms (${puzzle})` : `Algorithms (${puzzle})`;
+    const description = category
+      ? `Browse ${category} algorithms for ${puzzle} with pattern thumbnails and interactive 3D playback.`
+      : `Browse algorithms for ${puzzle} with pattern thumbnails and interactive 3D playback.`;
+    const path = category
+      ? `/algorithms?puzzle=${puzzle}&category=${category}`
+      : `/algorithms?puzzle=${puzzle}`;
+    return buildPageMetadata({ title, description, path });
   },
   component: AlgorithmCatalogRoute,
 });

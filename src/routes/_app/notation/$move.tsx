@@ -2,6 +2,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 
 import { localNotationRepository } from "@/features/notation/api/notation-repository";
 import { NotationDetailScreen } from "@/features/notation/screens/NotationDetailScreen";
+import { buildPageMetadata } from "@/lib/page-metadata";
 import { isContentPuzzleId, type PuzzleId } from "@/types/puzzle-id";
 
 export const Route = createFileRoute("/_app/notation/$move")({
@@ -22,6 +23,21 @@ export const Route = createFileRoute("/_app/notation/$move")({
       throw notFound();
     }
     return move;
+  },
+  head: ({ loaderData }) => {
+    const move = loaderData;
+    if (!move) {
+      return buildPageMetadata({
+        title: "Notation",
+        description: "Move tokens and what each one turns.",
+        path: "/notation",
+      });
+    }
+    return buildPageMetadata({
+      title: `${move.token} notation (${move.puzzleId})`,
+      description: move.description.en,
+      path: `/notation/${move.token}?puzzle=${move.puzzleId}`,
+    });
   },
   component: NotationDetailRoute,
 });
