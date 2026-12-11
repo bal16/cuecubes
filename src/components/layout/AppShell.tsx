@@ -93,8 +93,8 @@ export function AppShell({
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader>
-          <span className="truncate px-2 py-1 text-base font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
-            CueCubes
+          <span className="truncate px-2 py-1 font-brand text-base font-extrabold tracking-tight group-data-[collapsible=icon]:hidden">
+            Cue<span className="text-brand-accent">Cubes</span>
           </span>
           <PuzzleSwitcher />
         </SidebarHeader>
@@ -174,7 +174,9 @@ export function AppShell({
       <SidebarInset>
         <header className="flex h-14 items-center gap-2 border-b px-4 md:hidden">
           <SidebarTrigger />
-          <span className="text-base font-semibold tracking-tight">CueCubes</span>
+          <span className="font-brand text-base font-extrabold tracking-tight">
+            Cue<span className="text-brand-accent">Cubes</span>
+          </span>
         </header>
         {children}
       </SidebarInset>
