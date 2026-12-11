@@ -4,6 +4,7 @@ import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
 import { CubeViewer } from "@/components/cube/CubeViewer";
+import { SpeedSelector } from "@/components/cube/SpeedSelector";
 import { Button } from "@/components/ui/button";
 import { resolveLocalizedText, t, type MessageKey } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
@@ -22,8 +23,6 @@ const VARIANT_DESCRIPTION_KEYS: Record<VariantSuffix, MessageKey> = {
   "'": "notation.modifierPrime",
   "2": "notation.modifierDouble",
 };
-
-const SPEEDS = [0.5, 1, 2] as const;
 
 export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
   const language = useSettingsStore((s) => s.language);
@@ -77,25 +76,7 @@ export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
               </Button>
             ))}
           </div>
-          <div
-            className="flex flex-wrap items-center gap-2"
-            role="group"
-            aria-label="Playback speed"
-          >
-            {SPEEDS.map((option) => (
-              <Button
-                key={option}
-                type="button"
-                variant={speed === option ? "default" : "outline"}
-                size="sm"
-                className="min-h-11"
-                aria-pressed={speed === option}
-                onClick={() => setSpeed(option)}
-              >
-                {`${option}x`}
-              </Button>
-            ))}
-          </div>
+          <SpeedSelector speed={speed} onSpeedChange={setSpeed} />
         </aside>
       </div>
     </main>

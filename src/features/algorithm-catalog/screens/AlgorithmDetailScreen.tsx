@@ -4,6 +4,7 @@ import { ArrowLeftIcon, ArrowRightIcon, CaretRightIcon } from "@phosphor-icons/r
 import { Link } from "@tanstack/react-router";
 
 import { CubeViewer, type CubeStickering } from "@/components/cube/CubeViewer";
+import { SpeedSelector } from "@/components/cube/SpeedSelector";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { MasteredToggleButton } from "@/components/favorites/MasteredToggleButton";
 import { Button } from "@/components/ui/button";
@@ -25,8 +26,6 @@ export interface AlgorithmDetailScreenProps {
   previous?: AlgorithmNeighbor;
   next?: AlgorithmNeighbor;
 }
-
-const SPEEDS = [0.5, 1, 2] as const;
 
 const CHIP_CLASS_NAME =
   "inline-flex items-center rounded-md border-2 border-foreground/60 px-2.5 py-0.5 text-xs font-medium tracking-wider uppercase";
@@ -246,25 +245,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
               className="h-80 w-full"
             />
           </div>
-          <div
-            className="flex flex-wrap items-center gap-2"
-            role="group"
-            aria-label="Playback speed"
-          >
-            {SPEEDS.map((option) => (
-              <Button
-                key={option}
-                type="button"
-                variant={speed === option ? "default" : "outline"}
-                size="sm"
-                className="min-h-11"
-                aria-pressed={speed === option}
-                onClick={() => setSpeed(option)}
-              >
-                {`${option}x`}
-              </Button>
-            ))}
-          </div>
+          <SpeedSelector speed={speed} onSpeedChange={setSpeed} />
           <p className="text-sm text-muted-foreground">Active move: {activeMove ?? "—"}</p>
         </aside>
       </div>
