@@ -3,7 +3,13 @@ import type { Language } from "@/i18n/messages";
 import type { TimerEntry } from "../stores/timer-store";
 import { formatTime } from "./format-time";
 import { buildShareUrl } from "./share-payload";
-import { renderShareCard, type ShareAspect, type ShareCardStats } from "./share-card";
+import {
+  DEFAULT_SHARE_CARD_OPTIONS,
+  renderShareCard,
+  type ShareAspect,
+  type ShareCardOptions,
+  type ShareCardStats,
+} from "./share-card";
 
 export type ShareOutcome =
   | "shared"
@@ -52,15 +58,32 @@ function downloadBlob(blob: Blob, filename: string) {
   URL.revokeObjectURL(url);
 }
 
+export function shareFilename(
+  entry: TimerEntry,
+  aspect: ShareAspect,
+  options: ShareCardOptions,
+): string {
+  const suffix =
+    options.background === "transparent"
+      ? options.hatch
+        ? "-transparent-hatch"
+        : "-transparent"
+      : options.hatch
+        ? ""
+        : "-plain";
+  return `cuecubes-${entry.puzzleId}-${entry.timeMs}-${aspect}${suffix}.png`;
+}
+
 export async function shareResult(
   entry: TimerEntry,
   aspect: ShareAspect,
   stats: ShareCardStats,
   language: Language,
+  options: ShareCardOptions = DEFAULT_SHARE_CARD_OPTIONS,
 ): Promise<ShareOutcome> {
   try {
-    const blob = await renderShareCard(entry, aspect, stats, language);
-    const filename = `cuecubes-${entry.puzzleId}-${entry.timeMs}.png`;
+    const blob = await renderShareCard(entry, aspect, stats, language, options);
+    const filename = shareFilename(entry, aspect, options);
     const file = new File([blob], filename, { type: "image/png" });
     if (canShareFiles(navigator, file)) {
       try {

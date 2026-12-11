@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 import { CaretDownIcon, LinkIcon, ShareIcon, TextAaIcon } from "@phosphor-icons/react";
 
@@ -16,7 +16,30 @@ import { useSettingsStore } from "@/stores/settings-store";
 import type { TimerEntry } from "../stores/timer-store";
 import { formatTime } from "../utils/format-time";
 import { copyShareLink, copyShareText, shareResult } from "../utils/share-actions";
-import type { ShareAspect, ShareCardStats } from "../utils/share-card";
+import {
+  DEFAULT_SHARE_CARD_OPTIONS,
+  type ShareAspect,
+  type ShareCardOptions,
+  type ShareCardStats,
+} from "../utils/share-card";
+
+const SHARE_VARIANTS: { labelKey: MessageKey; options: ShareCardOptions }[] = [
+  { labelKey: "timer.shareVariantSolidHatch", options: { background: "solid", hatch: true } },
+  {
+    labelKey: "timer.shareVariantTransparent",
+    options: { background: "transparent", hatch: false },
+  },
+  {
+    labelKey: "timer.shareVariantTransparentHatch",
+    options: { background: "transparent", hatch: true },
+  },
+];
+
+const SHARE_ASPECT_ITEMS: { aspect: ShareAspect; labelKey: MessageKey }[] = [
+  { aspect: "square", labelKey: "timer.shareSquare" },
+  { aspect: "story", labelKey: "timer.shareStory" },
+  { aspect: "landscape", labelKey: "timer.shareLandscape" },
+];
 
 export interface ShareButtonProps {
   entry: TimerEntry;
@@ -45,8 +68,8 @@ export function ShareButton({ entry, stats, variant = "button" }: ShareButtonPro
     feedbackTimerRef.current = window.setTimeout(() => setFeedbackKey(null), 2000);
   };
 
-  const handleShare = async (aspect: ShareAspect) => {
-    const outcome = await shareResult(entry, aspect, stats, language);
+  const handleShare = async (aspect: ShareAspect, options: ShareCardOptions) => {
+    const outcome = await shareResult(entry, aspect, stats, language, options);
     if (outcome === "failed") {
       showFeedback("timer.shareFailed");
     }
@@ -64,18 +87,20 @@ export function ShareButton({ entry, stats, variant = "button" }: ShareButtonPro
 
   const menuItems = (
     <>
-      <DropdownMenuItem onClick={() => void handleShare("square")}>
-        <ShareIcon />
-        {t(language, "timer.shareSquare")}
-      </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => void handleShare("story")}>
-        <ShareIcon />
-        {t(language, "timer.shareStory")}
-      </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => void handleShare("landscape")}>
-        <ShareIcon />
-        {t(language, "timer.shareLandscape")}
-      </DropdownMenuItem>
+      {SHARE_VARIANTS.map((variant, variantIndex) => (
+        <Fragment key={variant.labelKey}>
+          {SHARE_ASPECT_ITEMS.map((item) => (
+            <DropdownMenuItem
+              key={`${variant.labelKey}-${item.aspect}`}
+              onClick={() => void handleShare(item.aspect, variant.options)}
+            >
+              <ShareIcon />
+              {`${t(language, item.labelKey)} · ${t(language, variant.labelKey)}`}
+            </DropdownMenuItem>
+          ))}
+          {variantIndex < SHARE_VARIANTS.length - 1 ? <DropdownMenuSeparator /> : null}
+        </Fragment>
+      ))}
       <DropdownMenuSeparator />
       <DropdownMenuItem onClick={() => void handleCopyLink()}>
         <LinkIcon />
@@ -122,7 +147,7 @@ export function ShareButton({ entry, stats, variant = "button" }: ShareButtonPro
             type="button"
             className="min-h-11 rounded-r-none border-r-0"
             aria-label={shareLabel}
-            onClick={() => void handleShare("square")}
+            onClick={() => void handleShare("square", DEFAULT_SHARE_CARD_OPTIONS)}
           >
             <ShareIcon />
             {feedbackText ?? t(language, "timer.shareLabel")}

@@ -17,6 +17,13 @@ export interface ShareCardStats {
   isBest: boolean;
 }
 
+export interface ShareCardOptions {
+  background: "solid" | "transparent";
+  hatch: boolean;
+}
+
+export const DEFAULT_SHARE_CARD_OPTIONS: ShareCardOptions = { background: "solid", hatch: true };
+
 export function wrapScrambleLines(scramble: string, maxCharsPerLine: number): string[] {
   const tokens = scramble.split(/\s+/).filter(Boolean);
   if (tokens.length === 0) {
@@ -135,6 +142,7 @@ export async function renderShareCard(
   aspect: ShareAspect,
   stats: ShareCardStats,
   language: Language,
+  options: ShareCardOptions = DEFAULT_SHARE_CARD_OPTIONS,
 ): Promise<Blob> {
   await loadCardFonts();
   const tokens = readTokens();
@@ -153,8 +161,10 @@ export async function renderShareCard(
   const radius = tokens.radiusPx * (W / 480);
   const inkOnAccent = tokens.isDark ? tokens.background : tokens.foreground;
 
-  ctx.fillStyle = tokens.background;
-  ctx.fillRect(0, 0, W, H);
+  if (options.background === "solid") {
+    ctx.fillStyle = tokens.background;
+    ctx.fillRect(0, 0, W, H);
+  }
 
   const cardX = padding;
   const cardY = padding;
@@ -162,22 +172,24 @@ export async function renderShareCard(
   const cardH = H - padding * 2;
   const hatchOffset = 14 * u;
 
-  // hatch-behind: 45° lines on a panel shifted right/down behind the card.
-  ctx.save();
-  roundedRectPath(ctx, cardX, cardY, cardW + hatchOffset, cardH + hatchOffset, radius);
-  ctx.clip();
-  ctx.strokeStyle = tokens.foreground;
-  ctx.globalAlpha = 0.35;
-  ctx.lineWidth = Math.max(2, 3 * u);
-  const hatchGap = 11 * u;
-  ctx.beginPath();
-  for (let x = cardX - cardH; x < cardX + cardW + hatchOffset; x += hatchGap) {
-    ctx.moveTo(x, cardY + cardH + hatchOffset);
-    ctx.lineTo(x + cardH + hatchOffset, cardY);
+  if (options.hatch) {
+    // hatch-behind: 45° lines on a panel shifted right/down behind the card.
+    ctx.save();
+    roundedRectPath(ctx, cardX, cardY, cardW + hatchOffset, cardH + hatchOffset, radius);
+    ctx.clip();
+    ctx.strokeStyle = tokens.foreground;
+    ctx.globalAlpha = options.background === "transparent" ? 0.55 : 0.35;
+    ctx.lineWidth = Math.max(2, 3 * u);
+    const hatchGap = 11 * u;
+    ctx.beginPath();
+    for (let x = cardX - cardH; x < cardX + cardW + hatchOffset; x += hatchGap) {
+      ctx.moveTo(x, cardY + cardH + hatchOffset);
+      ctx.lineTo(x + cardH + hatchOffset, cardY);
+    }
+    ctx.stroke();
+    ctx.restore();
+    ctx.globalAlpha = 1;
   }
-  ctx.stroke();
-  ctx.restore();
-  ctx.globalAlpha = 1;
 
   // Card panel.
   roundedRectPath(ctx, cardX, cardY, cardW, cardH, radius);

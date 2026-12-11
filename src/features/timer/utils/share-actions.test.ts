@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { TimerEntry } from "../stores/timer-store";
-import { buildShareText, canShareFiles } from "./share-actions";
+import { buildShareText, canShareFiles, shareFilename } from "./share-actions";
 import type { ShareCardStats } from "./share-card";
 
 const ENTRY: TimerEntry = {
@@ -30,6 +30,23 @@ describe("canShareFiles", () => {
     expect(canShareFiles(no, fakeFile())).toBe(false);
     expect(canShareFiles(missing, fakeFile())).toBe(false);
     expect(canShareFiles(throwing, fakeFile())).toBe(false);
+  });
+});
+
+describe("shareFilename", () => {
+  it("encodes aspect and background variant", () => {
+    expect(shareFilename(ENTRY, "square", { background: "solid", hatch: true })).toBe(
+      "cuecubes-3x3x3-12340-square.png",
+    );
+    expect(shareFilename(ENTRY, "story", { background: "transparent", hatch: false })).toBe(
+      "cuecubes-3x3x3-12340-story-transparent.png",
+    );
+    expect(shareFilename(ENTRY, "landscape", { background: "transparent", hatch: true })).toBe(
+      "cuecubes-3x3x3-12340-landscape-transparent-hatch.png",
+    );
+    expect(shareFilename(ENTRY, "square", { background: "solid", hatch: false })).toBe(
+      "cuecubes-3x3x3-12340-square-plain.png",
+    );
   });
 });
 

@@ -65,6 +65,9 @@ const en = {
   "timer.linkCopied": "Link copied",
   "timer.textCopied": "Text copied",
   "timer.shareFailed": "Sharing failed",
+  "timer.shareVariantSolidHatch": "Solid + hatch",
+  "timer.shareVariantTransparent": "Transparent",
+  "timer.shareVariantTransparentHatch": "Transparent + hatch",
   "timer.sharedResultTitle": "Shared result",
   "timer.sharedDismiss": "Dismiss shared result",
 } as const;
@@ -139,6 +142,9 @@ const id: Record<MessageKey, string> = {
   "timer.linkCopied": "Tautan disalin",
   "timer.textCopied": "Teks disalin",
   "timer.shareFailed": "Berbagi gagal",
+  "timer.shareVariantSolidHatch": "Solid + arsiran",
+  "timer.shareVariantTransparent": "Transparan",
+  "timer.shareVariantTransparentHatch": "Transparan + arsiran",
   "timer.sharedResultTitle": "Hasil dibagikan",
   "timer.sharedDismiss": "Tutup hasil dibagikan",
 };
@@ -203,6 +209,9 @@ const jv: Record<MessageKey, string> = {
   "timer.linkCopied": "Pranala wis ditiru",
   "timer.textCopied": "Teks wis ditiru",
   "timer.shareFailed": "Gagal mbagi",
+  "timer.shareVariantSolidHatch": "Solid + arsiran",
+  "timer.shareVariantTransparent": "Transparan",
+  "timer.shareVariantTransparentHatch": "Transparan + arsiran",
   "timer.sharedResultTitle": "Asil sing dibagi",
   "timer.sharedDismiss": "Tutup asil sing dibagi",
 };
