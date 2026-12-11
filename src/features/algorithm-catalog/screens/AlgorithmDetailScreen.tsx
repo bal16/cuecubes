@@ -38,8 +38,9 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
   const displayedAlg = customAlg ?? algorithm.alg;
   const tokens = displayedAlg.split(" ").filter(Boolean);
 
-  const handleCurrentMove = useCallback((move: string | null) => {
+  const handleCurrentMove = useCallback((move: string | null, index: number | null) => {
     setActiveMove(move);
+    setActiveIndex(move ? index : null);
   }, []);
 
   const applyPlayground = () => {
@@ -104,8 +105,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
                   aria-pressed={activeIndex === index}
                   className={cn(
                     "rounded px-1 transition-colors hover:bg-accent",
-                    (activeIndex === index || (activeIndex === null && token === activeMove)) &&
-                      "bg-primary text-primary-foreground hover:bg-primary",
+                    activeIndex === index && "bg-primary text-primary-foreground hover:bg-primary",
                   )}
                 >
                   {token}

@@ -28,7 +28,7 @@ export interface CubeViewerProps {
   /** Speed multiplier; 1 = normal speed. */
   speed?: number;
   showControls?: boolean;
-  onCurrentMove?: (move: string | null) => void;
+  onCurrentMove?: (move: string | null, index: number | null) => void;
   seekIndex?: number | null;
   className?: string;
 }
@@ -95,13 +95,28 @@ export function CubeViewer({
       playerRef.current = player;
       host.replaceChildren(player);
 
+      const indexerPromise = player.experimentalModel.indexer.get();
       listener = (info) => {
         const current = info.currentMoves[0] ?? info.movesStarting[0] ?? info.movesFinishing[0];
         const moveText = current ? current.move.toString() : null;
-        if (moveText !== currentMoveRef.current) {
-          currentMoveRef.current = moveText;
-          onCurrentMoveRef.current?.(moveText);
-        }
+        // patternIndex lags the executing move; the indexer's timestamp
+        // lookup gives the exact leaf index for this move's start.
+        void indexerPromise.then((indexer) => {
+          // Midpoint lookup: exact start timestamps resolve to previous move.
+          const moveIndex = current
+            ? Number(
+                indexer.timestampToIndex(
+                  ((current.startTimestamp + current.endTimestamp) /
+                    2) as typeof current.startTimestamp,
+                ),
+              )
+            : null;
+          const key = `${moveIndex}:${moveText}`;
+          if (key !== currentMoveRef.current) {
+            currentMoveRef.current = key;
+            onCurrentMoveRef.current?.(moveText, moveIndex);
+          }
+        });
       };
       player.experimentalModel.currentMoveInfo.addFreshListener(listener);
     });
