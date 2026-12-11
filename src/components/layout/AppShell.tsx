@@ -3,6 +3,7 @@ import {
   HeartIcon,
   HouseIcon,
   MoonIcon,
+  PlayIcon,
   SquaresFourIcon,
   TextAaIcon,
 } from "@phosphor-icons/react";
@@ -156,8 +157,9 @@ export function AppShell({
               />
             </div>
             <div className="flex items-center justify-between gap-2 px-2 py-1">
-              <span className="text-sm text-muted-foreground group-data-[collapsible=icon]:hidden">
-                Autoplay
+              <span className="flex items-center gap-2 text-sm text-muted-foreground">
+                <PlayIcon aria-hidden="true" />
+                <span className="group-data-[collapsible=icon]:hidden">Autoplay</span>
               </span>
               <Switch
                 checked={autoplay}
