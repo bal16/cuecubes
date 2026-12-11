@@ -65,15 +65,26 @@ function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
       }
       const setupAlg = new Alg(algorithm.alg).invert().toString();
       const pattern = kpuzzle.defaultPattern().applyAlg(setupAlg);
-      const mask =
-        algorithm.stickering && stickeringMask
-          ? await stickeringMask(algorithm.stickering)
-          : undefined;
+      let mask: StickeringMask | undefined;
+      try {
+        mask =
+          algorithm.stickering && stickeringMask
+            ? await stickeringMask(algorithm.stickering)
+            : undefined;
+      } catch {
+        mask = undefined;
+      }
       if (cancelled) {
         return;
       }
-      const animator = new TwistyAnimatedSVG(kpuzzle, svg, mask);
-      animator.drawPattern(pattern);
+      let animator: InstanceType<typeof TwistyAnimatedSVG>;
+      try {
+        animator = new TwistyAnimatedSVG(kpuzzle, svg, mask);
+        animator.drawPattern(pattern);
+      } catch {
+        animator = new TwistyAnimatedSVG(kpuzzle, svg, undefined);
+        animator.drawPattern(pattern);
+      }
       animator.wrapperElement.style.width = "100%";
       animator.wrapperElement.style.height = "100%";
       animator.svgElement.style.width = "100%";
@@ -96,7 +107,7 @@ const STRATEGIES: Record<
 > = {
   "3x3x3": CubeThumbnail,
   "2x2x2": CubeThumbnail,
-  "4x4x4": undefined,
+  "4x4x4": CubeThumbnail,
   "5x5x5": undefined,
   "6x6x6": undefined,
   "7x7x7": undefined,
