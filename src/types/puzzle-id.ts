@@ -14,7 +14,12 @@ export type PuzzleId =
   | "fto";
 
 /** Puzzles with a curated dataset in this app; the puzzle switcher offers only these. */
-export const CONTENT_PUZZLE_IDS = ["3x3x3", "2x2x2"] as const satisfies readonly PuzzleId[];
+export const CONTENT_PUZZLE_IDS = [
+  "3x3x3",
+  "2x2x2",
+  "pyraminx",
+  "megaminx",
+] as const satisfies readonly PuzzleId[];
 
 export type ContentPuzzleId = (typeof CONTENT_PUZZLE_IDS)[number];
 

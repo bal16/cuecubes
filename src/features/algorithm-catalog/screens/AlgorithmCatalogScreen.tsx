@@ -23,6 +23,8 @@ const CATEGORY_TABS_BY_PUZZLE: Partial<
 > = {
   "3x3x3": [{ label: "All" }, { label: "OLL", value: "OLL" }, { label: "PLL", value: "PLL" }],
   "2x2x2": [{ label: "All" }, { label: "OLL", value: "OLL" }, { label: "PBL", value: "PBL" }],
+  pyraminx: [{ label: "All" }, { label: "LL", value: "LL" }],
+  megaminx: [{ label: "All" }, { label: "LL", value: "LL" }],
 };
 
 function catalogTabClassName(isActive: boolean): string {
