@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { MasteredToggleButton } from "@/components/favorites/MasteredToggleButton";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { useFavoritesStore } from "@/stores/favorites-store";
 
 import type { Algorithm } from "@/features/algorithm-catalog/types/algorithm";
@@ -49,25 +50,24 @@ export function FavoritesScreen({ algorithms }: FavoritesScreenProps) {
       ) : (
         <ul className="flex flex-col gap-3">
           {favorites.map((algorithm) => (
-            <li
-              key={algorithm.id}
-              className="flex flex-wrap items-center gap-3 rounded-xl border p-4"
-            >
-              <div className="min-w-0 flex-1">
-                <Link
-                  to="/algorithms/$id"
-                  params={{ id: algorithm.slug }}
-                  className="font-medium underline-offset-4 hover:underline"
-                >
-                  {algorithm.name}
-                </Link>
-                <p className="truncate text-sm text-muted-foreground">
-                  {algorithm.puzzleId} · {algorithm.category}
-                  {algorithm.aliases?.length ? ` · ${algorithm.aliases.join(" · ")}` : ""}
-                </p>
-              </div>
-              <MasteredToggleButton slug={algorithm.slug} />
-              <FavoriteButton slug={algorithm.slug} />
+            <li key={algorithm.id}>
+              <Card className="flex flex-row flex-wrap items-center gap-3 px-4">
+                <div className="min-w-0 flex-1">
+                  <Link
+                    to="/algorithms/$id"
+                    params={{ id: algorithm.slug }}
+                    className="font-medium underline-offset-4 hover:underline"
+                  >
+                    {algorithm.name}
+                  </Link>
+                  <p className="truncate text-sm text-muted-foreground">
+                    {algorithm.puzzleId} · {algorithm.category}
+                    {algorithm.aliases?.length ? ` · ${algorithm.aliases.join(" · ")}` : ""}
+                  </p>
+                </div>
+                <MasteredToggleButton slug={algorithm.slug} />
+                <FavoriteButton slug={algorithm.slug} />
+              </Card>
             </li>
           ))}
         </ul>

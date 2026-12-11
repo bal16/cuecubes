@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 
 import { AlgorithmThumbnail } from "@/components/algorithm-thumbnail/AlgorithmThumbnail";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { useFavoritesStore } from "@/stores/favorites-store";
 
 import type { Algorithm } from "@/features/algorithm-catalog/types/algorithm";
@@ -52,18 +53,22 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
         {PATH_LINKS.map((item) => {
           const Icon = item.icon;
           return (
-            <li key={item.title} className="h-full">
+            <li key={item.title} className="hatch-behind-hover relative h-full">
               <Link
                 to={item.to}
                 search={item.search}
-                className="flex h-full flex-col gap-3 rounded-xl border p-5 transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="flex h-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
               >
-                <Icon className="size-6" />
-                <span className="text-lg font-medium">{item.title}</span>
-                <span className="text-sm text-muted-foreground">{item.description}</span>
-                <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium">
-                  Start <ArrowRight />
-                </span>
+                <Card className="h-full transition-colors hover:bg-accent">
+                  <CardContent className="flex h-full flex-col gap-3">
+                    <Icon className="size-6" />
+                    <span className="text-lg font-medium">{item.title}</span>
+                    <span className="text-sm text-muted-foreground">{item.description}</span>
+                    <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium">
+                      Start <ArrowRight />
+                    </span>
+                  </CardContent>
+                </Card>
               </Link>
             </li>
           );
@@ -74,7 +79,7 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
         <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
           Algorithm of the day
         </h2>
-        <div className="flex flex-col gap-4 rounded-xl border p-4 sm:flex-row sm:items-center">
+        <Card className="px-4 sm:flex-row sm:items-center">
           <div className="aspect-[4/3] w-full shrink-0 rounded-lg bg-muted/40 p-3 sm:w-52">
             <AlgorithmThumbnail algorithm={algorithmOfDay} />
           </div>
@@ -91,7 +96,7 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
               Open algorithm
             </Button>
           </div>
-        </div>
+        </Card>
       </section>
 
       <section aria-label="Your favorites" className="flex flex-col gap-3">
@@ -100,15 +105,17 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
         </h2>
         <Link
           to="/favorites"
-          className="flex min-h-11 items-center gap-3 rounded-xl border px-4 py-3 transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="hatch-behind-hover relative block focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
-          <Heart />
-          <span className="font-medium">
-            {favoriteCount === 0
-              ? "Star algorithms to pin them here"
-              : `${favoriteCount} favorited algorithm${favoriteCount === 1 ? "" : "s"}`}
-          </span>
-          <ArrowRight className="ml-auto" />
+          <Card className="flex min-h-11 flex-row items-center gap-3 px-4 transition-colors hover:bg-accent">
+            <Heart />
+            <span className="font-medium">
+              {favoriteCount === 0
+                ? "Star algorithms to pin them here"
+                : `${favoriteCount} favorited algorithm${favoriteCount === 1 ? "" : "s"}`}
+            </span>
+            <ArrowRight className="ml-auto" />
+          </Card>
         </Link>
       </section>
     </main>

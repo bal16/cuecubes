@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
+import { Card, CardContent } from "@/components/ui/card";
+
 import type { NotationMove } from "../types/notation-move";
 
 export interface NotationListScreenProps {
@@ -15,15 +17,21 @@ export function NotationListScreen({ moves }: NotationListScreenProps) {
       </div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {moves.map((move) => (
-          <li key={move.id} className="h-full">
+          <li key={move.id} className="hatch-behind-hover relative h-full">
             <Link
               to="/notation/$move"
               params={{ move: move.token }}
-              className="block h-full rounded-xl border p-4 transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="block h-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
-              <span className="block font-mono text-3xl">{move.token}</span>
-              <span className="mt-2 block font-medium">{move.name}</span>
-              <span className="mt-1 block text-sm text-muted-foreground">{move.description}</span>
+              <Card className="h-full transition-colors hover:bg-accent">
+                <CardContent>
+                  <span className="block font-mono text-3xl">{move.token}</span>
+                  <span className="mt-2 block font-medium">{move.name}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">
+                    {move.description}
+                  </span>
+                </CardContent>
+              </Card>
             </Link>
           </li>
         ))}

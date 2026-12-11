@@ -4,6 +4,7 @@ import { MagnifyingGlass } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { cn } from "cn";
 
@@ -115,20 +116,22 @@ export function AlgorithmCatalogScreen({
               <Link
                 to="/algorithms/$id"
                 params={{ id: algorithm.slug }}
-                className="flex h-full flex-col overflow-hidden rounded-xl border-2 border-foreground/60 bg-background transition hover:-translate-y-1 hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="flex h-full flex-col transition hover:-translate-y-1 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <div className="aspect-[4/3] w-full bg-muted/40 p-3">
-                  <AlgorithmThumbnail algorithm={algorithm} />
-                </div>
-                <div className="flex flex-col gap-1 p-4">
-                  <span className="font-medium">{algorithm.name}</span>
-                  <span className="truncate text-sm text-muted-foreground">
-                    {algorithm.aliases?.[0] ?? algorithm.category}
-                  </span>
-                  <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                    {algorithm.category}
-                  </span>
-                </div>
+                <Card className="h-full gap-0 py-0 transition-colors hover:bg-accent">
+                  <div className="aspect-[4/3] w-full bg-muted/40 p-3">
+                    <AlgorithmThumbnail algorithm={algorithm} />
+                  </div>
+                  <CardContent className="flex flex-col gap-1 py-4">
+                    <span className="font-medium">{algorithm.name}</span>
+                    <span className="truncate text-sm text-muted-foreground">
+                      {algorithm.aliases?.[0] ?? algorithm.category}
+                    </span>
+                    <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+                      {algorithm.category}
+                    </span>
+                  </CardContent>
+                </Card>
               </Link>
             </li>
           ))}
