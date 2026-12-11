@@ -5,6 +5,7 @@ import { ArrowClockwiseIcon, TrashIcon } from "@phosphor-icons/react";
 import { CubeViewer, generateRandomScramble } from "@/components/cube/CubeViewer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { formatMessage, t, type MessageKey } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 import type { ContentPuzzleId } from "@/types/puzzle-id";
 import { cn } from "cn";
@@ -32,15 +33,16 @@ function averageOf(times: number[], count: number): number | null {
   return trimmed.reduce((sum, time) => sum + time, 0) / trimmed.length;
 }
 
-const PHASE_HINTS: Record<Exclude<TimerPhase, "result">, string> = {
-  ready: "Hold space or press and hold the timer, then release to start.",
-  arming: "Keep holding…",
-  armed: "Ready — release to start!",
-  running: "Running. Press space or tap to stop.",
+const PHASE_HINT_KEYS: Record<Exclude<TimerPhase, "result">, MessageKey> = {
+  ready: "timer.hintReady",
+  arming: "timer.hintArming",
+  armed: "timer.hintArmed",
+  running: "timer.hintRunning",
 };
 
 export function TimerScreen() {
   const activePuzzle = useSettingsStore((s) => s.activePuzzle);
+  const language = useSettingsStore((s) => s.language);
   const entries = useTimerStore((s) => s.entries);
   const addEntry = useTimerStore((s) => s.addEntry);
   const deleteEntry = useTimerStore((s) => s.deleteEntry);
@@ -257,7 +259,7 @@ export function TimerScreen() {
                 Scramble
               </p>
               <p className="mt-2 font-mono text-lg leading-relaxed break-all">
-                {scramble ?? "Generating scramble…"}
+                {scramble ?? t(language, "timer.generatingScramble")}
               </p>
             </CardContent>
           </Card>
@@ -266,10 +268,10 @@ export function TimerScreen() {
             type="button"
             aria-label={
               phase === "running"
-                ? "Stop timer"
+                ? t(language, "timer.ariaStop")
                 : phase === "arming" || phase === "armed"
-                  ? "Release to start timer"
-                  : "Hold to start timer"
+                  ? t(language, "timer.ariaReleaseToStart")
+                  : t(language, "timer.ariaHoldToStart")
             }
             aria-pressed={phase === "running"}
             onPointerDown={(event) => {
@@ -318,10 +320,10 @@ export function TimerScreen() {
           </button>
           <p aria-live="polite" className="-mt-3 text-sm text-muted-foreground">
             {phase === "result"
-              ? `Recorded ${formatTime(elapsedMs)} seconds. ${scramble ? "Hold to start the next scramble." : "Generating next scramble…"}`
+              ? `${formatMessage(t(language, "timer.recordedTime"), { time: formatTime(elapsedMs) })} ${scramble ? t(language, "timer.hintHoldNext") : t(language, "timer.hintGeneratingNext")}`
               : !scramble
-                ? "Generating scramble…"
-                : PHASE_HINTS[phase]}
+                ? t(language, "timer.generatingScramble")
+                : t(language, PHASE_HINT_KEYS[phase])}
           </p>
 
           <div>
@@ -345,7 +347,7 @@ export function TimerScreen() {
               />
             ) : (
               <div className="flex h-80 items-center justify-center text-sm text-muted-foreground">
-                Loading cube…
+                {t(language, "timer.loadingCube")}
               </div>
             )}
           </div>
@@ -379,7 +381,7 @@ export function TimerScreen() {
         </h2>
         {newestFirst.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No solves yet for {activePuzzle}. Press space to start the timer.
+            {formatMessage(t(language, "timer.emptyHistory"), { puzzle: activePuzzle })}
           </p>
         ) : (
           <ul className="flex flex-col gap-2">
@@ -402,7 +404,9 @@ export function TimerScreen() {
                     type="button"
                     variant="ghost"
                     size="icon-sm"
-                    aria-label={`Delete solve ${formatTime(entry.timeMs)}`}
+                    aria-label={formatMessage(t(language, "timer.deleteSolveLabel"), {
+                      time: formatTime(entry.timeMs),
+                    })}
                     onClick={() => deleteEntry(entry.id)}
                   >
                     <TrashIcon />

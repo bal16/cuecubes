@@ -8,6 +8,8 @@ import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { MasteredToggleButton } from "@/components/favorites/MasteredToggleButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { t } from "@/i18n/messages";
+import { useSettingsStore } from "@/stores/settings-store";
 import { cn } from "cn";
 
 import { validateAlg } from "../utils/validate-alg";
@@ -30,6 +32,7 @@ const CHIP_CLASS_NAME =
   "inline-flex items-center rounded-md border-2 border-foreground/60 px-2.5 py-0.5 text-xs font-medium tracking-wider uppercase";
 
 export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDetailScreenProps) {
+  const language = useSettingsStore((s) => s.language);
   const [activeMove, setActiveMove] = useState<string | null>(null);
   const [highlightIndex, setHighlightIndex] = useState<number | null>(null);
   const [seekRequest, setSeekRequest] = useState<{ index: number; nonce: number } | null>(null);
@@ -122,8 +125,8 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
               {customAlg
-                ? "Custom algorithm from the playground below."
-                : "Click a token to jump to that move."}
+                ? t(language, "detail.customAlgHint")
+                : t(language, "detail.clickTokenHint")}
             </p>
           </div>
 
@@ -161,7 +164,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
               Playground
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Try any notation; it replaces the algorithm in the viewer.
+              {t(language, "detail.playgroundDescription")}
             </p>
             <div className="mt-3 flex max-w-md gap-2">
               <Input

@@ -6,7 +6,9 @@ import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { MasteredToggleButton } from "@/components/favorites/MasteredToggleButton";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { formatMessage, t } from "@/i18n/messages";
 import { useFavoritesStore } from "@/stores/favorites-store";
+import { useSettingsStore } from "@/stores/settings-store";
 
 import type { Algorithm } from "@/features/algorithm-catalog/types/algorithm";
 
@@ -16,6 +18,7 @@ export interface FavoritesScreenProps {
 
 export function FavoritesScreen({ algorithms }: FavoritesScreenProps) {
   const favoriteIds = useFavoritesStore((s) => s.favoriteIds);
+  const language = useSettingsStore((s) => s.language);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -30,16 +33,17 @@ export function FavoritesScreen({ algorithms }: FavoritesScreenProps) {
         <h1 className="text-3xl font-semibold">Favorites</h1>
         <p className="text-muted-foreground">
           {hydrated
-            ? `${favorites.length} favorite${favorites.length === 1 ? "" : "s"}`
-            : "Loading favorites…"}
+            ? formatMessage(
+                t(language, favorites.length === 1 ? "favorites.countOne" : "favorites.countMany"),
+                { count: favorites.length },
+              )
+            : t(language, "favorites.loading")}
         </p>
       </div>
 
       {!hydrated ? null : favorites.length === 0 ? (
         <div className="flex flex-col items-start gap-3">
-          <p className="text-muted-foreground">
-            No favorites yet. Star an algorithm in the catalog to pin it here.
-          </p>
+          <p className="text-muted-foreground">{t(language, "favorites.empty")}</p>
           <Button
             variant="outline"
             render={<Link to="/algorithms" search={{ puzzle: "3x3x3", category: undefined }} />}

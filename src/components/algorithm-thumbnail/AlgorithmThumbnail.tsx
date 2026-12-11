@@ -64,7 +64,12 @@ function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
         return;
       }
       const setupAlg = new Alg(algorithm.alg).invert().toString();
-      const pattern = kpuzzle.defaultPattern().applyAlg(setupAlg);
+      let pattern;
+      try {
+        pattern = kpuzzle.defaultPattern().applyAlg(setupAlg);
+      } catch {
+        return;
+      }
       let mask: StickeringMask | undefined;
       try {
         mask =

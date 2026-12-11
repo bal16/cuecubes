@@ -15,6 +15,8 @@ describe("algorithm dataset", () => {
     expect(count("2x2x2", "PBL")).toBe(8);
     expect(count("pyraminx", "LL")).toBe(5);
     expect(count("megaminx", "LL")).toBe(32);
+    expect(count("megaminx", "OLL")).toBe(36);
+    expect(count("megaminx", "PLL")).toBe(25);
     expect(count("4x4x4", "EDGES")).toBe(2);
     expect(count("4x4x4", "PARITY")).toBe(1);
   });

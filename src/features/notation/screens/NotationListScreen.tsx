@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { formatMessage, t } from "@/i18n/messages";
+import { useSettingsStore } from "@/stores/settings-store";
 
 import type { NotationMove } from "../types/notation-move";
 
@@ -9,6 +11,7 @@ export interface NotationListScreenProps {
 }
 
 export function NotationListScreen({ moves }: NotationListScreenProps) {
+  const language = useSettingsStore((s) => s.language);
   const puzzleId = moves[0]?.puzzleId ?? "3x3x3";
 
   return (
@@ -16,7 +19,7 @@ export function NotationListScreen({ moves }: NotationListScreenProps) {
       <div className="flex flex-col gap-1">
         <h1 className="text-3xl font-semibold">Notation</h1>
         <p className="text-muted-foreground">
-          Move tokens and what each one turns on the {puzzleId}.
+          {formatMessage(t(language, "notation.subtitle"), { puzzle: puzzleId })}
         </p>
       </div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

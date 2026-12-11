@@ -6,6 +6,8 @@ import { Link } from "@tanstack/react-router";
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { formatMessage, t } from "@/i18n/messages";
+import { useSettingsStore } from "@/stores/settings-store";
 import { cn } from "cn";
 
 import { AlgorithmThumbnail } from "@/components/algorithm-thumbnail/AlgorithmThumbnail";
@@ -24,7 +26,12 @@ const CATEGORY_TABS_BY_PUZZLE: Partial<
   "3x3x3": [{ label: "All" }, { label: "OLL", value: "OLL" }, { label: "PLL", value: "PLL" }],
   "2x2x2": [{ label: "All" }, { label: "OLL", value: "OLL" }, { label: "PBL", value: "PBL" }],
   pyraminx: [{ label: "All" }, { label: "LL", value: "LL" }],
-  megaminx: [{ label: "All" }, { label: "LL", value: "LL" }],
+  megaminx: [
+    { label: "All" },
+    { label: "LL", value: "LL" },
+    { label: "OLL", value: "OLL" },
+    { label: "PLL", value: "PLL" },
+  ],
   "4x4x4": [
     { label: "All" },
     { label: "Edges", value: "EDGES" },
@@ -55,6 +62,7 @@ export function AlgorithmCatalogScreen({
   puzzleId,
 }: AlgorithmCatalogScreenProps) {
   const [search, setSearch] = useState("");
+  const language = useSettingsStore((s) => s.language);
   const categoryTabs = CATEGORY_TABS_BY_PUZZLE[puzzleId] ?? CATEGORY_TABS_BY_PUZZLE["3x3x3"] ?? [];
   const visible = algorithms.filter((a) => matchesSearch(a, search));
 
@@ -63,7 +71,10 @@ export function AlgorithmCatalogScreen({
       <div className="flex flex-col gap-1">
         <h1 className="text-3xl font-semibold">Algorithms</h1>
         <p className="text-muted-foreground">
-          {algorithms.length} algorithms for {puzzleId}.
+          {formatMessage(t(language, "catalog.subtitle"), {
+            count: algorithms.length,
+            puzzle: puzzleId,
+          })}
         </p>
       </div>
 
@@ -85,15 +96,15 @@ export function AlgorithmCatalogScreen({
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name or alias"
-            aria-label="Search algorithms"
+            placeholder={t(language, "catalog.searchPlaceholder")}
+            aria-label={t(language, "catalog.searchLabel")}
             className="border-2 border-foreground/60 pl-8"
           />
         </div>
       </div>
 
       {visible.length === 0 ? (
-        <p className="text-muted-foreground">No algorithms match your search.</p>
+        <p className="text-muted-foreground">{t(language, "catalog.empty")}</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visible.map((algorithm) => (

@@ -5,6 +5,8 @@ import { Link } from "@tanstack/react-router";
 
 import { CubeViewer } from "@/components/cube/CubeViewer";
 import { Button } from "@/components/ui/button";
+import { t, type MessageKey } from "@/i18n/messages";
+import { useSettingsStore } from "@/stores/settings-store";
 
 import type { NotationMove } from "../types/notation-move";
 
@@ -15,15 +17,16 @@ export interface NotationDetailScreenProps {
 const VARIANTS = ["", "'", "2"] as const;
 type VariantSuffix = (typeof VARIANTS)[number];
 
-const VARIANT_EXPLANATIONS: Record<VariantSuffix, string> = {
-  "": "One quarter turn in the direction the move is read.",
-  "'": "One quarter turn in the opposite, counter-clockwise direction.",
-  "2": "Two quarter turns, a half turn of the layer.",
+const VARIANT_DESCRIPTION_KEYS: Record<VariantSuffix, MessageKey> = {
+  "": "notation.modifierQuarter",
+  "'": "notation.modifierPrime",
+  "2": "notation.modifierDouble",
 };
 
 const SPEEDS = [0.5, 1, 2] as const;
 
 export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
+  const language = useSettingsStore((s) => s.language);
   const [variant, setVariant] = useState<VariantSuffix>("");
   const [speed, setSpeed] = useState<number>(1);
 
@@ -48,7 +51,7 @@ export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
           </p>
           <p className="text-muted-foreground">{move.description}</p>
           <p className="font-mono text-lg">{selectedAlg}</p>
-          <p className="text-muted-foreground">{VARIANT_EXPLANATIONS[variant]}</p>
+          <p className="text-muted-foreground">{t(language, VARIANT_DESCRIPTION_KEYS[variant])}</p>
         </section>
         <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
           <CubeViewer

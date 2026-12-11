@@ -27,6 +27,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { LanguageSelector } from "@/components/layout/LanguageSelector";
 import { PuzzleSwitcher } from "@/components/layout/PuzzleSwitcher";
 import { useFavoritesStore } from "@/stores/favorites-store";
 import { useSettingsStore } from "@/stores/settings-store";
@@ -147,6 +148,7 @@ export function AppShell({
         </SidebarContent>
         <SidebarFooter>
           <div className="flex flex-col gap-1">
+            <LanguageSelector />
             <div className="flex items-center justify-between gap-2 px-2 py-1">
               <span className="flex items-center gap-2 text-sm text-muted-foreground">
                 <MoonIcon aria-hidden="true" />

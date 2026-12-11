@@ -13,6 +13,7 @@ import { Link } from "@tanstack/react-router";
 import { AlgorithmThumbnail } from "@/components/algorithm-thumbnail/AlgorithmThumbnail";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { formatMessage, t, type MessageKey } from "@/i18n/messages";
 import { useFavoritesStore } from "@/stores/favorites-store";
 import { useSettingsStore } from "@/stores/settings-store";
 import type { PuzzleId } from "@/types/puzzle-id";
@@ -27,13 +28,13 @@ type PathLink =
   | {
       kind: "notation";
       title: string;
-      description: string;
+      descriptionKey: MessageKey;
       icon: typeof TextAaIcon;
     }
   | {
       kind: "algorithms";
       title: string;
-      description: string;
+      descriptionKey: MessageKey;
       icon: typeof SquaresFourIcon;
       puzzle: PuzzleId;
       category?: AlgorithmCategory;
@@ -43,13 +44,13 @@ const LEARNING_PATH_LINKS: PathLink[] = [
   {
     kind: "notation",
     title: "Notation",
-    description: "Every turn symbol for your current puzzle, from face moves to rotations.",
+    descriptionKey: "home.notationDescription",
     icon: TextAaIcon,
   },
   {
     kind: "algorithms",
     title: "PLL",
-    description: "Permute the last layer. Start with the most common cases.",
+    descriptionKey: "home.pllDescription",
     icon: SquaresFourIcon,
     puzzle: "3x3x3",
     category: "PLL",
@@ -57,7 +58,7 @@ const LEARNING_PATH_LINKS: PathLink[] = [
   {
     kind: "algorithms",
     title: "OLL",
-    description: "Orient the last layer. Fifty-seven cases, one pattern at a time.",
+    descriptionKey: "home.ollDescription",
     icon: SquaresFourIcon,
     puzzle: "3x3x3",
     category: "OLL",
@@ -68,28 +69,28 @@ const PUZZLE_LINKS: PathLink[] = [
   {
     kind: "algorithms",
     title: "2x2x2",
-    description: "Ortega method: 7 OLL and 8 PBL algorithms built from the 3x3 cases you know.",
+    descriptionKey: "home.twoByTwoDescription",
     icon: CubeIcon,
     puzzle: "2x2x2",
   },
   {
     kind: "algorithms",
     title: "Pyraminx",
-    description: "Solve the base layer by layer, then finish the last layer with five algorithms.",
+    descriptionKey: "home.pyraminxDescription",
     icon: TriangleIcon,
     puzzle: "pyraminx",
   },
   {
     kind: "algorithms",
     title: "Megaminx",
-    description: "Staged last-face method: 32 algorithms for edges, corners, and permutation.",
+    descriptionKey: "home.megaminxDescription",
     icon: PentagonIcon,
     puzzle: "megaminx",
   },
   {
     kind: "algorithms",
     title: "4x4x4",
-    description: "Reduction method: centers and paired edges shrink it to a 3x3 — plus parity.",
+    descriptionKey: "home.fourByFourDescription",
     icon: GridFourIcon,
     puzzle: "4x4x4",
   },
@@ -101,6 +102,7 @@ const SECTION_HEADING_CLASS_NAME =
 export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
   const favoriteCount = useFavoritesStore((s) => s.favoriteIds.length);
   const activePuzzle = useSettingsStore((s) => s.activePuzzle);
+  const language = useSettingsStore((s) => s.language);
 
   const renderCards = (links: PathLink[], gridClassName = "grid gap-4 sm:grid-cols-3") => (
     <ul className={gridClassName}>
@@ -111,7 +113,9 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
             <CardContent className="flex h-full flex-col gap-3">
               <Icon className="size-6" />
               <span className="text-lg font-medium">{item.title}</span>
-              <span className="text-sm text-muted-foreground">{item.description}</span>
+              <span className="text-sm text-muted-foreground">
+                {t(language, item.descriptionKey)}
+              </span>
               <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium">
                 Start <ArrowRightIcon />
               </span>
@@ -147,8 +151,7 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold">Learn algorithms with 3D playback</h1>
         <p className="max-w-2xl leading-relaxed text-muted-foreground">
-          Watch every move from any angle, step through notation one turn at a time, and drill the
-          cases until they stick.
+          {t(language, "home.heroDescription")}
         </p>
       </div>
 
@@ -197,8 +200,14 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
             <HeartIcon />
             <span className="font-medium">
               {favoriteCount === 0
-                ? "Star algorithms to pin them here"
-                : `${favoriteCount} favorited algorithm${favoriteCount === 1 ? "" : "s"}`}
+                ? t(language, "home.favoritesEmpty")
+                : formatMessage(
+                    t(
+                      language,
+                      favoriteCount === 1 ? "home.favoritesCountOne" : "home.favoritesCountMany",
+                    ),
+                    { count: favoriteCount },
+                  )}
             </span>
             <ArrowRightIcon className="ml-auto" />
           </Card>
