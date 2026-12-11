@@ -46,6 +46,12 @@ describe("algorithm dataset", () => {
     }
   });
 
+  it("gives every entry source-language recognition text", () => {
+    for (const algorithm of ALGORITHMS) {
+      expect(algorithm.recognition.en.trim(), algorithm.slug).not.toBe("");
+    }
+  });
+
   it("has unique, contiguous order values per puzzle and category", () => {
     const groups = new Map<string, number[]>();
     for (const algorithm of ALGORITHMS) {

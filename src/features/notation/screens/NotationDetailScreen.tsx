@@ -5,7 +5,7 @@ import { Link } from "@tanstack/react-router";
 
 import { CubeViewer } from "@/components/cube/CubeViewer";
 import { Button } from "@/components/ui/button";
-import { t, type MessageKey } from "@/i18n/messages";
+import { resolveLocalizedText, t, type MessageKey } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 
 import type { NotationMove } from "../types/notation-move";
@@ -49,7 +49,9 @@ export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
           <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
             {move.puzzleId}
           </p>
-          <p className="text-muted-foreground">{move.description}</p>
+          <p className="text-muted-foreground">
+            {resolveLocalizedText(language, move.description)}
+          </p>
           <p className="font-mono text-lg">{selectedAlg}</p>
           <p className="text-muted-foreground">{t(language, VARIANT_DESCRIPTION_KEYS[variant])}</p>
         </section>

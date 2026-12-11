@@ -36,6 +36,12 @@ describe("notation dataset", () => {
     }
   });
 
+  it("gives every entry source-language description text", () => {
+    for (const move of NOTATION_MOVES) {
+      expect(move.description.en.trim(), move.token).not.toBe("");
+    }
+  });
+
   it("has unique, contiguous order values per puzzle", () => {
     const groups = new Map<string, number[]>();
     for (const move of NOTATION_MOVES) {

@@ -1,3 +1,4 @@
+import type { LocalizedText } from "@/i18n/messages";
 import type { PuzzleId } from "@/types/puzzle-id";
 
 export interface NotationMove {
@@ -6,6 +7,6 @@ export interface NotationMove {
   token: string;
   puzzleId: PuzzleId;
   name: string;
-  description: string;
+  description: LocalizedText;
   order: number;
 }

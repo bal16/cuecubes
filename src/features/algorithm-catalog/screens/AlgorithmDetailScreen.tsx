@@ -8,7 +8,7 @@ import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { MasteredToggleButton } from "@/components/favorites/MasteredToggleButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { t } from "@/i18n/messages";
+import { resolveLocalizedText, t } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 import { cn } from "cn";
 
@@ -134,7 +134,9 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
             <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
               Recognition
             </h2>
-            <p className="mt-2 leading-7">{algorithm.recognition}</p>
+            <p className="mt-2 leading-7">
+              {resolveLocalizedText(language, algorithm.recognition)}
+            </p>
           </div>
 
           {algorithm.fingertricks ? (
@@ -142,7 +144,9 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
               <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Fingertricks
               </h2>
-              <p className="mt-2 leading-7">{algorithm.fingertricks}</p>
+              <p className="mt-2 leading-7">
+                {resolveLocalizedText(language, algorithm.fingertricks)}
+              </p>
             </div>
           ) : null}
 

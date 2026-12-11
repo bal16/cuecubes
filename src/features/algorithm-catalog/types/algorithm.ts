@@ -1,3 +1,4 @@
+import type { LocalizedText } from "@/i18n/messages";
 import type { PuzzleId } from "@/types/puzzle-id";
 
 export type AlgorithmCategory =
@@ -23,8 +24,8 @@ export interface Algorithm {
   alg: string;
   setupAlg?: string;
   stickering?: string;
-  recognition: string;
-  fingertricks?: string;
+  recognition: LocalizedText;
+  fingertricks?: LocalizedText;
   mirrorOf?: string;
   prerequisites?: string[];
   order: number;

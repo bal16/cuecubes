@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { Card, CardContent } from "@/components/ui/card";
-import { formatMessage, t } from "@/i18n/messages";
+import { formatMessage, resolveLocalizedText, t } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 
 import type { NotationMove } from "../types/notation-move";
@@ -36,7 +36,7 @@ export function NotationListScreen({ moves }: NotationListScreenProps) {
                   <span className="block font-mono text-3xl">{move.token}</span>
                   <span className="mt-2 block font-medium">{move.name}</span>
                   <span className="mt-1 block text-sm text-muted-foreground">
-                    {move.description}
+                    {resolveLocalizedText(language, move.description)}
                   </span>
                 </CardContent>
               </Card>

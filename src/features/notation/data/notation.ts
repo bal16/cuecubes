@@ -1,7 +1,7 @@
 import type { NotationMove } from "../types/notation-move";
 
 /** Bump on shape change. */
-export const DATASET_VERSION = 1;
+export const DATASET_VERSION = 2;
 
 // Base tokens only; modifiers appended by users: none = clockwise, ' = counter-clockwise, 2 = double.
 export const NOTATION_MOVES: NotationMove[] = [
@@ -10,7 +10,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "U",
     puzzleId: "3x3x3",
     name: "Up face",
-    description: "Turn the top layer clockwise, as viewed from above.",
+    description: {
+      en: "Turn the top layer clockwise, as viewed from above.",
+      id: "Putar layer atas searah jarum jam, dilihat dari atas.",
+      jv: "Puteren lapisan ndhuwur searah puteran jam, dideleng saka ndhuwur.",
+    },
     order: 1,
   },
   {
@@ -18,7 +22,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "D",
     puzzleId: "3x3x3",
     name: "Down face",
-    description: "Turn the bottom layer clockwise, as viewed from below.",
+    description: {
+      en: "Turn the bottom layer clockwise, as viewed from below.",
+      id: "Putar layer bawah searah jarum jam, dilihat dari bawah.",
+      jv: "Puteren lapisan ngisor searah puteran jam, dideleng saka ngisor.",
+    },
     order: 2,
   },
   {
@@ -26,7 +34,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "L",
     puzzleId: "3x3x3",
     name: "Left face",
-    description: "Turn the left layer clockwise, as viewed from the left side.",
+    description: {
+      en: "Turn the left layer clockwise, as viewed from the left side.",
+      id: "Putar layer kiri searah jarum jam, dilihat dari sisi kiri.",
+      jv: "Puteren lapisan kiwa searah puteran jam, dideleng saka sisih kiwa.",
+    },
     order: 3,
   },
   {
@@ -34,7 +46,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "R",
     puzzleId: "3x3x3",
     name: "Right face",
-    description: "Turn the right layer clockwise, as viewed from the right side.",
+    description: {
+      en: "Turn the right layer clockwise, as viewed from the right side.",
+      id: "Putar layer kanan searah jarum jam, dilihat dari sisi kanan.",
+      jv: "Puteren lapisan tengen searah puteran jam, dideleng saka sisih tengen.",
+    },
     order: 4,
   },
   {
@@ -42,7 +58,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "F",
     puzzleId: "3x3x3",
     name: "Front face",
-    description: "Turn the front layer clockwise, as viewed from the front.",
+    description: {
+      en: "Turn the front layer clockwise, as viewed from the front.",
+      id: "Putar layer depan searah jarum jam, dilihat dari depan.",
+      jv: "Puteren lapisan ngarep searah puteran jam, dideleng saka ngarep.",
+    },
     order: 5,
   },
   {
@@ -50,7 +70,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "B",
     puzzleId: "3x3x3",
     name: "Back face",
-    description: "Turn the back layer clockwise, as viewed from behind.",
+    description: {
+      en: "Turn the back layer clockwise, as viewed from behind.",
+      id: "Putar layer belakang searah jarum jam, dilihat dari belakang.",
+      jv: "Puteren lapisan buri searah puteran jam, dideleng saka buri.",
+    },
     order: 6,
   },
   {
@@ -58,7 +82,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "u",
     puzzleId: "3x3x3",
     name: "Up (wide)",
-    description: "Turn the top two layers together in the same direction as U.",
+    description: {
+      en: "Turn the top two layers together in the same direction as U.",
+      id: "Putar dua layer atas bersama-sama ke arah yang sama dengan U.",
+      jv: "Puteren lapisan ndhuwur loro bebarengan marang arah sing padha karo U.",
+    },
     order: 7,
   },
   {
@@ -66,7 +94,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "d",
     puzzleId: "3x3x3",
     name: "Down (wide)",
-    description: "Turn the bottom two layers together in the same direction as D.",
+    description: {
+      en: "Turn the bottom two layers together in the same direction as D.",
+      id: "Putar dua layer bawah bersama-sama ke arah yang sama dengan D.",
+      jv: "Puteren lapisan ngisor loro bebarengan marang arah sing padha karo D.",
+    },
     order: 8,
   },
   {
@@ -74,7 +106,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "l",
     puzzleId: "3x3x3",
     name: "Left (wide)",
-    description: "Turn the left two layers together in the same direction as L.",
+    description: {
+      en: "Turn the left two layers together in the same direction as L.",
+      id: "Putar dua layer kiri bersama-sama ke arah yang sama dengan L.",
+      jv: "Puteren lapisan kiwa loro bebarengan marang arah sing padha karo L.",
+    },
     order: 9,
   },
   {
@@ -82,7 +118,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "r",
     puzzleId: "3x3x3",
     name: "Right (wide)",
-    description: "Turn the right two layers together in the same direction as R.",
+    description: {
+      en: "Turn the right two layers together in the same direction as R.",
+      id: "Putar dua layer kanan bersama-sama ke arah yang sama dengan R.",
+      jv: "Puteren lapisan tengen loro bebarengan marang arah sing padha karo R.",
+    },
     order: 10,
   },
   {
@@ -90,7 +130,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "f",
     puzzleId: "3x3x3",
     name: "Front (wide)",
-    description: "Turn the front two layers together in the same direction as F.",
+    description: {
+      en: "Turn the front two layers together in the same direction as F.",
+      id: "Putar dua layer depan bersama-sama ke arah yang sama dengan F.",
+      jv: "Puteren lapisan ngarep loro bebarengan marang arah sing padha karo F.",
+    },
     order: 11,
   },
   {
@@ -98,7 +142,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "b",
     puzzleId: "3x3x3",
     name: "Back (wide)",
-    description: "Turn the back two layers together in the same direction as B.",
+    description: {
+      en: "Turn the back two layers together in the same direction as B.",
+      id: "Putar dua layer belakang bersama-sama ke arah yang sama dengan B.",
+      jv: "Puteren lapisan buri loro bebarengan marang arah sing padha karo B.",
+    },
     order: 12,
   },
   {
@@ -106,7 +154,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "M",
     puzzleId: "3x3x3",
     name: "Middle slice (vertical, following L)",
-    description: "Turn the middle vertical slice in the same direction as L.",
+    description: {
+      en: "Turn the middle vertical slice in the same direction as L.",
+      id: "Putar slice tengah vertikal ke arah yang sama dengan L.",
+      jv: "Puteren slice tengah vertikal marang arah sing padha karo L.",
+    },
     order: 13,
   },
   {
@@ -114,8 +166,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "S",
     puzzleId: "3x3x3",
     name: "Standing slice (middle, following F)",
-    description:
-      "Turn the middle horizontal slice that stands upright, in the same direction as F.",
+    description: {
+      en: "Turn the middle horizontal slice that stands upright, in the same direction as F.",
+      id: "Putar slice tengah horizontal yang berdiri tegak, ke arah yang sama dengan F.",
+      jv: "Puteren slice tengah horizontal sing ngadek jejeg, marang arah sing padha karo F.",
+    },
     order: 14,
   },
   {
@@ -123,7 +178,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "E",
     puzzleId: "3x3x3",
     name: "Equatorial slice (middle, following D)",
-    description: "Turn the middle horizontal slice around the equator, in the same direction as D.",
+    description: {
+      en: "Turn the middle horizontal slice around the equator, in the same direction as D.",
+      id: "Putar slice tengah horizontal mengelilingi ekuator, ke arah yang sama dengan D.",
+      jv: "Puteren slice tengah horizontal ngubengi khatulistiwa, marang arah sing padha karo D.",
+    },
     order: 15,
   },
   {
@@ -131,7 +190,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "x",
     puzzleId: "3x3x3",
     name: "Rotate whole cube around the R axis",
-    description: "Rotate the entire cube in the same direction as an R turn.",
+    description: {
+      en: "Rotate the entire cube in the same direction as an R turn.",
+      id: "Putar seluruh kubus ke arah yang sama dengan putaran R.",
+      jv: "Puteren kabeh kubuse marang arah sing padha karo puteran R.",
+    },
     order: 16,
   },
   {
@@ -139,7 +202,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "y",
     puzzleId: "3x3x3",
     name: "Rotate whole cube around the U axis",
-    description: "Rotate the entire cube in the same direction as a U turn.",
+    description: {
+      en: "Rotate the entire cube in the same direction as a U turn.",
+      id: "Putar seluruh kubus ke arah yang sama dengan putaran U.",
+      jv: "Puteren kabeh kubuse marang arah sing padha karo puteran U.",
+    },
     order: 17,
   },
   {
@@ -147,7 +214,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "z",
     puzzleId: "3x3x3",
     name: "Rotate whole cube around the F axis",
-    description: "Rotate the entire cube in the same direction as an F turn.",
+    description: {
+      en: "Rotate the entire cube in the same direction as an F turn.",
+      id: "Putar seluruh kubus ke arah yang sama dengan putaran F.",
+      jv: "Puteren kabeh kubuse marang arah sing padha karo puteran F.",
+    },
     order: 18,
   },
   {
@@ -155,7 +226,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "U",
     puzzleId: "2x2x2",
     name: "Up face",
-    description: "Turn the top layer clockwise, as viewed from above.",
+    description: {
+      en: "Turn the top layer clockwise, as viewed from above.",
+      id: "Putar layer atas searah jarum jam, dilihat dari atas.",
+      jv: "Puteren lapisan ndhuwur searah puteran jam, dideleng saka ndhuwur.",
+    },
     order: 1,
   },
   {
@@ -163,7 +238,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "D",
     puzzleId: "2x2x2",
     name: "Down face",
-    description: "Turn the bottom layer clockwise, as viewed from below.",
+    description: {
+      en: "Turn the bottom layer clockwise, as viewed from below.",
+      id: "Putar layer bawah searah jarum jam, dilihat dari bawah.",
+      jv: "Puteren lapisan ngisor searah puteran jam, dideleng saka ngisor.",
+    },
     order: 2,
   },
   {
@@ -171,7 +250,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "L",
     puzzleId: "2x2x2",
     name: "Left face",
-    description: "Turn the left layer clockwise, as viewed from the left side.",
+    description: {
+      en: "Turn the left layer clockwise, as viewed from the left side.",
+      id: "Putar layer kiri searah jarum jam, dilihat dari sisi kiri.",
+      jv: "Puteren lapisan kiwa searah puteran jam, dideleng saka sisih kiwa.",
+    },
     order: 3,
   },
   {
@@ -179,7 +262,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "R",
     puzzleId: "2x2x2",
     name: "Right face",
-    description: "Turn the right layer clockwise, as viewed from the right side.",
+    description: {
+      en: "Turn the right layer clockwise, as viewed from the right side.",
+      id: "Putar layer kanan searah jarum jam, dilihat dari sisi kanan.",
+      jv: "Puteren lapisan tengen searah puteran jam, dideleng saka sisih tengen.",
+    },
     order: 4,
   },
   {
@@ -187,7 +274,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "F",
     puzzleId: "2x2x2",
     name: "Front face",
-    description: "Turn the front layer clockwise, as viewed from the front.",
+    description: {
+      en: "Turn the front layer clockwise, as viewed from the front.",
+      id: "Putar layer depan searah jarum jam, dilihat dari depan.",
+      jv: "Puteren lapisan ngarep searah puteran jam, dideleng saka ngarep.",
+    },
     order: 5,
   },
   {
@@ -195,7 +286,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "B",
     puzzleId: "2x2x2",
     name: "Back face",
-    description: "Turn the back layer clockwise, as viewed from behind.",
+    description: {
+      en: "Turn the back layer clockwise, as viewed from behind.",
+      id: "Putar layer belakang searah jarum jam, dilihat dari belakang.",
+      jv: "Puteren lapisan buri searah puteran jam, dideleng saka buri.",
+    },
     order: 6,
   },
   {
@@ -203,7 +298,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "x",
     puzzleId: "2x2x2",
     name: "Rotate whole cube around the R axis",
-    description: "Rotate the entire cube in the same direction as an R turn.",
+    description: {
+      en: "Rotate the entire cube in the same direction as an R turn.",
+      id: "Putar seluruh kubus ke arah yang sama dengan putaran R.",
+      jv: "Puteren kabeh kubuse marang arah sing padha karo puteran R.",
+    },
     order: 7,
   },
   {
@@ -211,7 +310,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "y",
     puzzleId: "2x2x2",
     name: "Rotate whole cube around the U axis",
-    description: "Rotate the entire cube in the same direction as a U turn.",
+    description: {
+      en: "Rotate the entire cube in the same direction as a U turn.",
+      id: "Putar seluruh kubus ke arah yang sama dengan putaran U.",
+      jv: "Puteren kabeh kubuse marang arah sing padha karo puteran U.",
+    },
     order: 8,
   },
   {
@@ -219,7 +322,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "z",
     puzzleId: "2x2x2",
     name: "Rotate whole cube around the F axis",
-    description: "Rotate the entire cube in the same direction as an F turn.",
+    description: {
+      en: "Rotate the entire cube in the same direction as an F turn.",
+      id: "Putar seluruh kubus ke arah yang sama dengan putaran F.",
+      jv: "Puteren kabeh kubuse marang arah sing padha karo puteran F.",
+    },
     order: 9,
   },
   {
@@ -227,7 +334,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "U",
     puzzleId: "pyraminx",
     name: "Up face",
-    description: "Turn the upright face clockwise, as viewed from the front.",
+    description: {
+      en: "Turn the upright face clockwise, as viewed from the front.",
+      id: "Putar face tegak searah jarum jam, dilihat dari depan.",
+      jv: "Puteren face jejeg searah puteran jam, dideleng saka ngarep.",
+    },
     order: 1,
   },
   {
@@ -235,7 +346,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "L",
     puzzleId: "pyraminx",
     name: "Left face",
-    description: "Turn the left face clockwise, as viewed from the left.",
+    description: {
+      en: "Turn the left face clockwise, as viewed from the left.",
+      id: "Putar face kiri searah jarum jam, dilihat dari kiri.",
+      jv: "Puteren face kiwa searah puteran jam, dideleng saka kiwa.",
+    },
     order: 2,
   },
   {
@@ -243,7 +358,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "R",
     puzzleId: "pyraminx",
     name: "Right face",
-    description: "Turn the right face clockwise, as viewed from the right.",
+    description: {
+      en: "Turn the right face clockwise, as viewed from the right.",
+      id: "Putar face kanan searah jarum jam, dilihat dari kanan.",
+      jv: "Puteren face tengen searah puteran jam, dideleng saka tengen.",
+    },
     order: 3,
   },
   {
@@ -251,7 +370,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "B",
     puzzleId: "pyraminx",
     name: "Back face",
-    description: "Turn the back face clockwise, as viewed from behind.",
+    description: {
+      en: "Turn the back face clockwise, as viewed from behind.",
+      id: "Putar face belakang searah jarum jam, dilihat dari belakang.",
+      jv: "Puteren face buri searah puteran jam, dideleng saka buri.",
+    },
     order: 4,
   },
   {
@@ -259,7 +382,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "u",
     puzzleId: "pyraminx",
     name: "Up tip",
-    description: "Turn only the small tip piece at the top vertex.",
+    description: {
+      en: "Turn only the small tip piece at the top vertex.",
+      id: "Putar hanya potongan tip kecil di vertex atas.",
+      jv: "Puteren mung potongan tip cilik ing vertex ndhuwur.",
+    },
     order: 5,
   },
   {
@@ -267,7 +394,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "l",
     puzzleId: "pyraminx",
     name: "Left tip",
-    description: "Turn only the small tip piece at the left vertex.",
+    description: {
+      en: "Turn only the small tip piece at the left vertex.",
+      id: "Putar hanya potongan tip kecil di vertex kiri.",
+      jv: "Puteren mung potongan tip cilik ing vertex kiwa.",
+    },
     order: 6,
   },
   {
@@ -275,7 +406,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "r",
     puzzleId: "pyraminx",
     name: "Right tip",
-    description: "Turn only the small tip piece at the right vertex.",
+    description: {
+      en: "Turn only the small tip piece at the right vertex.",
+      id: "Putar hanya potongan tip kecil di vertex kanan.",
+      jv: "Puteren mung potongan tip cilik ing vertex tengen.",
+    },
     order: 7,
   },
   {
@@ -283,7 +418,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "b",
     puzzleId: "pyraminx",
     name: "Back tip",
-    description: "Turn only the small tip piece at the back vertex.",
+    description: {
+      en: "Turn only the small tip piece at the back vertex.",
+      id: "Putar hanya potongan tip kecil di vertex belakang.",
+      jv: "Puteren mung potongan tip cilik ing vertex buri.",
+    },
     order: 8,
   },
   {
@@ -291,7 +430,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "x",
     puzzleId: "pyraminx",
     name: "Rotate whole puzzle around the R axis",
-    description: "Rotate the entire puzzle in the same direction as an R turn.",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as an R turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran R.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran R.",
+    },
     order: 9,
   },
   {
@@ -299,7 +442,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "y",
     puzzleId: "pyraminx",
     name: "Rotate whole puzzle around the U axis",
-    description: "Rotate the entire puzzle in the same direction as a U turn.",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as a U turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran U.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran U.",
+    },
     order: 10,
   },
   {
@@ -307,7 +454,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "z",
     puzzleId: "pyraminx",
     name: "Rotate whole puzzle around the F axis",
-    description: "Rotate the entire puzzle in the same direction as an F turn.",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as an F turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran F.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran F.",
+    },
     order: 11,
   },
   {
@@ -315,7 +466,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "U",
     puzzleId: "megaminx",
     name: "Up face",
-    description: "Turn the top face clockwise, as viewed from above.",
+    description: {
+      en: "Turn the top face clockwise, as viewed from above.",
+      id: "Putar face atas searah jarum jam, dilihat dari atas.",
+      jv: "Puteren face ndhuwur searah puteran jam, dideleng saka ndhuwur.",
+    },
     order: 1,
   },
   {
@@ -323,7 +478,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "F",
     puzzleId: "megaminx",
     name: "Front face",
-    description: "Turn the front face clockwise, as viewed from the front.",
+    description: {
+      en: "Turn the front face clockwise, as viewed from the front.",
+      id: "Putar face depan searah jarum jam, dilihat dari depan.",
+      jv: "Puteren face ngarep searah puteran jam, dideleng saka ngarep.",
+    },
     order: 2,
   },
   {
@@ -331,7 +490,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "R",
     puzzleId: "megaminx",
     name: "Right face",
-    description: "Turn the right face clockwise, as viewed from the right.",
+    description: {
+      en: "Turn the right face clockwise, as viewed from the right.",
+      id: "Putar face kanan searah jarum jam, dilihat dari kanan.",
+      jv: "Puteren face tengen searah puteran jam, dideleng saka tengen.",
+    },
     order: 3,
   },
   {
@@ -339,7 +502,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "BR",
     puzzleId: "megaminx",
     name: "Back-right face",
-    description: "Turn the back-right face clockwise, as viewed from outside that face.",
+    description: {
+      en: "Turn the back-right face clockwise, as viewed from outside that face.",
+      id: "Putar face belakang-kanan searah jarum jam, dilihat dari luar face itu.",
+      jv: "Puteren face buri-tengen searah puteran jam, dideleng saka njaba face iku.",
+    },
     order: 4,
   },
   {
@@ -347,7 +514,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "BL",
     puzzleId: "megaminx",
     name: "Back-left face",
-    description: "Turn the back-left face clockwise, as viewed from outside that face.",
+    description: {
+      en: "Turn the back-left face clockwise, as viewed from outside that face.",
+      id: "Putar face belakang-kiri searah jarum jam, dilihat dari luar face itu.",
+      jv: "Puteren face buri-kiwa searah puteran jam, dideleng saka njaba face iku.",
+    },
     order: 5,
   },
   {
@@ -355,7 +526,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "L",
     puzzleId: "megaminx",
     name: "Left face",
-    description: "Turn the left face clockwise, as viewed from the left.",
+    description: {
+      en: "Turn the left face clockwise, as viewed from the left.",
+      id: "Putar face kiri searah jarum jam, dilihat dari kiri.",
+      jv: "Puteren face kiwa searah puteran jam, dideleng saka kiwa.",
+    },
     order: 6,
   },
   {
@@ -363,7 +538,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "B",
     puzzleId: "megaminx",
     name: "Back face",
-    description: "Turn the back face clockwise, as viewed from behind.",
+    description: {
+      en: "Turn the back face clockwise, as viewed from behind.",
+      id: "Putar face belakang searah jarum jam, dilihat dari belakang.",
+      jv: "Puteren face buri searah puteran jam, dideleng saka buri.",
+    },
     order: 7,
   },
   {
@@ -371,7 +550,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "D",
     puzzleId: "megaminx",
     name: "Down face",
-    description: "Turn the bottom face clockwise, as viewed from below.",
+    description: {
+      en: "Turn the bottom face clockwise, as viewed from below.",
+      id: "Putar face bawah searah jarum jam, dilihat dari bawah.",
+      jv: "Puteren face ngisor searah puteran jam, dideleng saka ngisor.",
+    },
     order: 8,
   },
   {
@@ -379,7 +562,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "x",
     puzzleId: "megaminx",
     name: "Rotate whole puzzle around the R axis",
-    description: "Rotate the entire puzzle in the same direction as an R turn.",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as an R turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran R.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran R.",
+    },
     order: 9,
   },
   {
@@ -387,7 +574,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "y",
     puzzleId: "megaminx",
     name: "Rotate whole puzzle around the U axis",
-    description: "Rotate the entire puzzle in the same direction as a U turn.",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as a U turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran U.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran U.",
+    },
     order: 10,
   },
   {
@@ -395,7 +586,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "z",
     puzzleId: "megaminx",
     name: "Rotate whole puzzle around the F axis",
-    description: "Rotate the entire puzzle in the same direction as an F turn.",
+    description: {
+      en: "Rotate the entire puzzle in the same direction as an F turn.",
+      id: "Putar seluruh puzzle ke arah yang sama dengan putaran F.",
+      jv: "Puteren kabeh puzzlené marang arah sing padha karo puteran F.",
+    },
     order: 11,
   },
   {
@@ -403,7 +598,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "U",
     puzzleId: "4x4x4",
     name: "Up face",
-    description: "Turn the top layer clockwise, as viewed from above.",
+    description: {
+      en: "Turn the top layer clockwise, as viewed from above.",
+      id: "Putar layer atas searah jarum jam, dilihat dari atas.",
+      jv: "Puteren lapisan ndhuwur searah puteran jam, dideleng saka ndhuwur.",
+    },
     order: 1,
   },
   {
@@ -411,7 +610,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "D",
     puzzleId: "4x4x4",
     name: "Down face",
-    description: "Turn the bottom layer clockwise, as viewed from below.",
+    description: {
+      en: "Turn the bottom layer clockwise, as viewed from below.",
+      id: "Putar layer bawah searah jarum jam, dilihat dari bawah.",
+      jv: "Puteren lapisan ngisor searah puteran jam, dideleng saka ngisor.",
+    },
     order: 2,
   },
   {
@@ -419,7 +622,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "L",
     puzzleId: "4x4x4",
     name: "Left face",
-    description: "Turn the left layer clockwise, as viewed from the left side.",
+    description: {
+      en: "Turn the left layer clockwise, as viewed from the left side.",
+      id: "Putar layer kiri searah jarum jam, dilihat dari sisi kiri.",
+      jv: "Puteren lapisan kiwa searah puteran jam, dideleng saka sisih kiwa.",
+    },
     order: 3,
   },
   {
@@ -427,7 +634,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "R",
     puzzleId: "4x4x4",
     name: "Right face",
-    description: "Turn the right layer clockwise, as viewed from the right side.",
+    description: {
+      en: "Turn the right layer clockwise, as viewed from the right side.",
+      id: "Putar layer kanan searah jarum jam, dilihat dari sisi kanan.",
+      jv: "Puteren lapisan tengen searah puteran jam, dideleng saka sisih tengen.",
+    },
     order: 4,
   },
   {
@@ -435,7 +646,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "F",
     puzzleId: "4x4x4",
     name: "Front face",
-    description: "Turn the front layer clockwise, as viewed from the front.",
+    description: {
+      en: "Turn the front layer clockwise, as viewed from the front.",
+      id: "Putar layer depan searah jarum jam, dilihat dari depan.",
+      jv: "Puteren lapisan ngarep searah puteran jam, dideleng saka ngarep.",
+    },
     order: 5,
   },
   {
@@ -443,7 +658,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "B",
     puzzleId: "4x4x4",
     name: "Back face",
-    description: "Turn the back layer clockwise, as viewed from behind.",
+    description: {
+      en: "Turn the back layer clockwise, as viewed from behind.",
+      id: "Putar layer belakang searah jarum jam, dilihat dari belakang.",
+      jv: "Puteren lapisan buri searah puteran jam, dideleng saka buri.",
+    },
     order: 6,
   },
   {
@@ -451,7 +670,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "Rw",
     puzzleId: "4x4x4",
     name: "Right (wide)",
-    description: "Turn the right two layers together in the same direction as R.",
+    description: {
+      en: "Turn the right two layers together in the same direction as R.",
+      id: "Putar dua layer kanan bersama-sama ke arah yang sama dengan R.",
+      jv: "Puteren lapisan tengen loro bebarengan marang arah sing padha karo R.",
+    },
     order: 7,
   },
   {
@@ -459,7 +682,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "Lw",
     puzzleId: "4x4x4",
     name: "Left (wide)",
-    description: "Turn the left two layers together in the same direction as L.",
+    description: {
+      en: "Turn the left two layers together in the same direction as L.",
+      id: "Putar dua layer kiri bersama-sama ke arah yang sama dengan L.",
+      jv: "Puteren lapisan kiwa loro bebarengan marang arah sing padha karo L.",
+    },
     order: 8,
   },
   {
@@ -467,7 +694,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "Uw",
     puzzleId: "4x4x4",
     name: "Up (wide)",
-    description: "Turn the top two layers together in the same direction as U.",
+    description: {
+      en: "Turn the top two layers together in the same direction as U.",
+      id: "Putar dua layer atas bersama-sama ke arah yang sama dengan U.",
+      jv: "Puteren lapisan ndhuwur loro bebarengan marang arah sing padha karo U.",
+    },
     order: 9,
   },
   {
@@ -475,7 +706,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "Dw",
     puzzleId: "4x4x4",
     name: "Down (wide)",
-    description: "Turn the bottom two layers together in the same direction as D.",
+    description: {
+      en: "Turn the bottom two layers together in the same direction as D.",
+      id: "Putar dua layer bawah bersama-sama ke arah yang sama dengan D.",
+      jv: "Puteren lapisan ngisor loro bebarengan marang arah sing padha karo D.",
+    },
     order: 10,
   },
   {
@@ -483,7 +718,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "Fw",
     puzzleId: "4x4x4",
     name: "Front (wide)",
-    description: "Turn the front two layers together in the same direction as F.",
+    description: {
+      en: "Turn the front two layers together in the same direction as F.",
+      id: "Putar dua layer depan bersama-sama ke arah yang sama dengan F.",
+      jv: "Puteren lapisan ngarep loro bebarengan marang arah sing padha karo F.",
+    },
     order: 11,
   },
   {
@@ -491,7 +730,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "Bw",
     puzzleId: "4x4x4",
     name: "Back (wide)",
-    description: "Turn the back two layers together in the same direction as B.",
+    description: {
+      en: "Turn the back two layers together in the same direction as B.",
+      id: "Putar dua layer belakang bersama-sama ke arah yang sama dengan B.",
+      jv: "Puteren lapisan buri loro bebarengan marang arah sing padha karo B.",
+    },
     order: 12,
   },
   {
@@ -499,7 +742,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "2R",
     puzzleId: "4x4x4",
     name: "Right inner slice",
-    description: "Turn only the inner slice next to the right face, in the same direction as R.",
+    description: {
+      en: "Turn only the inner slice next to the right face, in the same direction as R.",
+      id: "Putar hanya slice dalam di samping face kanan, ke arah yang sama dengan R.",
+      jv: "Puteren mung slice njero ing sisih face tengen, marang arah sing padha karo R.",
+    },
     order: 13,
   },
   {
@@ -507,7 +754,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "2L",
     puzzleId: "4x4x4",
     name: "Left inner slice",
-    description: "Turn only the inner slice next to the left face, in the same direction as L.",
+    description: {
+      en: "Turn only the inner slice next to the left face, in the same direction as L.",
+      id: "Putar hanya slice dalam di samping face kiri, ke arah yang sama dengan L.",
+      jv: "Puteren mung slice njero ing sisih face kiwa, marang arah sing padha karo L.",
+    },
     order: 14,
   },
   {
@@ -515,7 +766,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "2U",
     puzzleId: "4x4x4",
     name: "Up inner slice",
-    description: "Turn only the inner slice next to the top face, in the same direction as U.",
+    description: {
+      en: "Turn only the inner slice next to the top face, in the same direction as U.",
+      id: "Putar hanya slice dalam di samping face atas, ke arah yang sama dengan U.",
+      jv: "Puteren mung slice njero ing sisih face ndhuwur, marang arah sing padha karo U.",
+    },
     order: 15,
   },
   {
@@ -523,7 +778,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "2D",
     puzzleId: "4x4x4",
     name: "Down inner slice",
-    description: "Turn only the inner slice next to the bottom face, in the same direction as D.",
+    description: {
+      en: "Turn only the inner slice next to the bottom face, in the same direction as D.",
+      id: "Putar hanya slice dalam di samping face bawah, ke arah yang sama dengan D.",
+      jv: "Puteren mung slice njero ing sisih face ngisor, marang arah sing padha karo D.",
+    },
     order: 16,
   },
   {
@@ -531,7 +790,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "2F",
     puzzleId: "4x4x4",
     name: "Front inner slice",
-    description: "Turn only the inner slice next to the front face, in the same direction as F.",
+    description: {
+      en: "Turn only the inner slice next to the front face, in the same direction as F.",
+      id: "Putar hanya slice dalam di samping face depan, ke arah yang sama dengan F.",
+      jv: "Puteren mung slice njero ing sisih face ngarep, marang arah sing padha karo F.",
+    },
     order: 17,
   },
   {
@@ -539,7 +802,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "2B",
     puzzleId: "4x4x4",
     name: "Back inner slice",
-    description: "Turn only the inner slice next to the back face, in the same direction as B.",
+    description: {
+      en: "Turn only the inner slice next to the back face, in the same direction as B.",
+      id: "Putar hanya slice dalam di samping face belakang, ke arah yang sama dengan B.",
+      jv: "Puteren mung slice njero ing sisih face buri, marang arah sing padha karo B.",
+    },
     order: 18,
   },
   {
@@ -547,7 +814,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "x",
     puzzleId: "4x4x4",
     name: "Rotate whole cube around the R axis",
-    description: "Rotate the entire cube in the same direction as an R turn.",
+    description: {
+      en: "Rotate the entire cube in the same direction as an R turn.",
+      id: "Putar seluruh kubus ke arah yang sama dengan putaran R.",
+      jv: "Puteren kabeh kubuse marang arah sing padha karo puteran R.",
+    },
     order: 19,
   },
   {
@@ -555,7 +826,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "y",
     puzzleId: "4x4x4",
     name: "Rotate whole cube around the U axis",
-    description: "Rotate the entire cube in the same direction as a U turn.",
+    description: {
+      en: "Rotate the entire cube in the same direction as a U turn.",
+      id: "Putar seluruh kubus ke arah yang sama dengan putaran U.",
+      jv: "Puteren kabeh kubuse marang arah sing padha karo puteran U.",
+    },
     order: 20,
   },
   {
@@ -563,7 +838,11 @@ export const NOTATION_MOVES: NotationMove[] = [
     token: "z",
     puzzleId: "4x4x4",
     name: "Rotate whole cube around the F axis",
-    description: "Rotate the entire cube in the same direction as an F turn.",
+    description: {
+      en: "Rotate the entire cube in the same direction as an F turn.",
+      id: "Putar seluruh kubus ke arah yang sama dengan putaran F.",
+      jv: "Puteren kabeh kubuse marang arah sing padha karo puteran F.",
+    },
     order: 21,
   },
 ];
