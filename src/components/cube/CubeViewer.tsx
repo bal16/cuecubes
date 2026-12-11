@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 
 import type {
   ExperimentalStickering,
+  PuzzleID,
   TwistyPlayer,
   TwistyPlayerConfig,
   VisualizationFormat,
@@ -16,6 +17,8 @@ type CurrentMoveInfoListener = Parameters<
 >[0];
 
 export interface CubeViewerProps {
+  /** Any cubing.js puzzle ID (e.g. "3x3x3", "2x2x2"). Defaults to "3x3x3". */
+  puzzle?: PuzzleID;
   alg: string;
   setupAlg?: string;
   setupAnchor?: "start" | "end";
@@ -39,6 +42,7 @@ export interface CubeViewerProps {
  * cubing.js access is confined to this file.
  */
 export function CubeViewer({
+  puzzle = "3x3x3",
   alg,
   setupAlg,
   setupAnchor,
@@ -77,6 +81,7 @@ export function CubeViewer({
         return;
       }
       const config: TwistyPlayerConfig = {
+        puzzle,
         alg,
         controlPanel: showControls ? "bottom-row" : "none",
         background: "none",
