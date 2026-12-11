@@ -1,9 +1,13 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
+import { CUBING_TWISTY_SCRIPT_URL } from "@/components/cube/CubeViewer";
 import { localAlgorithmRepository } from "@/features/algorithm-catalog/api/algorithm-repository";
 import { AlgorithmDetailScreen } from "@/features/algorithm-catalog/screens/AlgorithmDetailScreen";
 
 export const Route = createFileRoute("/_app/algorithms/$id")({
+  head: () => ({
+    scripts: [{ src: CUBING_TWISTY_SCRIPT_URL, type: "module" }],
+  }),
   loader: async ({ params }) => {
     const algorithm = await localAlgorithmRepository.getBySlug(params.id);
     if (!algorithm) {

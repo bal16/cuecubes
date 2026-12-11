@@ -184,8 +184,14 @@ the framework-mandated route files below.
 - Pin the exact `cubing` version in `package.json`. Upgrading `cubing` is its
   own commit with the visual checklist from the design doc re-run (setup-anchor,
   stickering OLL/PLL, current-move highlight, tempoScale).
-- Import `cubing/twisty` dynamically (client-only); never import it in a
-  module that list/catalog routes load.
+- Load `cubing/twisty` via a module script tag in the route head
+  (`CUBING_TWISTY_SCRIPT_URL` from `CubeViewer`) rendering the player
+  declaratively in SSR HTML: players constructed/inserted after page
+  load do not render in Firefox (verified 2026-12-11 against Twizzle and
+  a minimal CDN page), and a Vite `?url` asset of the package entry
+  breaks chunk resolution in production previews. Never dynamically
+  import `cubing/twisty` (the npm copy may only serve types/`cubing/alg`
+  outside `CubeViewer`); never load it on list/catalog routes.
 
 ## SSR rules (TanStack Start)
 
