@@ -13,10 +13,7 @@ export interface PageMetadataInput {
   path: string;
 }
 
-/**
- * Shared <head> meta for a page: title, description, OpenGraph, Twitter card, canonical.
- * og:image is intentionally omitted until the social card asset exists.
- */
+/** og:image is intentionally omitted until the social card asset exists. */
 export function buildPageMetadata({ title, description, path }: PageMetadataInput): {
   meta: PageMetaEntry[];
   links: { rel: string; href: string }[];

@@ -149,7 +149,6 @@ interface HatchPanelArgs {
   unit: number;
 }
 
-// hatch-behind: 45° lines on a panel shifted right/down behind the card.
 function drawHatchPanel(ctx: CanvasRenderingContext2D, args: HatchPanelArgs) {
   const { x, y, width, height, radius, offset, foreground, alpha, unit } = args;
   ctx.save();
@@ -208,7 +207,6 @@ interface ScrambleBlockArgs {
   unit: number;
 }
 
-// Label + wrapped mono lines, shrunk to fit maxLines.
 function drawScrambleBlock(ctx: CanvasRenderingContext2D, args: ScrambleBlockArgs) {
   const { x, labelY, width, scramble, maxLines, foreground, unit } = args;
   ctx.font = `700 ${Math.round(24 * unit)}px ${MONO_FONT}`;
@@ -284,7 +282,6 @@ export async function renderShareCard(
     });
   }
 
-  // Card panel.
   roundedRectPath(ctx, cardX, cardY, cardW, cardH, radius);
   ctx.fillStyle = tokens.card;
   ctx.fill();
@@ -301,7 +298,6 @@ export async function renderShareCard(
 
   ctx.textBaseline = "alphabetic";
 
-  // Wordmark.
   ctx.fillStyle = tokens.foreground;
   ctx.font = `700 ${Math.round(34 * u)}px ${BRAND_FONT}`;
   ctx.textAlign = "left";
@@ -319,7 +315,6 @@ export async function renderShareCard(
   });
   ctx.textAlign = "left";
 
-  // Time.
   const timeText = formatTime(entry.timeMs);
   const timeStartSize = (isLandscape ? 150 : 170) * u;
   const timeSize = fitFontSize(ctx, timeText, DISPLAY_FONT, 700, timeStartSize, leftColumnW);
@@ -329,7 +324,6 @@ export async function renderShareCard(
     aspect === "story" ? cardY + cardH * 0.4 : cardY + cardH * (isLandscape ? 0.58 : 0.5);
   ctx.fillText(timeText, innerX, timeY);
 
-  // Stats line + PB badge.
   const statsParts: string[] = [];
   if (stats.bestMs !== null) {
     statsParts.push(`BEST ${formatTime(stats.bestMs)}`);
@@ -374,7 +368,6 @@ export async function renderShareCard(
     unit: u,
   });
 
-  // Date.
   const dateText = new Intl.DateTimeFormat(language, { dateStyle: "medium" }).format(
     new Date(entry.createdAt),
   );

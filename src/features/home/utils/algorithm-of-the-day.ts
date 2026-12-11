@@ -14,10 +14,7 @@ interface AlgorithmOfDayCandidate {
   slug: string;
 }
 
-/**
- * Beginner-friendly pool: every puzzle contributes, but Megaminx only its EO/EP starter
- * cases, and the 4x4 pairing trigger (a setup-dependent slice trigger) never features.
- */
+/** The daily pick stays beginner-friendly: Megaminx starters only, never the 4x4 pairing trigger. */
 export function isAlgorithmOfDayEligible(candidate: AlgorithmOfDayCandidate): boolean {
   if (candidate.puzzleId === "megaminx") {
     return candidate.slug.includes("-ll-eo-") || candidate.slug.includes("-ll-ep-");

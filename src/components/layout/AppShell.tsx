@@ -45,9 +45,6 @@ const NAV_ITEMS = [
   { label: "About", to: "/about", icon: InfoIcon },
 ] as const;
 
-// Docs-style two-layer sidebar: a section's local nav replaces the global
-// nav; back restores the global nav without navigating. Route changes
-// reset to the local layer.
 export function AppShell({
   children,
   localNav,

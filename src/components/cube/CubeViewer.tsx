@@ -30,7 +30,6 @@ const SCRAMBLE_EVENT_BY_PUZZLE: Record<string, string> = {
   megaminx: "minx",
 };
 
-/** Random-state (or cubing's best available) scramble via a dynamically imported, worker-backed search. */
 export async function generateRandomScramble(puzzleId: string): Promise<string> {
   const eventId = SCRAMBLE_EVENT_BY_PUZZLE[puzzleId] ?? "333";
   const { randomScrambleForEvent } = await import("cubing/scramble");
@@ -172,7 +171,6 @@ export function CubeViewer({
     }
   }, [autoplay]);
 
-  // Mount once; alg/speed updates run through the effects below.
   useEffect(() => {
     const host = hostRef.current;
     if (!host) {
