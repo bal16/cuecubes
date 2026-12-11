@@ -3,7 +3,7 @@ import type { Algorithm } from "../types/algorithm";
 /** Bump on shape change. */
 export const DATASET_VERSION = 1;
 
-// Source: Speedsolving wiki OLL/PLL and Pyraminx algorithms (accessed 2026-12-11) and OLL/PBL (2x2x2), first-listed alg per case, pre-AUF stripped, repeats expanded; Megaminx last-layer sets (EO/CO/EP/CP) from SpeedCubeDB. Every 2x2x2, Pyraminx and Megaminx alg was verified on the cubing.js kpuzzle to produce its named case effect. (Megaminx CP 8 includes a whole-cube rotation setup; a few Megaminx LL algs rotate uniform pentagon centers, which is invisible.; Megaminx recognition text is derived from each case's orientation/permutation pattern around the last face on the cubing.js kpuzzle. 4x4x4 reduction core algs verified on the cubing.js kpuzzle for their primary edge effect; centers are same-color pieces, so center permutation alone is not a visible effect. Megaminx algs containing whole-cube rotations were rewritten rotation-free by conjugation where the rotation is bracketed (CP 7), or keep a trailing rotation (OLL C, CP 8); the Big Block OLL case whose only published alg needs an x rotation (unplayable in cubing.js) is omitted. 4x4x4 OLL/PLL are mechanical wide-move conversions of the 3x3x3 sets (verified by TwistyPlayer end-state on samples); PLL parity cases with whole-cube rotations are omitted for the same playback reason. F2L (3x3x3) first-listed rotation-free verified alg per case from the Speedsolving wiki F2L page, with whole-cube rotations conjugated away; recognition derived from the case pattern on the cubing.js kpuzzle.)
+// Source: Speedsolving wiki OLL/PLL and Pyraminx algorithms (accessed 2026-12-11) and OLL/PBL (2x2x2), first-listed alg per case, pre-AUF stripped, repeats expanded; Megaminx last-layer sets (EO/CO/EP/CP) from SpeedCubeDB. Every 2x2x2, Pyraminx and Megaminx alg was verified on the cubing.js kpuzzle to produce its named case effect. (Megaminx CP 8 includes a whole-cube rotation setup; a few Megaminx LL algs rotate uniform pentagon centers, which is invisible.; Megaminx recognition text is derived from each case's orientation/permutation pattern around the last face on the cubing.js kpuzzle. 4x4x4 reduction core algs verified on the cubing.js kpuzzle for their primary edge effect; centers are same-color pieces, so center permutation alone is not a visible effect. Megaminx algs containing whole-cube rotations were rewritten rotation-free by conjugation where the rotation is bracketed (CP 7), or keep a trailing rotation (OLL C, CP 8); the Big Block OLL case whose only published alg needs an x rotation (unplayable in cubing.js) is omitted. 4x4x4 OLL/PLL are mechanical wide-move conversions of the 3x3x3 sets (verified by TwistyPlayer end-state on samples); PLL parity cases with whole-cube rotations are omitted for the same playback reason. F2L (3x3x3) first-listed rotation-free verified alg per case from the Speedsolving wiki F2L page, with whole-cube rotations conjugated away; recognition derived from the case pattern on the cubing.js kpuzzle. 3x3x3 OLL/PLL recognition likewise derived from kpuzzle case patterns (edge orientation shape and corner twists for OLL; permutation cycles for PLL).)
 export const ALGORITHMS: Algorithm[] = [
   {
     id: "01a2626d-4c5f-76b6-a2a5-69f36c0262f6",
@@ -14,7 +14,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U R U2' R'",
     stickering: "OLL",
-    recognition: "Sune case.",
+    recognition:
+      "Edges: cross (all four edges oriented); corners: three corners twisted clockwise.",
     order: 27,
   },
   {
@@ -26,7 +27,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U2 R' U' R U' R'",
     stickering: "OLL",
-    recognition: "Antisune case.",
+    recognition:
+      "Edges: cross (all four edges oriented); corners: three corners twisted counter-clockwise.",
     order: 26,
   },
   {
@@ -38,7 +40,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U R U' R' U R U2 R'",
     stickering: "OLL",
-    recognition: "H case.",
+    recognition:
+      "Edges: cross (all four edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 21,
   },
   {
@@ -50,7 +53,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U2' R2' U' R2 U' R2' U2' R",
     stickering: "OLL",
-    recognition: "Pi case.",
+    recognition:
+      "Edges: cross (all four edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 22,
   },
   {
@@ -62,7 +66,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R2' D' R U2 R' D R U2 R",
     stickering: "OLL",
-    recognition: "U case.",
+    recognition:
+      "Edges: cross (all four edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 23,
   },
   {
@@ -74,7 +79,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r U R' U' r' F R F'",
     stickering: "OLL",
-    recognition: "T case.",
+    recognition:
+      "Edges: cross (all four edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 24,
   },
   {
@@ -86,7 +92,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "F R' F' r U R U' r'",
     stickering: "OLL",
-    recognition: "L case.",
+    recognition:
+      "Edges: cross (all four edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 25,
   },
   {
@@ -98,7 +105,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U2' R2' F R F' U2 R' F R F'",
     stickering: "OLL",
-    recognition: "Runway case.",
+    recognition:
+      "Edges: dot (no edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 1,
   },
   {
@@ -110,7 +118,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U' R2' D' r U r' D R2 U R'",
     stickering: "OLL",
-    recognition: "Zamboni case.",
+    recognition:
+      "Edges: dot (no edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 2,
   },
   {
@@ -122,7 +131,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "f R U R' U' f' U' F R U R' U' F'",
     stickering: "OLL",
-    recognition: "Anti-Pinwheel case.",
+    recognition: "Edges: dot (no edges oriented); corners: three corners twisted clockwise.",
     order: 3,
   },
   {
@@ -134,7 +143,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "f R U R' U' f' U F R U R' U' F'",
     stickering: "OLL",
-    recognition: "Pinwheel case.",
+    recognition:
+      "Edges: dot (no edges oriented); corners: three corners twisted counter-clockwise.",
     order: 4,
   },
   {
@@ -146,7 +156,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U R' F R F' U2 R' F R F'",
     stickering: "OLL",
-    recognition: "Slash case.",
+    recognition:
+      "Edges: dot (no edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 17,
   },
   {
@@ -158,7 +169,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U2 R2 F R F' U2 M' U R U' r'",
     stickering: "OLL",
-    recognition: "Crown case.",
+    recognition:
+      "Edges: dot (no edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 18,
   },
   {
@@ -170,7 +182,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "S' R U R' S U' R' F R F'",
     stickering: "OLL",
-    recognition: "Bunny case.",
+    recognition:
+      "Edges: dot (no edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 19,
   },
   {
@@ -182,7 +195,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r' R U R U R' U' r R' M' U R U' r'",
     stickering: "OLL",
-    recognition: "X case.",
+    recognition: "Edges: dot (no edges oriented); corners: all corners oriented.",
     order: 20,
   },
   {
@@ -194,7 +207,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R' U' F U R U' R' F' R",
     stickering: "OLL",
-    recognition: "Couch case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 31,
   },
   {
@@ -206,7 +220,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "S R U R' U' R' F R f'",
     stickering: "OLL",
-    recognition: "Anti-Couch case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 32,
   },
   {
@@ -218,7 +233,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R' U' F' U F R",
     stickering: "OLL",
-    recognition: "Anti-P case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 43,
   },
   {
@@ -230,7 +246,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "F U R U' R' F'",
     stickering: "OLL",
-    recognition: "P case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 44,
   },
   {
@@ -242,7 +259,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "L' U' L U' L' U L U L F' L' F",
     stickering: "OLL",
-    recognition: "Sea-Mew case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 36,
   },
   {
@@ -254,7 +272,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U R U' R' U' R' F R F'",
     stickering: "OLL",
-    recognition: "Mario case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 38,
   },
   {
@@ -266,7 +285,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "F R U R' U' R U R' U' F'",
     stickering: "OLL",
-    recognition: "Breakneck case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 48,
   },
   {
@@ -278,7 +298,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "F R' F' R U2 R U' R' U R U2' R'",
     stickering: "OLL",
-    recognition: "Anti-Breakneck case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 47,
   },
   {
@@ -290,7 +311,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "l' U' L U' L' U L U' L' U2 l",
     stickering: "OLL",
-    recognition: "Frying Pan case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 53,
   },
   {
@@ -302,7 +324,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r U R' U R U' R' U R U2' r'",
     stickering: "OLL",
-    recognition: "Anti-Frying Pan case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 54,
   },
   {
@@ -314,7 +337,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r U' r2' U r2 U r2' U' r",
     stickering: "OLL",
-    recognition: "Right back squeezy case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 49,
   },
   {
@@ -326,7 +350,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R' F R2 B' R2' F' R2 B R'",
     stickering: "OLL",
-    recognition: "Right front squeezy case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 50,
   },
   {
@@ -338,7 +363,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R2' U' R' F R U R U' F'",
     stickering: "OLL",
-    recognition: "City (C and T) case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 34,
   },
   {
@@ -350,7 +376,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R' U' R' F R F' U R",
     stickering: "OLL",
-    recognition: "Seein' Headlights (C and headlights) case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 46,
   },
   {
@@ -362,7 +389,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U' R' F R F'",
     stickering: "OLL",
-    recognition: "Tying Shoelaces case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 33,
   },
   {
@@ -374,7 +402,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "F R U R' U' F'",
     stickering: "OLL",
-    recognition: "Suit up case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 45,
   },
   {
@@ -386,7 +415,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R' F R U R U' R2' F' R2 U' R' U R U R'",
     stickering: "OLL",
-    recognition: "Highway case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 55,
   },
   {
@@ -398,7 +428,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r U r' U R U' R' U R U' R' r U' r'",
     stickering: "OLL",
-    recognition: "Streetlights case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 56,
   },
   {
@@ -410,7 +441,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "F U R U' R' U R U' R' F'",
     stickering: "OLL",
-    recognition: "Bottlecap case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 51,
   },
   {
@@ -422,7 +454,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U R U' B U' B' R'",
     stickering: "OLL",
-    recognition: "Rice Cooker case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
     order: 52,
   },
   {
@@ -434,7 +467,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "l' U2 L U L' U l",
     stickering: "OLL",
-    recognition: "Right back wide antisune (RBWAS) case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: three corners twisted clockwise.",
     order: 5,
   },
   {
@@ -446,7 +480,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r U2 R' U' R U' r'",
     stickering: "OLL",
-    recognition: "Right front wide antisune (RFWAS) case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: three corners twisted counter-clockwise.",
     order: 6,
   },
   {
@@ -458,7 +493,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "L F' L' U' L U F U' L'",
     stickering: "OLL",
-    recognition: "Fung case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 39,
   },
   {
@@ -470,7 +506,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R' F R U R' U' F' U R",
     stickering: "OLL",
-    recognition: "Anti-Fung case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 40,
   },
   {
@@ -482,7 +519,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r U R' U R U2 r'",
     stickering: "OLL",
-    recognition: "Lightning case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: three corners twisted clockwise.",
     order: 7,
   },
   {
@@ -494,7 +532,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "l' U' L U' L' U2 l",
     stickering: "OLL",
-    recognition: "Wide Left Sune case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: three corners twisted counter-clockwise.",
     order: 8,
   },
   {
@@ -506,7 +545,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r' R2 U R' U R U2' R' U M'",
     stickering: "OLL",
-    recognition: "Downstairs case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: three corners twisted clockwise.",
     order: 11,
   },
   {
@@ -518,7 +558,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r R2' U' R U' R' U2 R U' r' R",
     stickering: "OLL",
-    recognition: "Upstairs case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: three corners twisted counter-clockwise.",
     order: 12,
   },
   {
@@ -530,7 +571,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U' R' F R2 U R' U' F'",
     stickering: "OLL",
-    recognition: "Kite case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: three corners twisted counter-clockwise.",
     order: 9,
   },
   {
@@ -542,7 +584,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U R' F R F' R U2' R'",
     stickering: "OLL",
-    recognition: "Anti-Kite case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: three corners twisted clockwise.",
     order: 10,
   },
   {
@@ -554,7 +597,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U2' R2' F R F' R U2' R'",
     stickering: "OLL",
-    recognition: "Fish Salad case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 35,
   },
   {
@@ -566,7 +610,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "F R' F' R U R U' R'",
     stickering: "OLL",
-    recognition: "Mounted Fish case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 37,
   },
   {
@@ -578,7 +623,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "F U R U2' R' U' R U R' F'",
     stickering: "OLL",
-    recognition: "Gun case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: three corners twisted clockwise.",
     order: 13,
   },
   {
@@ -590,7 +636,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R' F R U R' F' R F U' F'",
     stickering: "OLL",
-    recognition: "Anti-Gun case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: three corners twisted counter-clockwise.",
     order: 14,
   },
   {
@@ -602,7 +649,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "l' U' l L' U' L U l' U l",
     stickering: "OLL",
-    recognition: "Squeegee case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: three corners twisted clockwise.",
     order: 15,
   },
   {
@@ -614,7 +662,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r U r' R U R' U' r U' r'",
     stickering: "OLL",
-    recognition: "Anti-Squeegee case.",
+    recognition:
+      "Edges: line (two opposite edges oriented); corners: three corners twisted counter-clockwise.",
     order: 16,
   },
   {
@@ -626,7 +675,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U' R U' R' F' U' F R U R'",
     stickering: "OLL",
-    recognition: "Spotted Chameleon case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 29,
   },
   {
@@ -638,7 +688,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "F U R U2' R' U' R U2 R' U' F'",
     stickering: "OLL",
-    recognition: "Anti-Spotted Chameleon case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 30,
   },
   {
@@ -650,7 +701,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U R U2 R' F R U R' U' F'",
     stickering: "OLL",
-    recognition: "Awkward Fish case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 41,
   },
   {
@@ -662,7 +714,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R' U' R U' R' U2' R F R U R' U' F'",
     stickering: "OLL",
-    recognition: "Lefty Awkward Fish case.",
+    recognition:
+      "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
     order: 42,
   },
   {
@@ -674,7 +727,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r U R' U' r' R U R U' R'",
     stickering: "OLL",
-    recognition: "Stealth case.",
+    recognition: "Edges: L shape (two adjacent edges oriented); corners: all corners oriented.",
     order: 28,
   },
   {
@@ -686,7 +739,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U' M' U R U' r'",
     stickering: "OLL",
-    recognition: "Mummy case.",
+    recognition: "Edges: line (two opposite edges oriented); corners: all corners oriented.",
     order: 57,
   },
   {
@@ -697,7 +750,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "M2' U M2' U2 M2' U M2'",
     stickering: "PLL",
-    recognition: "H Permutation case.",
+    recognition:
+      "Corners: already solved; edges: an opposite swapped pair and an opposite swapped pair.",
     order: 9,
   },
   {
@@ -708,7 +762,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R U R' U R' U' R2 U' R' U R' U R",
     stickering: "PLL",
-    recognition: "Ua Permutation case.",
+    recognition:
+      "Corners: an opposite swapped pair and an opposite swapped pair; edges: a counter-clockwise three-cycle.",
     order: 17,
   },
   {
@@ -719,7 +774,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R' U R' U' R3 U' R' U R U R2",
     stickering: "PLL",
-    recognition: "Ub Permutation case.",
+    recognition: "Corners: already solved; edges: a counter-clockwise three-cycle.",
     order: 18,
   },
   {
@@ -730,7 +785,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "M' U M2' U M2' U M' U2 M2'",
     stickering: "PLL",
-    recognition: "Z Permutation case.",
+    recognition: "Corners: a counter-clockwise four-cycle; edges: an opposite swapped pair.",
     order: 21,
   },
   {
@@ -741,7 +796,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "x R' U R' D2 R U' R' D2 R2 x'",
     stickering: "PLL",
-    recognition: "Aa Permutation case.",
+    recognition: "Corners: a counter-clockwise three-cycle; edges: already solved.",
     order: 1,
   },
   {
@@ -752,7 +807,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "x R2' D2 R U R' D2 R U' R x'",
     stickering: "PLL",
-    recognition: "Ab Permutation case.",
+    recognition: "Corners: a clockwise three-cycle; edges: already solved.",
     order: 2,
   },
   {
@@ -763,7 +818,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "x' R U' R' D R U R' D' R U R' D R U' R' D' x",
     stickering: "PLL",
-    recognition: "E Permutation case.",
+    recognition:
+      "Corners: an adjacent swapped pair and an adjacent swapped pair; edges: already solved.",
     order: 3,
   },
   {
@@ -774,7 +830,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "y L R2 U R U R2 U' R' U' R2 U' R U2 L' U R'",
     stickering: "PLL",
-    recognition: "F Permutation case.",
+    recognition: "Corners: a counter-clockwise four-cycle; edges: an opposite swapped pair.",
     order: 4,
   },
   {
@@ -785,7 +841,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R2 U R' U R' U' R U' R2 D U' R' U R D'",
     stickering: "PLL",
-    recognition: "Ga Permutation case.",
+    recognition: "Corners: an adjacent swapped pair; edges: a counter-clockwise four-cycle.",
     order: 5,
   },
   {
@@ -796,7 +852,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R' U' R U D' R2 U R' U R U' R U' R2 D",
     stickering: "PLL",
-    recognition: "Gb Permutation case.",
+    recognition: "Corners: an adjacent swapped pair; edges: a counter-clockwise four-cycle.",
     order: 6,
   },
   {
@@ -807,7 +863,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R2 U' R U' R U R' U R2 D' U R U' R' D",
     stickering: "PLL",
-    recognition: "Gc Permutation case.",
+    recognition: "Corners: an adjacent swapped pair; edges: a clockwise four-cycle.",
     order: 7,
   },
   {
@@ -818,7 +874,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R U R' U' D R2 U' R U' R' U R' U R2 D'",
     stickering: "PLL",
-    recognition: "Gd Permutation case.",
+    recognition: "Corners: an adjacent swapped pair; edges: a clockwise four-cycle.",
     order: 8,
   },
   {
@@ -829,7 +885,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "x R2' F R F' R U2 r' U r U2 x'",
     stickering: "PLL",
-    recognition: "Ja Permutation case.",
+    recognition: "Corners: an adjacent swapped pair; edges: an adjacent swapped pair.",
     order: 10,
   },
   {
@@ -840,7 +896,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R' U L U' R U2' L' U L U2 L'",
     stickering: "PLL",
-    recognition: "Jb Permutation case.",
+    recognition: "Corners: an adjacent swapped pair; edges: an adjacent swapped pair.",
     order: 11,
   },
   {
@@ -851,7 +907,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "r' D r U2 r' D r U2 r' D r U2 r' D r U2 r' D r U2",
     stickering: "PLL",
-    recognition: "Na Permutation case.",
+    recognition: "Corners: an opposite swapped pair; edges: an opposite swapped pair.",
     order: 12,
   },
   {
@@ -862,7 +918,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "r D r' U2 r D r' U2 r D r' U2 r D r' U2 r D r' U2",
     stickering: "PLL",
-    recognition: "Nb Permutation case.",
+    recognition: "Corners: an opposite swapped pair; edges: an opposite swapped pair.",
     order: 13,
   },
   {
@@ -873,7 +929,8 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R U' R' U' R U R D R' U' R D' R' U2 R'",
     stickering: "PLL",
-    recognition: "Ra Permutation case.",
+    recognition:
+      "Corners: a counter-clockwise three-cycle; edges: a counter-clockwise three-cycle.",
     order: 14,
   },
   {
@@ -884,7 +941,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R' U2 R U2 R' F R U R' U' R' F' R2' U'",
     stickering: "PLL",
-    recognition: "Rb Permutation case.",
+    recognition: "Corners: an adjacent swapped pair; edges: an adjacent swapped pair.",
     order: 15,
   },
   {
@@ -895,7 +952,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R U R' U' R' F R2 U' R' U' R U R' F'",
     stickering: "PLL",
-    recognition: "T Permutation case.",
+    recognition: "Corners: an adjacent swapped pair; edges: an opposite swapped pair.",
     order: 16,
   },
   {
@@ -906,7 +963,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R U' R U R' D R D' R U' D R2 U R2 D' R2",
     stickering: "PLL",
-    recognition: "V Permutation case.",
+    recognition: "Corners: an opposite swapped pair; edges: an adjacent swapped pair.",
     order: 19,
   },
   {
@@ -917,7 +974,7 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R' U' R U' L R U2 R' U' R U2 L' U R2 U R",
     stickering: "PLL",
-    recognition: "Y Permutation case.",
+    recognition: "Corners: an opposite swapped pair; edges: an adjacent swapped pair.",
     order: 20,
   },
   {
