@@ -10,6 +10,8 @@ export const ALGORITHMS: Algorithm[] = [
     alg: "U2 D2 F2 B2 L2 R2",
     recognition: {
       en: "Every face becomes a checkerboard: edges and corners swap with their opposites while the centers stay put.",
+      id: "Setiap sisi menjadi papan catur: edge dan corner tertukar dengan pasangan lawannya sementara center tetap di tempat.",
+      jv: "Saben sisi dadi papan catur: edge lan corner ijolan karo pasangan lawane, dene center tetep ing panggonane.",
     },
     order: 1,
   },
@@ -22,6 +24,8 @@ export const ALGORITHMS: Algorithm[] = [
     alg: "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2",
     recognition: {
       en: "Every edge piece flips in place — the famous superflip, with all corners and centers solved.",
+      id: "Setiap edge terbalik di tempatnya — superflip yang terkenal, dengan semua corner dan center solved.",
+      jv: "Saben edge kuwalik ing panggonane — superflip sing kondhang, kanthi kabeh corner lan center wis rampung.",
     },
     order: 2,
   },
@@ -32,7 +36,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "Cube in a Cube",
     category: "PATTERNS",
     alg: "F L F U' R U F2 L2 U' L' B D' B' L2 U",
-    recognition: { en: "Builds a smaller cube pattern nested inside the front face." },
+    recognition: {
+      en: "Builds a smaller cube pattern nested inside the front face.",
+      id: "Membentuk pola kubus lebih kecil yang bersarang di dalam sisi depan.",
+      jv: "Dadi pola kubus sing luwih cilik nyarang ing jero sisi ngarep.",
+    },
     order: 3,
   },
   {
@@ -42,7 +50,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "Cube in a Cube in a Cube",
     category: "PATTERNS",
     alg: "U' L' U' F' R2 B' R F U B2 U B' L U' F U R F'",
-    recognition: { en: "The nested-cube pattern taken one level deeper." },
+    recognition: {
+      en: "The nested-cube pattern taken one level deeper.",
+      id: "Pola kubus bersarang yang dibawa satu level lebih dalam.",
+      jv: "Pola kubus nyarang sing digawa siji level luwih jero.",
+    },
     order: 4,
   },
   {
@@ -52,7 +64,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "Cross 1",
     category: "PATTERNS",
     alg: "U F B' L2 U2 L2 F' B U2 L2 U",
-    recognition: { en: "Forms cross shapes on the front and back faces." },
+    recognition: {
+      en: "Forms cross shapes on the front and back faces.",
+      id: "Membentuk bentuk salib di sisi depan dan belakang.",
+      jv: "Dadi wangun salib ing sisi ngarep lan buri.",
+    },
     order: 5,
   },
   {
@@ -62,7 +78,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "Cross 2",
     category: "PATTERNS",
     alg: "R2 L' D F2 R' D' R' L U' D R D B2 R' U D2",
-    recognition: { en: "A second cross layout, turned compared to Cross 1." },
+    recognition: {
+      en: "A second cross layout, turned compared to Cross 1.",
+      id: "Tata letak salib kedua, terputar dibandingkan Cross 1.",
+      jv: "Tata letak salib kapindho, muter dibandhing Cross 1.",
+    },
     order: 6,
   },
   {
@@ -72,7 +92,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "Anaconda",
     category: "PATTERNS",
     alg: "L U B' U' R L' B R' F B' D R D' F'",
-    recognition: { en: "A snake-like winding pattern wraps around the cube." },
+    recognition: {
+      en: "A snake-like winding pattern wraps around the cube.",
+      id: "Pola berkelok seperti ular membelit kubus.",
+      jv: "Pola mlungker kaya ula mbelit kubus.",
+    },
     order: 7,
   },
   {
@@ -82,7 +106,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "Python",
     category: "PATTERNS",
     alg: "F2 R' B' U R' L F' L F' B D' R B L2",
-    recognition: { en: "A winding snake pattern named after the python." },
+    recognition: {
+      en: "A winding snake pattern named after the python.",
+      id: "Pola ular berkelok yang dinamai dari python.",
+      jv: "Pola ula mlungker sing dijenengi saka python.",
+    },
     order: 8,
   },
   {
@@ -92,7 +120,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "Black Mamba",
     category: "PATTERNS",
     alg: "R D L F' R L' D R' U D' B U' R' D'",
-    recognition: { en: "A coiling snake pattern in the mamba style wraps around the side faces." },
+    recognition: {
+      en: "A coiling snake pattern in the mamba style wraps around the side faces.",
+      id: "Pola ular melingkar gaya mamba membelit sisi-sisi kubus.",
+      jv: "Pola ula mlungker gaya mamba mbelit sisi-sisi kubus.",
+    },
     order: 9,
   },
   {
@@ -102,7 +134,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "Green Mamba",
     category: "PATTERNS",
     alg: "R D R F R' F' B D R' U' B' U D2",
-    recognition: { en: "A second mamba-style snake pattern with a different coil." },
+    recognition: {
+      en: "A second mamba-style snake pattern with a different coil.",
+      id: "Pola ular gaya mamba kedua dengan lilitan berbeda.",
+      jv: "Pola ula gaya mamba kapindho kanthi lilitan beda.",
+    },
     order: 10,
   },
   {
@@ -112,7 +148,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "4 Centers",
     category: "PATTERNS",
     alg: "F2 B2 U D' R2 L2 U D'",
-    recognition: { en: "Four of the six centers swap places, leaving a four-center pattern." },
+    recognition: {
+      en: "Four of the six centers swap places, leaving a four-center pattern.",
+      id: "Empat dari enam center saling bertukar tempat, meninggalkan pola empat center.",
+      jv: "Patang saka nem center ijolan panggonan, ninggal pola patang center.",
+    },
     order: 11,
   },
   {
@@ -122,7 +162,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "6 Centers",
     category: "PATTERNS",
     alg: "U D' R L' F B' U D'",
-    recognition: { en: "All six centers cycle to neighboring faces." },
+    recognition: {
+      en: "All six centers cycle to neighboring faces.",
+      id: "Keenam center berputar ke sisi tetangga.",
+      jv: "Kabeh nem center muter menyang sisi tanggane.",
+    },
     order: 12,
   },
   {
@@ -134,6 +178,8 @@ export const ALGORITHMS: Algorithm[] = [
     alg: "U' R2 L2 F2 B2 U' R L F B' U F2 D2 R2 L2 F2 U2 F2 U' F2",
     recognition: {
       en: "Centers, edges, and corners all leave their home faces in one combined pattern.",
+      id: "Center, edge, dan corner semuanya meninggalkan sisi asalnya dalam satu pola gabungan.",
+      jv: "Center, edge, lan corner kabeh ninggal sisi asale ing siji pola gabungan.",
     },
     order: 13,
   },
@@ -144,7 +190,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "Tetris",
     category: "PATTERNS",
     alg: "L R F B U' D' L' R'",
-    recognition: { en: "Stacked blocks like falling Tetris pieces across the side faces." },
+    recognition: {
+      en: "Stacked blocks like falling Tetris pieces across the side faces.",
+      id: "Blok-blok bertumpuk seperti kepingan Tetris yang jatuh di sisi-sisi kubus.",
+      jv: "Blok-blok tumpukan kaya kepingan Tetris sing tiba ing sisi-sisi kubus.",
+    },
     order: 14,
   },
   {
@@ -154,7 +204,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "Facing Checkerboard",
     category: "PATTERNS",
     alg: "U2 F2 U2 F2 B2 U2 F2 D2",
-    recognition: { en: "Checkerboards on the front and back faces with striped sides." },
+    recognition: {
+      en: "Checkerboards on the front and back faces with striped sides.",
+      id: "Papan catur di sisi depan dan belakang dengan sisi bergaris.",
+      jv: "Papan catur ing sisi ngarep lan buri kanthi sisi garis-garis.",
+    },
     order: 15,
   },
   {
@@ -164,7 +218,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "4H",
     category: "PATTERNS",
     alg: "M2 U2 M2 U2 y M2 U2 M2 U2 y",
-    recognition: { en: "Four H letters formed by the middle slices on the side faces." },
+    recognition: {
+      en: "Four H letters formed by the middle slices on the side faces.",
+      id: "Empat huruf H dibentuk oleh slice tengah di sisi-sisi kubus.",
+      jv: "Patang huruf H dibentuk slice tengah ing sisi-sisi kubus.",
+    },
     order: 16,
   },
   {
@@ -174,7 +232,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "4I",
     category: "PATTERNS",
     alg: "M2 U2 M2 U2 x M2 U2 M2 U2 x",
-    recognition: { en: "Four I shapes on the side faces, the vertical counterpart of 4H." },
+    recognition: {
+      en: "Four I shapes on the side faces, the vertical counterpart of 4H.",
+      id: "Empat bentuk I di sisi-sisi kubus, pasangan vertikal dari 4H.",
+      jv: "Patang wangun I ing sisi-sisi kubus, pasangan vertikal saka 4H.",
+    },
     order: 17,
   },
 ];
