@@ -55,12 +55,14 @@ export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
           <p className="text-muted-foreground">{t(language, VARIANT_DESCRIPTION_KEYS[variant])}</p>
         </section>
         <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-          <CubeViewer
-            puzzle={move.puzzleId}
-            alg={selectedAlg}
-            speed={speed}
-            className="h-80 w-full"
-          />
+          <div className="hatch-behind rounded-lg border-2 border-foreground/70 bg-background p-2">
+            <CubeViewer
+              puzzle={move.puzzleId}
+              alg={selectedAlg}
+              speed={speed}
+              className="h-80 w-full"
+            />
+          </div>
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Move variant">
             {VARIANTS.map((suffix) => (
               <Button
