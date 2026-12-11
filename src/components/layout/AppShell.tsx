@@ -1,6 +1,21 @@
 import { ArrowLeft, Heart, House, SquaresFour, TextAa } from "@phosphor-icons/react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 
 const NAV_ITEMS = [
   { label: "Home", to: "/", icon: House },
@@ -8,36 +23,6 @@ const NAV_ITEMS = [
   { label: "Algorithms", to: "/algorithms", icon: SquaresFour },
   { label: "Favorites", to: "/favorites", icon: Heart },
 ] as const;
-
-type NavItem = (typeof NAV_ITEMS)[number];
-
-const NAV_LINK_CLASS_NAME =
-  "flex h-10 items-center gap-2.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-[current=page]:text-foreground";
-
-function NavLink({
-  item,
-  className,
-  onClick,
-}: {
-  item: NavItem;
-  className?: string;
-  onClick?: () => void;
-}) {
-  const Icon: ComponentType<{ className?: string }> = item.icon;
-  return (
-    // Cast until the /algorithms and /favorites routes exist.
-    <Link
-      to={item.to as never}
-      onClick={onClick}
-      activeOptions={{ exact: item.to === "/" }}
-      activeProps={{ className: "bg-muted" }}
-      className={className ? `${NAV_LINK_CLASS_NAME} ${className}` : NAV_LINK_CLASS_NAME}
-    >
-      <Icon className="size-4 shrink-0" />
-      {item.label}
-    </Link>
-  );
-}
 
 // Docs-style two-layer sidebar: a section's local nav replaces the global
 // nav; back restores the global nav without navigating. Route changes
@@ -60,80 +45,65 @@ export function AppShell({
 
   const showingLocal = Boolean(localNav) && !showGlobal;
 
-  const backButton = (
-    <button
-      type="button"
-      onClick={() => setShowGlobal(true)}
-      className={`${NAV_LINK_CLASS_NAME} w-full`}
-    >
-      <ArrowLeft className="size-4 shrink-0" />
-      All sections
-    </button>
-  );
-
-  const globalNav = (
-    <>
-      <p className="px-2 pb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
-        Menu
-      </p>
-      <ul className="space-y-1">
-        {NAV_ITEMS.map((item) => (
-          <li key={item.to}>
-            <NavLink item={item} className="w-full" onClick={() => setShowGlobal(false)} />
-          </li>
-        ))}
-      </ul>
-    </>
-  );
-
-  const localNavBlock = (
-    <>
-      {backButton}
-      {localNavTitle ? (
-        <p className="px-2 pt-4 pb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
-          {localNavTitle}
-        </p>
-      ) : null}
-      {localNav}
-    </>
-  );
-
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground md:flex-row">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r bg-background md:flex">
-        <div className="flex h-14 items-center border-b px-4">
+    <SidebarProvider>
+      <Sidebar collapsible="icon">
+        <SidebarHeader>
+          <span className="truncate px-2 py-1 text-base font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
+            CueCubes
+          </span>
+        </SidebarHeader>
+        <SidebarContent>
+          {showingLocal ? (
+            <SidebarGroup>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton tooltip="All sections" onClick={() => setShowGlobal(true)}>
+                    <ArrowLeft />
+                    <span>All sections</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+              {localNavTitle ? <SidebarGroupLabel>{localNavTitle}</SidebarGroupLabel> : null}
+              {localNav}
+            </SidebarGroup>
+          ) : (
+            <SidebarGroup>
+              <SidebarGroupLabel>Menu</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {NAV_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <SidebarMenuItem key={item.to}>
+                        <SidebarMenuButton
+                          tooltip={item.label}
+                          render={
+                            // Cast until the /algorithms and /favorites routes exist.
+                            <Link to={item.to as never} />
+                          }
+                          onClick={() => setShowGlobal(false)}
+                        >
+                          <Icon />
+                          <span>{item.label}</span>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    );
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          )}
+        </SidebarContent>
+      </Sidebar>
+
+      <SidebarInset>
+        <header className="flex h-14 items-center gap-2 border-b px-4 md:hidden">
+          <SidebarTrigger />
           <span className="text-base font-semibold tracking-tight">CueCubes</span>
-        </div>
-        <nav aria-label="Primary" className="flex-1 overflow-y-auto px-3 py-4">
-          {showingLocal ? localNavBlock : globalNav}
-        </nav>
-      </aside>
-
-      <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-10 border-b bg-background md:hidden">
-          <div className="flex h-14 items-center px-4">
-            <span className="text-base font-semibold tracking-tight">CueCubes</span>
-          </div>
-          <nav aria-label="Primary" className="overflow-x-auto px-3 pb-3">
-            {showingLocal ? (
-              <div className="flex flex-col gap-1">
-                {backButton}
-                {localNav}
-              </div>
-            ) : (
-              <ul className="flex gap-1">
-                {NAV_ITEMS.map((item) => (
-                  <li key={item.to} className="shrink-0">
-                    <NavLink item={item} onClick={() => setShowGlobal(false)} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </nav>
         </header>
-
-        <div className="min-w-0 flex-1">{children}</div>
-      </div>
-    </div>
+        {children}
+      </SidebarInset>
+    </SidebarProvider>
   );
 }
