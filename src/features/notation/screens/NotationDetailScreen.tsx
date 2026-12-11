@@ -33,6 +33,7 @@ export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
       <Link
         to="/notation"
+        search={{ puzzle: move.puzzleId }}
         className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
       >
         <ArrowLeft />
@@ -42,12 +43,20 @@ export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
         <section className="flex flex-col items-start gap-3">
           <p className="font-mono text-6xl">{move.token}</p>
           <h1 className="text-3xl font-semibold">{move.name}</h1>
+          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+            {move.puzzleId}
+          </p>
           <p className="text-muted-foreground">{move.description}</p>
           <p className="font-mono text-lg">{selectedAlg}</p>
           <p className="text-muted-foreground">{VARIANT_EXPLANATIONS[variant]}</p>
         </section>
         <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-          <CubeViewer alg={selectedAlg} speed={speed} className="h-80 w-full" />
+          <CubeViewer
+            puzzle={move.puzzleId}
+            alg={selectedAlg}
+            speed={speed}
+            className="h-80 w-full"
+          />
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Move variant">
             {VARIANTS.map((suffix) => (
               <Button
