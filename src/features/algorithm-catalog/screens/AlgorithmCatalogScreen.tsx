@@ -56,8 +56,10 @@ export function AlgorithmCatalogScreen({
               to="/algorithms"
               search={{ puzzle: puzzleId, category: tab.value }}
               className={cn(
-                "inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors hover:bg-muted",
-                activeCategory === tab.value ? "bg-muted text-foreground" : "text-muted-foreground",
+                "inline-flex min-h-11 items-center rounded-md border-2 border-transparent px-3 text-sm font-medium transition-colors hover:border-foreground/40 hover:bg-muted hover:text-foreground",
+                activeCategory === tab.value
+                  ? "border-foreground/70 bg-muted text-foreground"
+                  : "text-muted-foreground",
               )}
             >
               {tab.label}
@@ -71,7 +73,7 @@ export function AlgorithmCatalogScreen({
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name or alias"
             aria-label="Search algorithms"
-            className="pl-8"
+            className="border-2 border-foreground/60 pl-8"
           />
         </div>
       </div>
@@ -81,7 +83,7 @@ export function AlgorithmCatalogScreen({
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visible.map((algorithm) => (
-            <li key={algorithm.id} className="relative h-full">
+            <li key={algorithm.id} className="hatch-behind-hover relative h-full">
               <FavoriteButton
                 slug={algorithm.slug}
                 className="absolute top-2 right-2 z-10 bg-background/60 backdrop-blur"
@@ -89,7 +91,7 @@ export function AlgorithmCatalogScreen({
               <Link
                 to="/algorithms/$id"
                 params={{ id: algorithm.slug }}
-                className="flex h-full flex-col overflow-hidden rounded-xl border transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                className="flex h-full flex-col overflow-hidden rounded-xl border-2 border-foreground/60 bg-background transition hover:-translate-y-1 hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div className="aspect-[4/3] w-full bg-muted/40 p-3">
                   <AlgorithmThumbnail algorithm={algorithm} />

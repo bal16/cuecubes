@@ -27,7 +27,7 @@ export interface AlgorithmDetailScreenProps {
 const SPEEDS = [0.5, 1, 2] as const;
 
 const CHIP_CLASS_NAME =
-  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wider uppercase";
+  "inline-flex items-center rounded-md border-2 border-foreground/60 px-2.5 py-0.5 text-xs font-medium tracking-wider uppercase";
 
 export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDetailScreenProps) {
   const [activeMove, setActiveMove] = useState<string | null>(null);
@@ -205,7 +205,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
               <Link
                 to="/algorithms/$id"
                 params={{ id: previous.slug }}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm font-medium transition-colors hover:bg-accent"
+                className="hatch-behind-hover inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-foreground/60 px-3 text-sm font-medium transition-colors hover:bg-accent"
               >
                 <ArrowLeft />
                 {previous.name}
@@ -215,7 +215,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
               <Link
                 to="/algorithms/$id"
                 params={{ id: next.slug }}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm font-medium transition-colors hover:bg-accent"
+                className="hatch-behind-hover inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-foreground/60 px-3 text-sm font-medium transition-colors hover:bg-accent"
               >
                 {next.name}
                 <ArrowRight />
@@ -225,18 +225,20 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
         </section>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-          <CubeViewer
-            puzzle={algorithm.puzzleId}
-            alg={displayedAlg}
-            setupAnchor="end"
-            stickering={
-              (customAlg ? undefined : algorithm.stickering) as CubeStickering | undefined
-            }
-            speed={speed}
-            onCurrentMove={handleCurrentMove}
-            seekRequest={seekRequest}
-            className="h-80 w-full"
-          />
+          <div className="hatch-behind rounded-lg border-2 border-foreground/70 bg-background p-2">
+            <CubeViewer
+              puzzle={algorithm.puzzleId}
+              alg={displayedAlg}
+              setupAnchor="end"
+              stickering={
+                (customAlg ? undefined : algorithm.stickering) as CubeStickering | undefined
+              }
+              speed={speed}
+              onCurrentMove={handleCurrentMove}
+              seekRequest={seekRequest}
+              className="h-80 w-full"
+            />
+          </div>
           <div
             className="flex flex-wrap items-center gap-2"
             role="group"
