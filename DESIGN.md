@@ -365,10 +365,10 @@ result for the recipient without writing to their local history.
   `timer.hintArmed`). Components render `t(language, key)` /
   `formatMessage(...)`; dataset prose (recognition, fingertricks, notation
   descriptions) uses `LocalizedText` (`en` required, others partial).
-- Rule: **no hardcoded user-visible strings in components.** Migration is
-  unfinished — several screens still carry literal headings/labels (e.g.
-  catalog/detail/about headings, "Start", "Active move:"); new copy goes
-  through the catalog, and touching a screen is the chance to migrate it.
+- Rule: **no hardcoded user-visible strings in components.** Copy goes
+  through the catalog. By design, page metadata stays English and community
+  terms (edge, corner, scramble, layer, solved, mastered) stay English in
+  `id`/`jv` prose; see the hybrid localization policy in `AGENTS.md`.
 - Notation follows WCA/SiGN; explanatory copy is original writing.
 - Datasets are plain serializable records (UUIDv7 `id`, slug
   `` `${puzzleId}-…` `` used in URLs, `order` for list order) behind

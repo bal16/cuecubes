@@ -42,6 +42,31 @@ with either document, stop and ask instead of improvising.
 **Forbidden fallback tooling:** ESLint, Prettier, Biome, Jest. If a tool is
 missing, add the chosen one above; do not substitute.
 
+### Localization policy (hybrid)
+
+UI copy is localized through the message catalog (`en` source, plus `id`
+and `jv`), and no user-visible string is hardcoded in components. Within a
+localized string, mixing by category is deliberate policy, not an oversight:
+
+- **Stay English on purpose:** proper nouns (algorithm names and aliases,
+  puzzle names and IDs), acronyms and notation tokens (OLL, PLL, F2L, PBL),
+  community terms inside `id`/`jv` prose (edge, corner, scramble, layer,
+  solved, mastered, playback, timer), language endonyms, and all page
+  titles and SEO/social metadata (`SITE_TITLE`, `SITE_DESCRIPTION`, route
+  `head` titles/descriptions). Metadata stays English in every locale; do
+  not build cookie-based localized metadata for it.
+- **Localize:** full sentences (instructions, errors, empty/loading
+  states), common UI words with natural equivalents (for example Algoritma,
+  Favorit, Notasi, Mode gelap), and accessible names (for example Putar,
+  Jeda, Gerakan sebelumnya).
+- **Javanese:** light ngoko with accepted Indonesian/English loanwords.
+  Do not force pure krama or invented pure-Javanese technical terms.
+- Consistency within one language setting is the goal. Mixing inside a
+  single sentence (for example an English number phrase left inside an
+  Indonesian sentence) is a defect; mixing by the categories above is the
+  policy. When in doubt, keep the term the speedcubing community actually
+  uses.
+
 ## Commands
 
 ```sh
