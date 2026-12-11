@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { ArrowClockwiseIcon, TrashIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, TrashIcon, XIcon } from "@phosphor-icons/react";
+import { useNavigate } from "@tanstack/react-router";
 
 import { CubeViewer, generateRandomScramble } from "@/components/cube/CubeViewer";
 import { Button } from "@/components/ui/button";
@@ -10,9 +11,12 @@ import { useSettingsStore } from "@/stores/settings-store";
 import type { ContentPuzzleId } from "@/types/puzzle-id";
 import { cn } from "cn";
 
-import { useTimerStore } from "../stores/timer-store";
+import { ShareButton } from "../components/ShareButton";
+import { useTimerStore, type TimerEntry } from "../stores/timer-store";
 import { formatTime } from "../utils/format-time";
 import { generateScramble } from "../utils/scramble";
+import { decodeSharePayload } from "../utils/share-payload";
+import type { ShareCardStats } from "../utils/share-card";
 
 type TimerPhase = "ready" | "arming" | "armed" | "running" | "result";
 
@@ -40,7 +44,8 @@ const PHASE_HINT_KEYS: Record<Exclude<TimerPhase, "result">, MessageKey> = {
   running: "timer.hintRunning",
 };
 
-export function TimerScreen() {
+export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string }) {
+  const navigate = useNavigate();
   const activePuzzle = useSettingsStore((s) => s.activePuzzle);
   const language = useSettingsStore((s) => s.language);
   const entries = useTimerStore((s) => s.entries);
@@ -80,6 +85,26 @@ export function TimerScreen() {
     { label: "Ao12", value: averageOf(times, 12) },
     { label: "Solves", value: times.length },
   ] as const;
+
+  const latestEntry = puzzleEntries[puzzleEntries.length - 1];
+
+  const statsForEntry = (entry: TimerEntry): ShareCardStats => {
+    const bestMs = bestTime(times);
+    return {
+      bestMs,
+      ao5Ms: averageOf(times, 5),
+      isBest: bestMs !== null && entry.timeMs === bestMs,
+    };
+  };
+
+  const sharedResult = useMemo(
+    () => (sharedResultParam ? decodeSharePayload(sharedResultParam) : null),
+    [sharedResultParam],
+  );
+
+  const handleDismissShared = () => {
+    void navigate({ to: "/timer", search: { result: undefined }, replace: true });
+  };
 
   useEffect(() => {
     void useTimerStore.persist.rehydrate();
@@ -251,6 +276,54 @@ export function TimerScreen() {
         </span>
       </div>
 
+      {sharedResult ? (
+        <section
+          aria-label={t(language, "timer.sharedResultTitle")}
+          className="hatch-behind mt-6 rounded-lg border-2 border-foreground/70 bg-card p-4"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <p className="font-mono text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+              {t(language, "timer.sharedResultTitle")}
+            </p>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              className="min-h-11 min-w-11"
+              aria-label={t(language, "timer.sharedDismiss")}
+              onClick={handleDismissShared}
+            >
+              <XIcon />
+            </Button>
+          </div>
+          <div className="mt-2 grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+            <div>
+              <p className="font-mono text-5xl font-bold">{formatTime(sharedResult.timeMs)}</p>
+              <p className="mt-2 font-mono text-sm text-muted-foreground">
+                {sharedResult.puzzleId.toUpperCase()} ·{" "}
+                {new Intl.DateTimeFormat(language, { dateStyle: "medium" }).format(
+                  new Date(sharedResult.createdAt),
+                )}
+              </p>
+              <p className="mt-3 font-mono text-sm leading-relaxed break-all">
+                {sharedResult.scramble}
+              </p>
+            </div>
+            <div className="rounded-lg border-2 border-foreground/70 bg-background p-2">
+              <CubeViewer
+                puzzle={sharedResult.puzzleId}
+                alg={sharedResult.scramble}
+                setupAnchor="end"
+                showControls={false}
+                keyboardTogglePlay={false}
+                speed={10}
+                className="h-64 w-full"
+              />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <section className="flex min-w-0 flex-col gap-5">
           <Card>
@@ -326,11 +399,14 @@ export function TimerScreen() {
                 : t(language, PHASE_HINT_KEYS[phase])}
           </p>
 
-          <div>
-            <Button type="button" onClick={handleNewScramble}>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="button" className="min-h-11" onClick={handleNewScramble}>
               <ArrowClockwiseIcon />
               New scramble
             </Button>
+            {phase === "result" && latestEntry ? (
+              <ShareButton entry={latestEntry} stats={statsForEntry(latestEntry)} />
+            ) : null}
           </div>
         </section>
 
@@ -401,10 +477,12 @@ export function TimerScreen() {
                   <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">
                     {entry.createdAt.slice(0, 10)}
                   </span>
+                  <ShareButton variant="icon" entry={entry} stats={statsForEntry(entry)} />
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon-sm"
+                    className="min-h-11 min-w-11"
                     aria-label={formatMessage(t(language, "timer.deleteSolveLabel"), {
                       time: formatTime(entry.timeMs),
                     })}
