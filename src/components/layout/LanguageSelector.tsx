@@ -16,6 +16,7 @@ import { useSettingsStore } from "@/stores/settings-store";
 const LANGUAGE_LABELS: Record<Language, string> = {
   en: "English",
   id: "Bahasa Indonesia",
+  jv: "Basa Jawa",
 };
 
 export function LanguageSelector() {

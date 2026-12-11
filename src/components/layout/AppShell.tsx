@@ -60,6 +60,7 @@ export function AppShell({
   const setAutoplay = useSettingsStore((s) => s.setAutoplay);
   const theme = useSettingsStore((s) => s.theme);
   const setTheme = useSettingsStore((s) => s.setTheme);
+  const language = useSettingsStore((s) => s.language);
   const [contentFade, setContentFade] = useState<"none" | "top" | "bottom" | "both">("none");
   const [sidebarContentEl, setSidebarContentEl] = useState<HTMLDivElement | null>(null);
   const activePuzzle = useSettingsStore((s) => s.activePuzzle);
@@ -73,6 +74,10 @@ export function AppShell({
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   useEffect(() => {
     const element = sidebarContentEl;
