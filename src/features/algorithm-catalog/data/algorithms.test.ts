@@ -18,7 +18,9 @@ describe("algorithm dataset", () => {
     expect(count("megaminx", "OLL")).toBe(36);
     expect(count("megaminx", "PLL")).toBe(25);
     expect(count("4x4x4", "EDGES")).toBe(2);
-    expect(count("4x4x4", "PARITY")).toBe(1);
+    expect(count("4x4x4", "PARITY")).toBe(14);
+    expect(count("4x4x4", "OLL")).toBe(57);
+    expect(count("4x4x4", "PLL")).toBe(21);
   });
 
   it("parses every alg with the cubing Alg parser", () => {
