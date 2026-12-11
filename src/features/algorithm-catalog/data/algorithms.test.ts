@@ -12,6 +12,7 @@ describe("algorithm dataset", () => {
     expect(count("3x3x3", "F2L")).toBe(41);
     expect(count("3x3x3", "OLL")).toBe(57);
     expect(count("3x3x3", "PLL")).toBe(21);
+    expect(count("3x3x3", "PATTERNS")).toBe(17);
     expect(count("2x2x2", "OLL")).toBe(7);
     expect(count("2x2x2", "PBL")).toBe(8);
     expect(count("pyraminx", "LL")).toBe(5);

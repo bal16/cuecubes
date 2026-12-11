@@ -8,6 +8,7 @@ export type AlgorithmCategory =
   | "LL"
   | "EDGES"
   | "PARITY"
+  | "PATTERNS"
   | "COLL"
   | "ZBLL"
   | "CMLL"
