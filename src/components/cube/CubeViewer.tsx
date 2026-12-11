@@ -42,17 +42,61 @@ export type CubeStickering = ExperimentalStickering;
 export type CubeVisualization = VisualizationFormat | "auto";
 export type CubeBackView = "none" | "side-by-side" | "top-right" | "auto";
 
-type CurrentMoveInfoListener = Parameters<
-  TwistyPlayer["experimentalModel"]["currentMoveInfo"]["addFreshListener"]
->[0];
+interface PlayerListenerHandlers {
+  onCurrentMove: (move: string | null, index: number | null) => void;
+  onPlayingChange: (playing: boolean) => void;
+  onTimeline: (timestampMs: number, durationMs: number) => void;
+  onTotalMoves: (totalMoves: number) => void;
+}
 
-type PlayingInfoListener = Parameters<
-  TwistyPlayer["experimentalModel"]["playingInfo"]["addFreshListener"]
->[0];
+function attachPlayerListeners(player: TwistyPlayer, handlers: PlayerListenerHandlers): () => void {
+  const indexerPromise = player.experimentalModel.indexer.get();
+  let lastMoveKey: string | null = null;
 
-type DetailedTimelineInfoListener = Parameters<
-  TwistyPlayer["experimentalModel"]["detailedTimelineInfo"]["addFreshListener"]
->[0];
+  const listener: Parameters<
+    TwistyPlayer["experimentalModel"]["currentMoveInfo"]["addFreshListener"]
+  >[0] = (info) => {
+    const current = info.currentMoves[0] ?? info.movesStarting[0] ?? info.movesFinishing[0];
+    const moveText = current ? current.move.toString() : null;
+    // Midpoint lookup: exact start timestamps resolve to previous move.
+    void indexerPromise.then((indexer) => {
+      const moveIndex = current
+        ? Number(
+            indexer.timestampToIndex(
+              ((current.startTimestamp + current.endTimestamp) /
+                2) as typeof current.startTimestamp,
+            ),
+          )
+        : null;
+      const key = `${moveIndex}:${moveText}`;
+      if (key !== lastMoveKey) {
+        lastMoveKey = key;
+        handlers.onCurrentMove(moveText, moveIndex);
+      }
+    });
+  };
+  player.experimentalModel.currentMoveInfo.addFreshListener(listener);
+
+  const playingListener: Parameters<
+    TwistyPlayer["experimentalModel"]["playingInfo"]["addFreshListener"]
+  >[0] = (info) => handlers.onPlayingChange(info.playing);
+  player.experimentalModel.playingInfo.addFreshListener(playingListener);
+
+  const timelineListener: Parameters<
+    TwistyPlayer["experimentalModel"]["detailedTimelineInfo"]["addFreshListener"]
+  >[0] = (info) => {
+    handlers.onTimeline(Number(info.timestamp), Number(info.timeRange.end));
+  };
+  player.experimentalModel.detailedTimelineInfo.addFreshListener(timelineListener);
+
+  void indexerPromise.then((indexer) => handlers.onTotalMoves(Number(indexer.numAnimatedLeaves())));
+
+  return () => {
+    player.experimentalModel.currentMoveInfo.removeFreshListener(listener);
+    player.experimentalModel.playingInfo.removeFreshListener(playingListener);
+    player.experimentalModel.detailedTimelineInfo.removeFreshListener(timelineListener);
+  };
+}
 
 export interface CubeViewerProps {
   puzzle?: PuzzleID;
@@ -110,7 +154,6 @@ export function CubeViewer({
     setInternalSeek({ index, nonce: Date.now() });
   };
   const playerRef = useRef<TwistyPlayer | null>(null);
-  const currentMoveRef = useRef<string | null>(null);
   const onCurrentMoveRef = useRef(onCurrentMove);
 
   useEffect(() => {
@@ -138,9 +181,7 @@ export function CubeViewer({
 
     let cancelled = false;
     let player: TwistyPlayer | undefined;
-    let listener: CurrentMoveInfoListener | undefined;
-    let playingListener: PlayingInfoListener | undefined;
-    let timelineListener: DetailedTimelineInfoListener | undefined;
+    let detachPlayerListeners: (() => void) | undefined;
 
     if (
       visualization !== "2D" &&
@@ -190,40 +231,18 @@ export function CubeViewer({
           loop: initialAutoplay,
         });
 
-        const indexerPromise = player.experimentalModel.indexer.get();
-        listener = (info) => {
-          const current = info.currentMoves[0] ?? info.movesStarting[0] ?? info.movesFinishing[0];
-          const moveText = current ? current.move.toString() : null;
-          // Midpoint lookup: exact start timestamps resolve to previous move.
-          void indexerPromise.then((indexer) => {
-            const moveIndex = current
-              ? Number(
-                  indexer.timestampToIndex(
-                    ((current.startTimestamp + current.endTimestamp) /
-                      2) as typeof current.startTimestamp,
-                  ),
-                )
-              : null;
-            const key = `${moveIndex}:${moveText}`;
-            if (key !== currentMoveRef.current) {
-              currentMoveRef.current = key;
-              setCurrentIndex(moveIndex);
-              onCurrentMoveRef.current?.(moveText, moveIndex);
-            }
-          });
-        };
-        player.experimentalModel.currentMoveInfo.addFreshListener(listener);
-
-        playingListener = (info) => setIsPlaying(info.playing);
-        player.experimentalModel.playingInfo.addFreshListener(playingListener);
-
-        timelineListener = (info) => {
-          setTimestampMs(Number(info.timestamp));
-          setDurationMs(Number(info.timeRange.end));
-        };
-        player.experimentalModel.detailedTimelineInfo.addFreshListener(timelineListener);
-
-        void indexerPromise.then((indexer) => setTotalMoves(Number(indexer.numAnimatedLeaves())));
+        detachPlayerListeners = attachPlayerListeners(player, {
+          onCurrentMove: (moveText, moveIndex) => {
+            setCurrentIndex(moveIndex);
+            onCurrentMoveRef.current?.(moveText, moveIndex);
+          },
+          onPlayingChange: setIsPlaying,
+          onTimeline: (timestampMs, durationMs) => {
+            setTimestampMs(timestampMs);
+            setDurationMs(durationMs);
+          },
+          onTotalMoves: setTotalMoves,
+        });
         setPlayerReady(true);
       })
       .catch((error: unknown) => {
@@ -235,15 +254,7 @@ export function CubeViewer({
 
     return () => {
       cancelled = true;
-      if (player && listener) {
-        player.experimentalModel.currentMoveInfo.removeFreshListener(listener);
-      }
-      if (player && playingListener) {
-        player.experimentalModel.playingInfo.removeFreshListener(playingListener);
-      }
-      if (player && timelineListener) {
-        player.experimentalModel.detailedTimelineInfo.removeFreshListener(timelineListener);
-      }
+      detachPlayerListeners?.();
       playerRef.current = null;
       host.replaceChildren();
     };
@@ -333,77 +344,25 @@ export function CubeViewer({
     <>
       <div ref={hostRef} className={className} />
       {showControls ? (
-        <div className="mt-2 flex items-center gap-1">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Restart"
-            disabled={!playerReady}
-            onClick={() => seekTo(0)}
-          >
-            <ArrowCounterClockwiseIcon />
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Previous move"
-            disabled={!playerReady || currentIndex === null || currentIndex <= 0}
-            onClick={() => seekTo(Math.max(0, (currentIndex ?? 0) - 1))}
-          >
-            <SkipBackIcon />
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label={isPlaying ? "Pause" : "Play"}
-            aria-keyshortcuts="Space"
-            disabled={!playerReady}
-            onClick={() => playerRef.current?.togglePlay()}
-          >
-            {isPlaying ? <PauseIcon /> : <PlayIcon />}
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Next move"
-            disabled={!playerReady || currentIndex === null || currentIndex >= totalMoves - 1}
-            onClick={() => seekTo(Math.min(totalMoves - 1, (currentIndex ?? 0) + 1))}
-          >
-            <SkipForwardIcon />
-          </Button>
-          <Slider
-            className="mx-2 flex-1"
-            min={0}
-            max={durationMs || 1}
-            step={1}
-            value={[timestampMs]}
-            disabled={!playerReady}
-            aria-label="Playback position"
-            onValueChange={(value) =>
-              setTimestampMs(Array.isArray(value) ? (value[0] ?? 0) : value)
-            }
-            onValueCommitted={(value) =>
-              playerRef.current?.experimentalModel.timestampRequest.set(
-                (Array.isArray(value)
-                  ? (value[0] ?? 0)
-                  : value) as ExperimentalMillisecondTimestamp,
-              )
-            }
-          />
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Toggle fullscreen"
-            onClick={toggleFullscreen}
-          >
-            <CornersOutIcon />
-          </Button>
-        </div>
+        <CubeControls
+          isReady={playerReady}
+          isPlaying={isPlaying}
+          currentIndex={currentIndex}
+          totalMoves={totalMoves}
+          timestampMs={timestampMs}
+          durationMs={durationMs}
+          onRestart={() => seekTo(0)}
+          onPreviousMove={() => seekTo(Math.max(0, (currentIndex ?? 0) - 1))}
+          onNextMove={() => seekTo(Math.min(totalMoves - 1, (currentIndex ?? 0) + 1))}
+          onTogglePlay={() => playerRef.current?.togglePlay()}
+          onScrub={setTimestampMs}
+          onScrubCommit={(value) =>
+            playerRef.current?.experimentalModel.timestampRequest.set(
+              value as ExperimentalMillisecondTimestamp,
+            )
+          }
+          onToggleFullscreen={toggleFullscreen}
+        />
       ) : null}
       {loadError ? (
         <p role="alert" className="text-sm text-destructive">
@@ -411,5 +370,103 @@ export function CubeViewer({
         </p>
       ) : null}
     </>
+  );
+}
+
+interface CubeControlsProps {
+  isReady: boolean;
+  isPlaying: boolean;
+  currentIndex: number | null;
+  totalMoves: number;
+  timestampMs: number;
+  durationMs: number;
+  onRestart: () => void;
+  onPreviousMove: () => void;
+  onNextMove: () => void;
+  onTogglePlay: () => void;
+  onScrub: (timestampMs: number) => void;
+  onScrubCommit: (timestampMs: number) => void;
+  onToggleFullscreen: () => void;
+}
+
+function CubeControls({
+  isReady,
+  isPlaying,
+  currentIndex,
+  totalMoves,
+  timestampMs,
+  durationMs,
+  onRestart,
+  onPreviousMove,
+  onNextMove,
+  onTogglePlay,
+  onScrub,
+  onScrubCommit,
+  onToggleFullscreen,
+}: CubeControlsProps) {
+  return (
+    <div className="mt-2 flex items-center gap-1">
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        aria-label="Restart"
+        disabled={!isReady}
+        onClick={onRestart}
+      >
+        <ArrowCounterClockwiseIcon />
+      </Button>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        aria-label="Previous move"
+        disabled={!isReady || currentIndex === null || currentIndex <= 0}
+        onClick={onPreviousMove}
+      >
+        <SkipBackIcon />
+      </Button>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        aria-label={isPlaying ? "Pause" : "Play"}
+        aria-keyshortcuts="Space"
+        disabled={!isReady}
+        onClick={onTogglePlay}
+      >
+        {isPlaying ? <PauseIcon /> : <PlayIcon />}
+      </Button>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        aria-label="Next move"
+        disabled={!isReady || currentIndex === null || currentIndex >= totalMoves - 1}
+        onClick={onNextMove}
+      >
+        <SkipForwardIcon />
+      </Button>
+      <Slider
+        className="mx-2 flex-1"
+        min={0}
+        max={durationMs || 1}
+        step={1}
+        value={[timestampMs]}
+        disabled={!isReady}
+        aria-label="Playback position"
+        onValueChange={(value) => onScrub(Array.isArray(value) ? (value[0] ?? 0) : value)}
+        onValueCommitted={(value) => onScrubCommit(Array.isArray(value) ? (value[0] ?? 0) : value)}
+      />
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        aria-label="Toggle fullscreen"
+        onClick={onToggleFullscreen}
+      >
+        <CornersOutIcon />
+      </Button>
+    </div>
   );
 }
