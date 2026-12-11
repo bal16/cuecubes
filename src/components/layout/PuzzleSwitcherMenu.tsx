@@ -1,6 +1,8 @@
 import { CaretDownIcon, CubeIcon } from "@phosphor-icons/react";
 
 import { Button } from "@/components/ui/button";
+import { formatMessage, t } from "@/i18n/messages";
+import { useSettingsStore } from "@/stores/settings-store";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,6 +20,8 @@ export interface PuzzleSwitcherMenuProps {
 }
 
 export function PuzzleSwitcherMenu({ displayedPuzzle, onValueChange }: PuzzleSwitcherMenuProps) {
+  const language = useSettingsStore((s) => s.language);
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -27,7 +31,9 @@ export function PuzzleSwitcherMenu({ displayedPuzzle, onValueChange }: PuzzleSwi
             variant="ghost"
             size="sm"
             className="hatch-behind-hover w-full justify-start gap-2 border-2 border-foreground/60 px-2"
-            aria-label={`Puzzle: ${displayedPuzzle}. Switch puzzle`}
+            aria-label={formatMessage(t(language, "shell.puzzleLabel"), {
+              puzzle: displayedPuzzle,
+            })}
           />
         }
       >
@@ -37,7 +43,7 @@ export function PuzzleSwitcherMenu({ displayedPuzzle, onValueChange }: PuzzleSwi
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-44">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Puzzle</DropdownMenuLabel>
+          <DropdownMenuLabel>{t(language, "shell.puzzleMenuLabel")}</DropdownMenuLabel>
           <DropdownMenuRadioGroup value={displayedPuzzle} onValueChange={onValueChange}>
             {CONTENT_PUZZLE_IDS.map((puzzleId) => (
               <DropdownMenuRadioItem key={puzzleId} value={puzzleId} closeOnClick>

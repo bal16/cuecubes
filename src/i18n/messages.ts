@@ -7,6 +7,23 @@ export function isLanguage(value: unknown): value is Language {
 }
 
 const en = {
+  "shell.home": "Home",
+  "shell.about": "About",
+  "shell.search": "Search",
+  "shell.menu": "Menu",
+  "shell.allSections": "All sections",
+  "shell.darkMode": "Dark mode",
+  "shell.lightMode": "Light mode",
+  "shell.autoplay": "Autoplay",
+  "shell.autoplayLabel": "Autoplay cube animations",
+  "shell.languageLabel": "Language",
+  "shell.puzzleLabel": "Puzzle: {puzzle}. Switch puzzle",
+  "shell.puzzleMenuLabel": "Puzzle",
+  "catalog.title": "Algorithms",
+  "catalog.allAlgorithms": "All algorithms",
+  "notation.title": "Notation",
+  "timer.title": "Timer",
+  "favorites.title": "Favorites",
   "home.heroDescription":
     "Watch every move from any angle, step through notation one turn at a time, and drill the cases until they stick.",
   "home.notationDescription":
@@ -124,6 +141,23 @@ export function resolveLocalizedText(language: Language, text: LocalizedText): s
 }
 
 const id: Record<MessageKey, string> = {
+  "shell.home": "Beranda",
+  "shell.about": "Tentang",
+  "shell.search": "Cari",
+  "shell.menu": "Menu",
+  "shell.allSections": "Semua bagian",
+  "shell.darkMode": "Mode gelap",
+  "shell.lightMode": "Mode terang",
+  "shell.autoplay": "Autoplay",
+  "shell.autoplayLabel": "Animasi kubus autoplay",
+  "shell.languageLabel": "Bahasa",
+  "shell.puzzleLabel": "Puzzle: {puzzle}. Ganti puzzle",
+  "shell.puzzleMenuLabel": "Puzzle",
+  "catalog.title": "Algoritma",
+  "catalog.allAlgorithms": "Semua algoritma",
+  "notation.title": "Notasi",
+  "timer.title": "Timer",
+  "favorites.title": "Favorit",
   "home.heroDescription":
     "Tonton setiap gerakan dari berbagai sudut, pelajari notasi satu per satu, dan latih kasus-kasusnya sampai melekat.",
   "home.notationDescription":
@@ -234,6 +268,23 @@ const id: Record<MessageKey, string> = {
 };
 
 const jv: Record<MessageKey, string> = {
+  "shell.home": "Beranda",
+  "shell.about": "Babagan",
+  "shell.search": "Goleki",
+  "shell.menu": "Menu",
+  "shell.allSections": "Kabeh bagean",
+  "shell.darkMode": "Mode peteng",
+  "shell.lightMode": "Mode padhang",
+  "shell.autoplay": "Autoplay",
+  "shell.autoplayLabel": "Animasi kubus autoplay",
+  "shell.languageLabel": "Basa",
+  "shell.puzzleLabel": "Puzzle: {puzzle}. Ganti puzzle",
+  "shell.puzzleMenuLabel": "Puzzle",
+  "catalog.title": "Algoritma",
+  "catalog.allAlgorithms": "Kabeh algoritma",
+  "notation.title": "Notasi",
+  "timer.title": "Timer",
+  "favorites.title": "Favorit",
   "home.heroDescription":
     "Delengen saben gerakan saka endi wae, sinau notasi siji-siji, lan latihanen kasus-kasuse nganti apal.",
   "home.notationDescription":

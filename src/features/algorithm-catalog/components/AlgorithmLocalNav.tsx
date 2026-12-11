@@ -13,6 +13,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
+import { t } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 import { isContentPuzzleId, type PuzzleId } from "@/types/puzzle-id";
 
@@ -31,6 +32,7 @@ export function AlgorithmLocalNav() {
   const search = useRouterState({ select: (s) => s.location.search });
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const storedPuzzle = useSettingsStore((s) => s.activePuzzle);
+  const language = useSettingsStore((s) => s.language);
   const params = new URLSearchParams(search);
   const puzzleParam = params.get("puzzle");
   const puzzle: PuzzleId = isContentPuzzleId(puzzleParam) ? puzzleParam : storedPuzzle;
@@ -104,12 +106,12 @@ export function AlgorithmLocalNav() {
     <SidebarMenu className="px-2">
       <SidebarMenuItem>
         <SidebarMenuButton
-          tooltip="All algorithms"
+          tooltip={t(language, "catalog.allAlgorithms")}
           render={<Link to="/algorithms" search={{ puzzle: activePuzzle, category: undefined }} />}
           isActive={pathname === "/algorithms" && !activeCategory}
         >
           <SquaresFourIcon />
-          <span>All algorithms</span>
+          <span>{t(language, "catalog.allAlgorithms")}</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
       {grouped.map(({ category, algorithms: categoryAlgorithms }) => (

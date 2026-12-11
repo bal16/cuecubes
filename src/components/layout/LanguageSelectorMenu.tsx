@@ -10,7 +10,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { SUPPORTED_LANGUAGES, type Language } from "@/i18n/messages";
+import { SUPPORTED_LANGUAGES, t, type Language } from "@/i18n/messages";
 
 export interface LanguageSelectorMenuProps {
   language: Language;
@@ -33,7 +33,7 @@ export function LanguageSelectorMenu({ language, onValueChange }: LanguageSelect
             variant="ghost"
             size="sm"
             className="hatch-behind-hover w-full justify-start gap-2 border-2 border-foreground/60 px-2"
-            aria-label="Language"
+            aria-label={t(language, "shell.languageLabel")}
           />
         }
       >
@@ -43,7 +43,7 @@ export function LanguageSelectorMenu({ language, onValueChange }: LanguageSelect
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-44">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Language</DropdownMenuLabel>
+          <DropdownMenuLabel>{t(language, "shell.languageLabel")}</DropdownMenuLabel>
           <DropdownMenuRadioGroup value={language} onValueChange={onValueChange}>
             {SUPPORTED_LANGUAGES.map((code) => (
               <DropdownMenuRadioItem key={code} value={code} closeOnClick>

@@ -3,7 +3,7 @@ import { Suspense, lazy, useState } from "react";
 import { CaretDownIcon, GlobeIcon } from "@phosphor-icons/react";
 
 import { Button } from "@/components/ui/button";
-import { isLanguage, type Language } from "@/i18n/messages";
+import { isLanguage, t, type Language } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 
 // The dropdown menu chunk loads on first intent (hover/focus/press) instead
@@ -35,7 +35,7 @@ export function LanguageSelector() {
       variant="ghost"
       size="sm"
       className="hatch-behind-hover w-full justify-start gap-2 border-2 border-foreground/60 px-2"
-      aria-label="Language"
+      aria-label={t(language, "shell.languageLabel")}
       onPointerEnter={() => setHasRequestedMenu(true)}
       onPointerDown={() => setHasRequestedMenu(true)}
       onFocus={() => setHasRequestedMenu(true)}

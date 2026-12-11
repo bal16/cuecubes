@@ -33,16 +33,17 @@ import { Button } from "@/components/ui/button";
 import { LanguageSelector } from "@/components/layout/LanguageSelector";
 import { PuzzleSwitcher } from "@/components/layout/PuzzleSwitcher";
 import { useFavoritesStore } from "@/stores/favorites-store";
+import { t } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 import { isContentPuzzleId } from "@/types/puzzle-id";
 
 const NAV_ITEMS = [
-  { label: "Home", to: "/", icon: HouseIcon },
-  { label: "Notation", to: "/notation", icon: TextAaIcon },
-  { label: "Algorithms", to: "/algorithms", icon: SquaresFourIcon },
-  { label: "Timer", to: "/timer", icon: TimerIcon },
-  { label: "Favorites", to: "/favorites", icon: HeartIcon },
-  { label: "About", to: "/about", icon: InfoIcon },
+  { labelKey: "shell.home", to: "/", icon: HouseIcon },
+  { labelKey: "notation.title", to: "/notation", icon: TextAaIcon },
+  { labelKey: "catalog.title", to: "/algorithms", icon: SquaresFourIcon },
+  { labelKey: "timer.title", to: "/timer", icon: TimerIcon },
+  { labelKey: "favorites.title", to: "/favorites", icon: HeartIcon },
+  { labelKey: "shell.about", to: "/about", icon: InfoIcon },
 ] as const;
 
 export function AppShell({
@@ -191,11 +192,13 @@ export function AppShell({
               variant="ghost"
               size="sm"
               onClick={onSearchClick}
-              aria-label="Search"
+              aria-label={t(language, "shell.search")}
               className="hatch-behind-hover w-full justify-start gap-2 border-2 border-foreground/60 px-2"
             >
               <MagnifyingGlassIcon />
-              <span className="group-data-[collapsible=icon]:hidden">Search</span>
+              <span className="group-data-[collapsible=icon]:hidden">
+                {t(language, "shell.search")}
+              </span>
               <kbd className="ml-auto hidden font-mono text-[10px] tracking-widest text-muted-foreground group-data-[collapsible=icon]:hidden sm:inline">
                 ⌘K
               </kbd>
@@ -208,9 +211,12 @@ export function AppShell({
             <SidebarGroup>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton tooltip="All sections" onClick={() => setShowGlobal(true)}>
+                  <SidebarMenuButton
+                    tooltip={t(language, "shell.allSections")}
+                    onClick={() => setShowGlobal(true)}
+                  >
                     <ArrowLeftIcon />
-                    <span>All sections</span>
+                    <span>{t(language, "shell.allSections")}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
@@ -219,7 +225,7 @@ export function AppShell({
             </SidebarGroup>
           ) : (
             <SidebarGroup>
-              <SidebarGroupLabel>Menu</SidebarGroupLabel>
+              <SidebarGroupLabel>{t(language, "shell.menu")}</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {NAV_ITEMS.map((item) => {
@@ -227,7 +233,7 @@ export function AppShell({
                     return (
                       <SidebarMenuItem key={item.to}>
                         <SidebarMenuButton
-                          tooltip={item.label}
+                          tooltip={t(language, item.labelKey)}
                           render={
                             item.to === "/notation" ? (
                               <Link to="/notation" search={{ puzzle: activePuzzle }} />
@@ -243,7 +249,7 @@ export function AppShell({
                           onClick={() => setShowGlobal(false)}
                         >
                           <Icon />
-                          <span>{item.label}</span>
+                          <span>{t(language, item.labelKey)}</span>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     );
@@ -259,23 +265,27 @@ export function AppShell({
             <div className="flex items-center justify-between gap-2 px-2 py-1">
               <span className="flex items-center gap-2 text-sm text-muted-foreground">
                 <MoonIcon aria-hidden="true" />
-                <span className="group-data-[collapsible=icon]:hidden">Dark mode</span>
+                <span className="group-data-[collapsible=icon]:hidden">
+                  {t(language, "shell.darkMode")}
+                </span>
               </span>
               <Switch
                 checked={theme === "dark"}
                 onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
-                aria-label="Dark mode"
+                aria-label={t(language, "shell.darkMode")}
               />
             </div>
             <div className="flex items-center justify-between gap-2 px-2 py-1">
               <span className="flex items-center gap-2 text-sm text-muted-foreground">
                 <PlayIcon aria-hidden="true" />
-                <span className="group-data-[collapsible=icon]:hidden">Autoplay</span>
+                <span className="group-data-[collapsible=icon]:hidden">
+                  {t(language, "shell.autoplay")}
+                </span>
               </span>
               <Switch
                 checked={autoplay}
                 onCheckedChange={setAutoplay}
-                aria-label="Autoplay cube animations"
+                aria-label={t(language, "shell.autoplayLabel")}
               />
             </div>
           </div>

@@ -3,6 +3,8 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { Outlet, createFileRoute, useRouterState } from "@tanstack/react-router";
 
 import { AppShell } from "@/components/layout/AppShell";
+import { t } from "@/i18n/messages";
+import { useSettingsStore } from "@/stores/settings-store";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AlgorithmLocalNav } from "@/features/algorithm-catalog/components/AlgorithmLocalNav";
 import { NotationLocalNav } from "@/features/notation/components/NotationLocalNav";
@@ -28,6 +30,7 @@ function AppLayout() {
     setPaletteOpen(true);
   }
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const language = useSettingsStore((s) => s.language);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -47,7 +50,11 @@ function AppLayout() {
   ) : inAlgorithms ? (
     <AlgorithmLocalNav />
   ) : undefined;
-  const localNavTitle = inNotation ? "Notation" : inAlgorithms ? "Algorithms" : undefined;
+  const localNavTitle = inNotation
+    ? t(language, "notation.title")
+    : inAlgorithms
+      ? t(language, "catalog.title")
+      : undefined;
 
   return (
     <TooltipProvider>

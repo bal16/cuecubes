@@ -4,6 +4,7 @@ import { CaretDownIcon, CubeIcon } from "@phosphor-icons/react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
+import { formatMessage, t } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 import { isContentPuzzleId, type ContentPuzzleId } from "@/types/puzzle-id";
 
@@ -25,6 +26,7 @@ export function PuzzleSwitcher() {
   const search = useRouterState({ select: (s) => s.location.search });
   const navigate = useNavigate();
   const storedPuzzle = useSettingsStore((s) => s.activePuzzle);
+  const language = useSettingsStore((s) => s.language);
   const setActivePuzzle = useSettingsStore((s) => s.setActivePuzzle);
   const [hasRequestedMenu, setHasRequestedMenu] = useState(false);
 
@@ -57,7 +59,7 @@ export function PuzzleSwitcher() {
       variant="ghost"
       size="sm"
       className="hatch-behind-hover w-full justify-start gap-2 border-2 border-foreground/60 px-2"
-      aria-label={`Puzzle: ${displayedPuzzle}. Switch puzzle`}
+      aria-label={formatMessage(t(language, "shell.puzzleLabel"), { puzzle: displayedPuzzle })}
       onPointerEnter={() => setHasRequestedMenu(true)}
       onPointerDown={() => setHasRequestedMenu(true)}
       onFocus={() => setHasRequestedMenu(true)}
