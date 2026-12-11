@@ -36,6 +36,8 @@ const CATEGORY_TABS_BY_PUZZLE: Partial<
     { label: "All" },
     { label: "Edges", value: "EDGES" },
     { label: "Parity", value: "PARITY" },
+    { label: "OLL", value: "OLL" },
+    { label: "PLL", value: "PLL" },
   ],
 };
 
