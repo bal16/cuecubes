@@ -68,7 +68,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
         <Link
           to="/algorithms"
           search={{ puzzle: algorithm.puzzleId, category: undefined }}
-          className="hover:text-foreground"
+          className="inline-flex min-h-11 items-center hover:text-foreground"
         >
           Algorithms
         </Link>
@@ -76,7 +76,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
         <Link
           to="/algorithms"
           search={{ puzzle: algorithm.puzzleId, category: algorithm.category }}
-          className="hover:text-foreground"
+          className="inline-flex min-h-11 items-center hover:text-foreground"
         >
           {algorithm.category}
         </Link>
@@ -113,7 +113,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
                   onClick={() => setSeekRequest({ index, nonce: Date.now() })}
                   aria-pressed={highlightIndex === index}
                   className={cn(
-                    "rounded px-1 transition-colors hover:bg-accent",
+                    "min-h-11 rounded px-2 transition-colors hover:bg-accent",
                     highlightIndex === index &&
                       "bg-primary text-primary-foreground hover:bg-primary",
                   )}
