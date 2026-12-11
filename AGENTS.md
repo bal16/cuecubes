@@ -141,8 +141,9 @@ the framework-mandated route files below.
   `catalog.filters.searchPlaceholder`, `viewer.controls.play`.
 - **localStorage keys**: `cuecubes:<kebab-feature>:v<n>` —
   `cuecubes:favorites:v1`, `cuecubes:mastered:v1`.
-- **Algorithm/notation IDs**: lowercase kebab-case slugs —
-  `oll-21`, `pll-aa`, `r`, `rw`, `m`.
+- **Algorithm IDs**: `` `${puzzleId}-${slug}` `` — `3x3x3-oll-21`,
+  `3x3x3-pll-aa`, `2x2x2-oll-4`. **Notation IDs**: the move token itself —
+  `r`, `rw`, `m`.
 - **Acronyms are treated as one word** in camel/PascalCase:
   `algorithmId` (not `algorithmID`), `CubeViewer`, `apiUrl`.
   All-caps acronyms survive only inside `UPPER_SNAKE_CASE` constants
@@ -165,12 +166,15 @@ the framework-mandated route files below.
   (`experimental-setup-alg`, `experimental-stickering`,
   `experimentalModel.currentMoveInfo`, `timestampRequest`, …) live in **one**
   wrapper component: `src/components/cube/CubeViewer.tsx`. Nowhere else.
-- `CubeViewer` exposes a small typed prop surface (`alg`, `setupAlg`,
-  `stickering`, `visualization`, `backView`, `speed`, `onCurrentMove`, …).
+- `CubeViewer` exposes a small typed prop surface (`puzzle`, `alg`,
+  `setupAlg`, `stickering`, `visualization`, `backView`, `speed`,
+  `onCurrentMove`, …). `puzzle` accepts any cubing.js `PuzzleID`
+  (`"3x3x3"`, `"2x2x2"`, `"4x4x4"`, …) and defaults to `"3x3x3"`; the
+  wrapper is puzzle-agnostic even though MVP content starts at 3x3.
   Components consume props, never the raw `<twisty-player>` element API.
 - Pin the exact `cubing` version in `package.json`. Upgrading `cubing` is its
   own commit with the visual checklist from the design doc re-run (setup-anchor,
-  stickering OLL/PLL, 2D-LL thumbnails, current-move highlight).
+  stickering OLL/PLL, current-move highlight, tempoScale).
 - Import `cubing/twisty` dynamically (client-only); never import it in a
   module that list/catalog routes load.
 
@@ -212,10 +216,25 @@ through the feature's data layer (`api/` hooks over a repository).
 ## Data conventions (CMS/database-ready datasets)
 
 - Algorithms live in `src/features/algorithm-catalog/data/algorithms.ts`
-  (or per-category JSON modules in the same folder): `id` (slug, e.g.
-  `oll-21`, `pll-aa`), `name`, `category`, `alg`, `setupAlg?`,
-  `recognition`, `fingertricks?`, `mirrorOf?`, `order`.
-  Notation entries live in `src/features/notation/data/notation.ts`.
+  (or per-category JSON modules in the same folder): `puzzleId`, `id`,
+  `name`, `category`, `alg`, `setupAlg?`, `stickering?`, `recognition`,
+  `fingertricks?`, `mirrorOf?`, `order`.
+  Notation entries live in `src/features/notation/data/notation.ts` and
+  also carry a `puzzleId` (MVP content is 3x3x3; the field exists from
+  day one so a second puzzle never needs a schema migration).
+- **Puzzle-aware from day one**: every dataset entity carries `puzzleId`
+  (a cubing.js `PuzzleID` such as `"3x3x3"`). Entity `id`s are globally
+  unique and derived as `` `${puzzleId}-${slug}` `` (e.g. `3x3x3-oll-21`,
+  `2x2x2-oll-4`), so detail URLs and cross-references (`mirrorOf`,
+  `prerequisites`) never collide across puzzles. `stickering` is optional
+  and must be a value valid for that entity's puzzle.
+- **Thumbnails are derived, never stored**: list thumbnails are generated
+  from algorithm data (alg/setupAlg/pattern) by a per-puzzle strategy
+  registry in the catalog feature (`features/algorithm-catalog/thumbnails/`),
+  keyed by `puzzleId`. The spike proved small 2D-LL players render blank,
+  so the 3x3 strategy is a self-generated SVG; other puzzles register
+  their own strategy (or an explicit fallback) instead of hardcoding 3x3
+  logic into components. Dataset objects never contain rendered SVG/HTML.
 - Every `alg`/`setupAlg` string **must** be validated in tests by parsing
   with `cubing/alg` (`new Alg(...)`). An invalid dataset entry fails the
   build — this test is the reason Vitest exists in MVP.

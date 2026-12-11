@@ -129,7 +129,8 @@ all repository documents and code are in English.
 - Single shared `CubeViewer` wrapper (React) at
   `src/components/cube/CubeViewer.tsx` (shared because notation, catalog,
   and the detail playground all use it): creates/mounts `<twisty-player>`
-  via ref/effect, exposes a limited prop surface (`alg`, `setupAlg`,
+  via ref/effect, exposes a limited prop surface (`puzzle` — any
+  cubing.js `PuzzleID`, default `"3x3x3"` — `alg`, `setupAlg`,
   `stickering`, `visualization`, `backView`, `speed`, `onCurrentMove`),
   and wraps all `experimental*` access in one file. TSX custom intrinsic
   elements are used only inside this wrapper. Built and verified by the
@@ -144,8 +145,9 @@ all repository documents and code are in English.
   (minimal control panel, hint-facelets none), explanations, and a
   "see it in an algorithm" button linking to the mini-playground on
   the detail page.
-- `/algorithms` — catalog; `?category=OLL|PLL` query; the list uses
-  static/on-demand 2D-LL thumbnails with **no** WebGL; text filter and
+- `/algorithms` — catalog; `?puzzle=3x3x3&category=OLL|PLL` query
+  (default puzzle `3x3x3`); the list uses generated SVG thumbnails from
+  the per-puzzle strategy registry with **no** WebGL; text filter and
   favorite/mastered status.
 - `/algorithms/$id` — detail: one large CubeViewer (`setup-anchor=end`,
   stickering per category where supported), play/pause/step controls,
@@ -162,11 +164,22 @@ shuffled `setupAlg` + stickering as questions.)
 ### Data
 
 - `src/features/algorithm-catalog/data/algorithms.ts` (or per-category
-  JSON modules in the same folder): 57 OLL + 21 PLL with fields
-  `id,name,category,alg,setupAlg?,recognition,fingertricks?,mirrorOf?,order`.
+  JSON modules in the same folder): 57 OLL + 21 PLL (all `3x3x3` for the
+  MVP) with fields
+  `puzzleId,id,name,category,alg,setupAlg?,stickering?,recognition,fingertricks?,mirrorOf?,order`.
   `setupAlg` is optional; when empty the detail uses `setup-anchor=end` only.
 - `src/features/notation/data/notation.ts`: basic + wide/slice/rotation
   moves: English name, meaning, single-move alg, combined examples.
+- **Puzzle-aware from day one** (user decision, 2026-12-11): MVP content
+  is 3x3x3, but every entity carries `puzzleId`, ids are
+  `` `${puzzleId}-${slug}` `` (e.g. `3x3x3-oll-21`), the catalog route
+  filters with `?puzzle=3x3x3` (default), `CubeViewer` accepts any
+  cubing.js `PuzzleID`, and list thumbnails come from a per-puzzle
+  strategy registry (`features/algorithm-catalog/thumbnails/`) — the
+  3x3 strategy is a self-generated SVG per the spike verdict, other
+  puzzles register their own strategy or an explicit fallback. Adding
+  e.g. 2x2x2 later then means new data + a thumbnail strategy, not a
+  schema or architecture change.
 - Every `alg` is validated at build/test time with the `cubing/alg`
   parser (`new Alg(...)`) — an invalid dataset entry fails the test build.
 - Notation source: Speedsolving wiki standard (notation facts);
