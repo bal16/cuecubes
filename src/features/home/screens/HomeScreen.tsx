@@ -99,7 +99,7 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
       {links.map((item) => {
         const Icon = item.icon;
         const card = (
-          <Card className="h-full transition-colors hover:bg-accent">
+          <Card className="h-full w-full transition-colors hover:bg-accent">
             <CardContent className="flex h-full flex-col gap-3">
               <Icon className="size-6" />
               <span className="text-lg font-medium">{item.title}</span>
