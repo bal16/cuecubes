@@ -2,10 +2,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ArrowClockwiseIcon, TrashIcon } from "@phosphor-icons/react";
 
-import { CubeViewer } from "@/components/cube/CubeViewer";
+import { CubeViewer, generateRandomScramble } from "@/components/cube/CubeViewer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useSettingsStore } from "@/stores/settings-store";
+import type { ContentPuzzleId } from "@/types/puzzle-id";
 import { cn } from "cn";
 
 import { useTimerStore } from "../stores/timer-store";
@@ -52,6 +53,21 @@ export function TimerScreen() {
   const armSourceRef = useRef<ArmSource | null>(null);
   const armFromRef = useRef<"ready" | "result">("ready");
   const armTimeoutRef = useRef<number | null>(null);
+  const scrambleRequestRef = useRef(0);
+
+  const loadScramble = useCallback(async (puzzleId: ContentPuzzleId) => {
+    const requestId = ++scrambleRequestRef.current;
+    setScramble(null);
+    let nextScramble: string;
+    try {
+      nextScramble = await generateRandomScramble(puzzleId);
+    } catch {
+      nextScramble = generateScramble(puzzleId);
+    }
+    if (scrambleRequestRef.current === requestId) {
+      setScramble(nextScramble);
+    }
+  }, []);
 
   const puzzleEntries = entries.filter((entry) => entry.puzzleId === activePuzzle);
   const newestFirst = [...puzzleEntries].reverse();
@@ -79,8 +95,8 @@ export function TimerScreen() {
     armSourceRef.current = null;
     setPhase("ready");
     setElapsedMs(0);
-    setScramble(generateScramble(activePuzzle));
-  }, [activePuzzle]);
+    void loadScramble(activePuzzle);
+  }, [activePuzzle, loadScramble]);
 
   useEffect(() => {
     return () => {
@@ -104,13 +120,12 @@ export function TimerScreen() {
     if (scramble) {
       addEntry({ puzzleId: activePuzzle, scramble, timeMs: finalMs });
     }
-  }, [activePuzzle, addEntry, scramble]);
+    void loadScramble(activePuzzle);
+  }, [activePuzzle, addEntry, loadScramble, scramble]);
 
   const startTimer = useCallback(() => {
-    const nextScramble =
-      armFromRef.current === "result" || !scramble ? generateScramble(activePuzzle) : scramble;
-    if (nextScramble !== scramble) {
-      setScramble(nextScramble);
+    if (!scramble) {
+      setScramble(generateScramble(activePuzzle));
     }
     startRef.current = performance.now();
     setPhase("running");
@@ -222,7 +237,7 @@ export function TimerScreen() {
     }
     setPhase("ready");
     setElapsedMs(0);
-    setScramble(generateScramble(activePuzzle));
+    void loadScramble(activePuzzle);
   }
 
   return (
@@ -303,8 +318,10 @@ export function TimerScreen() {
           </button>
           <p aria-live="polite" className="-mt-3 text-sm text-muted-foreground">
             {phase === "result"
-              ? `Recorded ${formatTime(elapsedMs)} seconds. Hold to start the next scramble.`
-              : PHASE_HINTS[phase]}
+              ? `Recorded ${formatTime(elapsedMs)} seconds. ${scramble ? "Hold to start the next scramble." : "Generating next scramble…"}`
+              : !scramble
+                ? "Generating scramble…"
+                : PHASE_HINTS[phase]}
           </p>
 
           <div>

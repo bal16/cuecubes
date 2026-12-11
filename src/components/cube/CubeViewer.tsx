@@ -22,6 +22,22 @@ import type {
   VisualizationFormat,
 } from "cubing/twisty";
 
+const SCRAMBLE_EVENT_BY_PUZZLE: Record<string, string> = {
+  "3x3x3": "333",
+  "2x2x2": "222",
+  "4x4x4": "444",
+  pyraminx: "pyram",
+  megaminx: "minx",
+};
+
+/** Random-state (or cubing's best available) scramble via a dynamically imported, worker-backed search. */
+export async function generateRandomScramble(puzzleId: string): Promise<string> {
+  const eventId = SCRAMBLE_EVENT_BY_PUZZLE[puzzleId] ?? "333";
+  const { randomScrambleForEvent } = await import("cubing/scramble");
+  const alg = await randomScrambleForEvent(eventId);
+  return alg.toString();
+}
+
 export type CubeStickering = ExperimentalStickering;
 export type CubeVisualization = VisualizationFormat | "auto";
 export type CubeBackView = "none" | "side-by-side" | "top-right" | "auto";
