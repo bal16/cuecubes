@@ -14,12 +14,21 @@ type NavItem = (typeof NAV_ITEMS)[number];
 const NAV_LINK_CLASS_NAME =
   "flex h-10 items-center gap-2.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-[current=page]:text-foreground";
 
-function NavLink({ item, className }: { item: NavItem; className?: string }) {
+function NavLink({
+  item,
+  className,
+  onClick,
+}: {
+  item: NavItem;
+  className?: string;
+  onClick?: () => void;
+}) {
   const Icon: ComponentType<{ className?: string }> = item.icon;
   return (
     // Cast until the /algorithms and /favorites routes exist.
     <Link
       to={item.to as never}
+      onClick={onClick}
       activeOptions={{ exact: item.to === "/" }}
       activeProps={{ className: "bg-muted" }}
       className={className ? `${NAV_LINK_CLASS_NAME} ${className}` : NAV_LINK_CLASS_NAME}
@@ -70,7 +79,7 @@ export function AppShell({
       <ul className="space-y-1">
         {NAV_ITEMS.map((item) => (
           <li key={item.to}>
-            <NavLink item={item} className="w-full" />
+            <NavLink item={item} className="w-full" onClick={() => setShowGlobal(false)} />
           </li>
         ))}
       </ul>
@@ -115,7 +124,7 @@ export function AppShell({
               <ul className="flex gap-1">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.to} className="shrink-0">
-                    <NavLink item={item} />
+                    <NavLink item={item} onClick={() => setShowGlobal(false)} />
                   </li>
                 ))}
               </ul>
