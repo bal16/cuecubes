@@ -128,14 +128,15 @@ export function ShareButton({ entry, stats, variant = "button" }: ShareButtonPro
     <>
       {SHARE_VARIANTS.map((shareVariant) => (
         <DropdownMenuSub key={shareVariant.labelKey}>
-          <DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger className="whitespace-nowrap">
             <ShareIcon />
             {t(language, shareVariant.labelKey)}
           </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent>
+          <DropdownMenuSubContent className="w-44">
             {SHARE_ASPECT_ITEMS.map((item) => (
               <DropdownMenuItem
                 key={item.aspect}
+                className="whitespace-nowrap"
                 onClick={() => void handleShare(item.aspect, shareVariant.options)}
               >
                 {t(language, item.labelKey)}
@@ -178,7 +179,9 @@ export function ShareButton({ entry, stats, variant = "button" }: ShareButtonPro
         >
           {busyIcon}
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">{menuItems}</DropdownMenuContent>
+        <DropdownMenuContent align="end" className="w-56">
+          {menuItems}
+        </DropdownMenuContent>
       </DropdownMenu>
     );
   }
@@ -210,7 +213,9 @@ export function ShareButton({ entry, stats, variant = "button" }: ShareButtonPro
           <CaretDownIcon />
         </DropdownMenuTrigger>
       </span>
-      <DropdownMenuContent align="end">{menuItems}</DropdownMenuContent>
+      <DropdownMenuContent align="end" className="w-56">
+        {menuItems}
+      </DropdownMenuContent>
     </DropdownMenu>
   );
 }
