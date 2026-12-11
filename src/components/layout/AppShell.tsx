@@ -2,6 +2,7 @@ import {
   ArrowLeftIcon,
   HeartIcon,
   HouseIcon,
+  MagnifyingGlassIcon,
   MoonIcon,
   PlayIcon,
   SquaresFourIcon,
@@ -27,6 +28,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { Button } from "@/components/ui/button";
 import { LanguageSelector } from "@/components/layout/LanguageSelector";
 import { PuzzleSwitcher } from "@/components/layout/PuzzleSwitcher";
 import { useFavoritesStore } from "@/stores/favorites-store";
@@ -48,10 +50,12 @@ export function AppShell({
   children,
   localNav,
   localNavTitle,
+  onSearchClick,
 }: {
   children: ReactNode;
   localNav?: ReactNode;
   localNavTitle?: string;
+  onSearchClick?: () => void;
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const search = useRouterState({ select: (s) => s.location.search });
@@ -142,6 +146,22 @@ export function AppShell({
           <span className="truncate px-2 py-1 font-brand text-base font-extrabold tracking-tight group-data-[collapsible=icon]:hidden">
             Cue<span className="text-brand-accent">Cubes</span>
           </span>
+          {onSearchClick ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={onSearchClick}
+              aria-label="Search"
+              className="hatch-behind-hover w-full justify-start gap-2 border-2 border-foreground/60 px-2"
+            >
+              <MagnifyingGlassIcon />
+              <span className="group-data-[collapsible=icon]:hidden">Search</span>
+              <kbd className="ml-auto hidden font-mono text-[10px] tracking-widest text-muted-foreground group-data-[collapsible=icon]:hidden sm:inline">
+                ⌘K
+              </kbd>
+            </Button>
+          ) : null}
           <PuzzleSwitcher />
         </SidebarHeader>
         <SidebarContent ref={setSidebarContentEl} data-fade={contentFade}>
