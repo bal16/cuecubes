@@ -23,9 +23,9 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PATTERNS",
     alg: "U R2 F B R B2 R U2 L B2 R U' D' R2 F R' L B2 U2 F2",
     recognition: {
-      en: "Every edge piece flips in place — the famous superflip, with all corners and centers solved.",
-      id: "Setiap edge terbalik di tempatnya — superflip yang terkenal, dengan semua corner dan center solved.",
-      jv: "Saben edge kuwalik ing panggonane — superflip sing kondhang, kanthi kabeh corner lan center wis rampung.",
+      en: "Every edge piece flips in place (the famous superflip), with all corners and centers solved.",
+      id: "Setiap edge terbalik di tempatnya (superflip yang terkenal), dengan semua corner dan center solved.",
+      jv: "Saben edge kuwalik ing panggonane (superflip sing kondhang), kanthi kabeh corner lan center wis rampung.",
     },
     order: 2,
   },
