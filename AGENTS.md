@@ -83,8 +83,11 @@ skip tests, or add `@ts-ignore`/`as any` to get green.
 - TypeScript everywhere; strict mode on. No `any`, no `@ts-ignore` without a
   comment explaining why and a tracking issue/follow-up.
 - English identifiers, comments, commit messages, and **all docs in this
-  repo** (filenames included). Comments explain _why_, not _what_; keep
-  them short. Chat replies to the user are in Bahasa Indonesia; that rule
+  repo** (filenames included). Comments are rare and one line: only a
+  non-obvious _why_, a unit/format, or provenance — never a restatement
+  of the name, type, or behavior next to it. If a name does not explain
+  itself, rename it instead of commenting it. Chat replies to the user
+  are in Bahasa Indonesia; that rule
   never changes the language of anything committed to the repo.
 - Small focused modules. Pure logic (dataset validation, Alg parsing helpers,
   storage) must be testable without React or the DOM.
