@@ -10,8 +10,11 @@ describe("notation dataset", () => {
     const count = (puzzleId: string) =>
       NOTATION_MOVES.filter((m) => m.puzzleId === puzzleId).length;
     // 3x3x3: faces, wide, slices, rotations. 2x2x2: faces and rotations only.
+    // Pyraminx: faces, tips, rotations. Megaminx: faces (incl. back-left/right), rotations.
     expect(count("3x3x3")).toBe(18);
     expect(count("2x2x2")).toBe(9);
+    expect(count("pyraminx")).toBe(11);
+    expect(count("megaminx")).toBe(11);
   });
 
   it("parses every base token and its prime/double variants", () => {
