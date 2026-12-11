@@ -226,3 +226,32 @@
     opacity: 1;
   }
 }
+
+@layer components {
+  [data-slot="sidebar-menu-item"],
+  [data-slot="sidebar-menu-sub-item"] {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 -6px 0 0;
+      z-index: -1;
+      clip-path: polygon(calc(100% - 6px) 0, 100% 0, 100% 100%, calc(100% - 6px) 100%);
+      opacity: 0;
+      transition: opacity 150ms ease;
+      background-image: repeating-linear-gradient(
+        45deg,
+        color-mix(in oklch, var(--foreground) 35%, transparent) 0 2px,
+        transparent 2px 7px
+      );
+    }
+
+    &:hover::before,
+    &:focus-within::before,
+    &:has([data-active])::before {
+      opacity: 1;
+    }
+  }
+}
