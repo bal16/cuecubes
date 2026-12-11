@@ -2,7 +2,7 @@
 
 **Learn Rubik's-cube algorithms with interactive 3D playback.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![License: Noncommercial](https://img.shields.io/badge/License-Noncommercial-blueviolet?style=flat-square)](LICENSE)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square)](#)
 [![Powered by cubing.js](https://img.shields.io/badge/Powered%20by-cubing.js%200.66.1-orange?style=flat-square)](#technology-stack)
@@ -98,7 +98,10 @@ viewer is rendered through cubing.js; note that Firefox requires care with
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [PolyForm Noncommercial License 1.0.0](LICENSE):
+personal, research, educational, and other noncommercial use is permitted;
+commercial use is not permitted without prior written permission from the
+copyright holders.
 
 This project is powered by [cubing.js](https://github.com/cubing/cubing.js),
 which is dual-licensed under MPL-2.0 or GPL-3.0-or-later; CueCubes relies on
