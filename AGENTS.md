@@ -184,16 +184,14 @@ the framework-mandated route files below.
 - Pin the exact `cubing` version in `package.json`. Upgrading `cubing` is its
   own commit with the visual checklist from the design doc re-run (setup-anchor,
   stickering OLL/PLL, current-move highlight, tempoScale).
-- Load `cubing/twisty` via a module script tag in the route head
-  (`CUBING_TWISTY_SCRIPT_URL` from `CubeViewer`) rendering the player
-  declaratively in SSR HTML, and **never set `display: block` on
-  `<twisty-player>`** — that single property blanks all rendering in
-  Firefox (bisected 2026-12-11, `docs/spikes/firefox-render-results.md`);
-  loader (npm vs CDN) and Tailwind were exonerated. A Vite `?url` asset
-  of the package entry also breaks chunk resolution in production
-  previews. Never dynamically import `cubing/twisty` (the npm copy may
-  only serve types/`cubing/alg` outside `CubeViewer`); never load it on
-  list/catalog routes.
+- Import `cubing/twisty` dynamically (client-only) inside `CubeViewer`;
+  never import it in a module that list/catalog routes load, and never
+  load it from a CDN. **Never set `display: block` on
+  `<twisty-player>`** (inline style or utility class): that single
+  property blanks all rendering in Firefox, while Chromium renders fine
+  either way (bisected 2026-12-11, `docs/spikes/firefox-render-results.md`;
+  loader npm-vs-CDN and Tailwind were exonerated). A Vite `?url` asset of
+  the package entry also breaks chunk resolution in production previews.
 
 ## SSR rules (TanStack Start)
 
