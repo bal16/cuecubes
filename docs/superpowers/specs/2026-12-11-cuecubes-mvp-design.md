@@ -247,6 +247,10 @@ shuffled `setupAlg` + stickering as questions.)
 
 - Zustand stores, one per feature (`src/features/<feature>/stores/`),
   subscribed via selector functions (see `AGENTS.md` → State management).
+  Favorites/mastered live in the app-global store
+  (`src/stores/favorites-store.ts`) because the catalog, detail, and
+  favorites pages all use them; the settings store (autoplay) sits beside
+  it. Both persist with `skipHydration` + explicit rehydrate on mount.
 - Favorites/mastered persist through Zustand `persist` +
   `createJSONStorage(() => localStorage)` with versioned names
   (`cuecubes:favorites:v1`, `cuecubes:mastered:v1`), an explicit

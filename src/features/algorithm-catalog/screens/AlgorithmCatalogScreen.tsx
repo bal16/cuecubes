@@ -3,6 +3,7 @@ import { useState } from "react";
 import { MagnifyingGlass } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
 import { Input } from "@/components/ui/input";
 import { cn } from "cn";
 
@@ -80,7 +81,11 @@ export function AlgorithmCatalogScreen({
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visible.map((algorithm) => (
-            <li key={algorithm.id} className="h-full">
+            <li key={algorithm.id} className="relative h-full">
+              <FavoriteButton
+                slug={algorithm.slug}
+                className="absolute top-2 right-2 z-10 bg-background/60 backdrop-blur"
+              />
               <Link
                 to="/algorithms/$id"
                 params={{ id: algorithm.slug }}

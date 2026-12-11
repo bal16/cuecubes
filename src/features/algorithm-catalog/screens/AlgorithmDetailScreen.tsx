@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight, CaretRight } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
 import { CubeViewer, type CubeStickering } from "@/components/cube/CubeViewer";
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
+import { MasteredToggleButton } from "@/components/favorites/MasteredToggleButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "cn";
@@ -87,6 +89,10 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
           <div className="flex flex-wrap items-center gap-2">
             <span className={CHIP_CLASS_NAME}>{algorithm.puzzleId}</span>
             <span className={CHIP_CLASS_NAME}>{algorithm.category}</span>
+            <span className="ml-auto flex items-center gap-2">
+              <MasteredToggleButton slug={algorithm.slug} />
+              <FavoriteButton slug={algorithm.slug} />
+            </span>
           </div>
           <h1 className="text-3xl font-semibold">{algorithm.name}</h1>
           {algorithm.aliases?.length ? (

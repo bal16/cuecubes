@@ -1,0 +1,77 @@
+import { useEffect, useState } from "react";
+
+import { Link } from "@tanstack/react-router";
+
+import { FavoriteButton } from "@/components/favorites/FavoriteButton";
+import { MasteredToggleButton } from "@/components/favorites/MasteredToggleButton";
+import { Button } from "@/components/ui/button";
+import { useFavoritesStore } from "@/stores/favorites-store";
+
+import type { Algorithm } from "@/features/algorithm-catalog/types/algorithm";
+
+export interface FavoritesScreenProps {
+  algorithms: Algorithm[];
+}
+
+export function FavoritesScreen({ algorithms }: FavoritesScreenProps) {
+  const favoriteIds = useFavoritesStore((s) => s.favoriteIds);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    void useFavoritesStore.persist.rehydrate().then(() => setHydrated(true));
+  }, []);
+
+  const favorites = algorithms.filter((a) => favoriteIds.includes(a.slug));
+
+  return (
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-3xl font-semibold">Favorites</h1>
+        <p className="text-muted-foreground">
+          {hydrated
+            ? `${favorites.length} favorite${favorites.length === 1 ? "" : "s"}`
+            : "Loading favorites…"}
+        </p>
+      </div>
+
+      {!hydrated ? null : favorites.length === 0 ? (
+        <div className="flex flex-col items-start gap-3">
+          <p className="text-muted-foreground">
+            No favorites yet. Star an algorithm in the catalog to pin it here.
+          </p>
+          <Button
+            variant="outline"
+            render={<Link to="/algorithms" search={{ puzzle: "3x3x3", category: undefined }} />}
+          >
+            Browse algorithms
+          </Button>
+        </div>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {favorites.map((algorithm) => (
+            <li
+              key={algorithm.id}
+              className="flex flex-wrap items-center gap-3 rounded-xl border p-4"
+            >
+              <div className="min-w-0 flex-1">
+                <Link
+                  to="/algorithms/$id"
+                  params={{ id: algorithm.slug }}
+                  className="font-medium underline-offset-4 hover:underline"
+                >
+                  {algorithm.name}
+                </Link>
+                <p className="truncate text-sm text-muted-foreground">
+                  {algorithm.puzzleId} · {algorithm.category}
+                  {algorithm.aliases?.length ? ` · ${algorithm.aliases.join(" · ")}` : ""}
+                </p>
+              </div>
+              <MasteredToggleButton slug={algorithm.slug} />
+              <FavoriteButton slug={algorithm.slug} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  );
+}

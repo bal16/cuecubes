@@ -18,6 +18,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { useFavoritesStore } from "@/stores/favorites-store";
 import { useSettingsStore } from "@/stores/settings-store";
 
 const NAV_ITEMS = [
@@ -46,6 +47,7 @@ export function AppShell({
 
   useEffect(() => {
     void useSettingsStore.persist.rehydrate();
+    void useFavoritesStore.persist.rehydrate();
   }, []);
 
   useEffect(() => {
@@ -87,10 +89,7 @@ export function AppShell({
                       <SidebarMenuItem key={item.to}>
                         <SidebarMenuButton
                           tooltip={item.label}
-                          render={
-                            // Cast until the /algorithms and /favorites routes exist.
-                            <Link to={item.to as never} />
-                          }
+                          render={<Link to={item.to} />}
                           onClick={() => setShowGlobal(false)}
                         >
                           <Icon />

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppFavoritesRouteImport } from './routes/_app/favorites'
 import { Route as AppAlgorithmsIndexRouteImport } from './routes/_app/algorithms/index'
 import { Route as AppAlgorithmsIdRouteImport } from './routes/_app/algorithms/$id'
 import { Route as AppNotationIndexRouteImport } from './routes/_app/notation/index'
@@ -23,6 +24,11 @@ const AppRoute = AppRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFavoritesRoute = AppFavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAlgorithmsIndexRoute = AppAlgorithmsIndexRouteImport.update({
@@ -48,12 +54,14 @@ const AppNotationMoveRoute = AppNotationMoveRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/favorites': typeof AppFavoritesRoute
   '/algorithms/$id': typeof AppAlgorithmsIdRoute
   '/notation/$move': typeof AppNotationMoveRoute
   '/algorithms/': typeof AppAlgorithmsIndexRoute
   '/notation/': typeof AppNotationIndexRoute
 }
 export interface FileRoutesByTo {
+  '/favorites': typeof AppFavoritesRoute
   '/': typeof AppIndexRoute
   '/algorithms/$id': typeof AppAlgorithmsIdRoute
   '/notation/$move': typeof AppNotationMoveRoute
@@ -63,6 +71,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/_app/favorites': typeof AppFavoritesRoute
   '/_app/': typeof AppIndexRoute
   '/_app/algorithms/$id': typeof AppAlgorithmsIdRoute
   '/_app/notation/$move': typeof AppNotationMoveRoute
@@ -72,12 +81,24 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/algorithms/$id' | '/notation/$move' | '/algorithms/' | '/notation/'
+    | '/'
+    | '/favorites'
+    | '/algorithms/$id'
+    | '/notation/$move'
+    | '/algorithms/'
+    | '/notation/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/algorithms/$id' | '/notation/$move' | '/algorithms' | '/notation'
+  to:
+    | '/favorites'
+    | '/'
+    | '/algorithms/$id'
+    | '/notation/$move'
+    | '/algorithms'
+    | '/notation'
   id:
     | '__root__'
     | '/_app'
+    | '/_app/favorites'
     | '/_app/'
     | '/_app/algorithms/$id'
     | '/_app/notation/$move'
@@ -103,6 +124,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/favorites': {
+      id: '/_app/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof AppFavoritesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/algorithms/': {
@@ -137,6 +165,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppFavoritesRoute: typeof AppFavoritesRoute
   AppIndexRoute: typeof AppIndexRoute
   AppAlgorithmsIdRoute: typeof AppAlgorithmsIdRoute
   AppNotationMoveRoute: typeof AppNotationMoveRoute
@@ -145,6 +174,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppFavoritesRoute: AppFavoritesRoute,
   AppIndexRoute: AppIndexRoute,
   AppAlgorithmsIdRoute: AppAlgorithmsIdRoute,
   AppNotationMoveRoute: AppNotationMoveRoute,
