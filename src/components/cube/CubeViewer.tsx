@@ -1,8 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 
+import {
+  ArrowCounterClockwise,
+  CornersOut,
+  Pause,
+  Play,
+  SkipBack,
+  SkipForward,
+} from "@phosphor-icons/react";
+
+import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
 import { useSettingsStore } from "@/stores/settings-store";
 import type {
   ExperimentalLeafIndex,
+  ExperimentalMillisecondTimestamp,
   ExperimentalStickering,
   PuzzleID,
   TwistyPlayer,
@@ -16,6 +28,14 @@ export type CubeBackView = "none" | "side-by-side" | "top-right" | "auto";
 
 type CurrentMoveInfoListener = Parameters<
   TwistyPlayer["experimentalModel"]["currentMoveInfo"]["addFreshListener"]
+>[0];
+
+type PlayingInfoListener = Parameters<
+  TwistyPlayer["experimentalModel"]["playingInfo"]["addFreshListener"]
+>[0];
+
+type DetailedTimelineInfoListener = Parameters<
+  TwistyPlayer["experimentalModel"]["detailedTimelineInfo"]["addFreshListener"]
 >[0];
 
 export interface CubeViewerProps {
@@ -53,6 +73,23 @@ export function CubeViewer({
 }: CubeViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [playerReady, setPlayerReady] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [timestampMs, setTimestampMs] = useState(0);
+  const [durationMs, setDurationMs] = useState(0);
+  const [totalMoves, setTotalMoves] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState<number | null>(null);
+  const [internalSeek, setInternalSeek] = useState(seekRequest ?? null);
+
+  useEffect(() => {
+    if (seekRequest) {
+      setInternalSeek(seekRequest);
+    }
+  }, [seekRequest]);
+
+  const seekTo = (index: number) => {
+    setInternalSeek({ index, nonce: Date.now() });
+  };
   const playerRef = useRef<TwistyPlayer | null>(null);
   const currentMoveRef = useRef<string | null>(null);
   const onCurrentMoveRef = useRef(onCurrentMove);
@@ -83,6 +120,8 @@ export function CubeViewer({
     let cancelled = false;
     let player: TwistyPlayer | undefined;
     let listener: CurrentMoveInfoListener | undefined;
+    let playingListener: PlayingInfoListener | undefined;
+    let timelineListener: DetailedTimelineInfoListener | undefined;
 
     if (
       visualization !== "2D" &&
@@ -103,7 +142,7 @@ export function CubeViewer({
         const config: TwistyPlayerConfig = {
           puzzle,
           alg,
-          controlPanel: showControls ? "bottom-row" : "none",
+          controlPanel: "none",
           background: "none",
           // Ghost facelets clutter the view; use backView for the back face.
           hintFacelets: "none",
@@ -149,11 +188,24 @@ export function CubeViewer({
             const key = `${moveIndex}:${moveText}`;
             if (key !== currentMoveRef.current) {
               currentMoveRef.current = key;
+              setCurrentIndex(moveIndex);
               onCurrentMoveRef.current?.(moveText, moveIndex);
             }
           });
         };
         player.experimentalModel.currentMoveInfo.addFreshListener(listener);
+
+        playingListener = (info) => setIsPlaying(info.playing);
+        player.experimentalModel.playingInfo.addFreshListener(playingListener);
+
+        timelineListener = (info) => {
+          setTimestampMs(Number(info.timestamp));
+          setDurationMs(Number(info.timeRange.end));
+        };
+        player.experimentalModel.detailedTimelineInfo.addFreshListener(timelineListener);
+
+        void indexerPromise.then((indexer) => setTotalMoves(Number(indexer.numAnimatedLeaves())));
+        setPlayerReady(true);
       })
       .catch((error: unknown) => {
         console.error("[CubeViewer] failed to load cubing/twisty", error);
@@ -166,6 +218,12 @@ export function CubeViewer({
       cancelled = true;
       if (player && listener) {
         player.experimentalModel.currentMoveInfo.removeFreshListener(listener);
+      }
+      if (player && playingListener) {
+        player.experimentalModel.playingInfo.removeFreshListener(playingListener);
+      }
+      if (player && timelineListener) {
+        player.experimentalModel.detailedTimelineInfo.removeFreshListener(timelineListener);
       }
       playerRef.current = null;
       host.replaceChildren();
@@ -188,7 +246,7 @@ export function CubeViewer({
 
   useEffect(() => {
     const player = playerRef.current;
-    if (!player || !seekRequest) {
+    if (!player || !internalSeek) {
       return;
     }
     let cancelled = false;
@@ -198,7 +256,7 @@ export function CubeViewer({
         return;
       }
       const timestamp = indexer.indexToMoveStartTimestamp(
-        seekRequest.index as ExperimentalLeafIndex,
+        internalSeek.index as ExperimentalLeafIndex,
       );
       player.experimentalModel.timestampRequest.set(timestamp);
       player.play();
@@ -206,11 +264,95 @@ export function CubeViewer({
     return () => {
       cancelled = true;
     };
-  }, [seekRequest]);
+  }, [internalSeek]);
+
+  const toggleFullscreen = () => {
+    const host = hostRef.current;
+    if (!host) {
+      return;
+    }
+    if (document.fullscreenElement) {
+      void document.exitFullscreen();
+    } else {
+      void host.requestFullscreen().catch(() => undefined);
+    }
+  };
 
   return (
     <>
       <div ref={hostRef} className={className} />
+      {showControls ? (
+        <div className="mt-2 flex items-center gap-1">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Restart"
+            disabled={!playerReady}
+            onClick={() => seekTo(0)}
+          >
+            <ArrowCounterClockwise />
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Previous move"
+            disabled={!playerReady || currentIndex === null || currentIndex <= 0}
+            onClick={() => seekTo(Math.max(0, (currentIndex ?? 0) - 1))}
+          >
+            <SkipBack />
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={isPlaying ? "Pause" : "Play"}
+            disabled={!playerReady}
+            onClick={() => playerRef.current?.togglePlay()}
+          >
+            {isPlaying ? <Pause /> : <Play />}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Next move"
+            disabled={!playerReady || currentIndex === null || currentIndex >= totalMoves - 1}
+            onClick={() => seekTo(Math.min(totalMoves - 1, (currentIndex ?? 0) + 1))}
+          >
+            <SkipForward />
+          </Button>
+          <Slider
+            className="mx-2 flex-1"
+            min={0}
+            max={durationMs || 1}
+            step={1}
+            value={[timestampMs]}
+            disabled={!playerReady}
+            aria-label="Playback position"
+            onValueChange={(value) =>
+              setTimestampMs(Array.isArray(value) ? (value[0] ?? 0) : value)
+            }
+            onValueCommitted={(value) =>
+              playerRef.current?.experimentalModel.timestampRequest.set(
+                (Array.isArray(value)
+                  ? (value[0] ?? 0)
+                  : value) as ExperimentalMillisecondTimestamp,
+              )
+            }
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Toggle fullscreen"
+            onClick={toggleFullscreen}
+          >
+            <CornersOut />
+          </Button>
+        </div>
+      ) : null}
       {loadError ? (
         <p role="alert" className="text-sm text-destructive">
           {loadError}
