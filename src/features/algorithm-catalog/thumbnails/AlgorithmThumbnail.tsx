@@ -1,0 +1,104 @@
+import { useEffect, useRef } from "react";
+
+import type { Algorithm } from "../types/algorithm";
+import type { KPuzzle } from "cubing/kpuzzle";
+import type { PuzzleId } from "@/types/puzzle-id";
+
+type StickeringMask = Awaited<
+  ReturnType<(typeof import("cubing/puzzles"))["cube3x3x3"]["stickeringMask"]>
+>;
+
+interface ThreeByThreeAssets {
+  kpuzzle: KPuzzle;
+  llSVG: string;
+  stickeringMask: (stickering: string) => Promise<StickeringMask>;
+  TwistyAnimatedSVG: typeof import("cubing/twisty").ExperimentalSVGAnimator;
+}
+
+let threeByThreeAssetsPromise: Promise<ThreeByThreeAssets> | null = null;
+
+function loadThreeByThreeAssets() {
+  threeByThreeAssetsPromise ??= (async () => {
+    const [{ cube3x3x3 }, { ExperimentalSVGAnimator }] = await Promise.all([
+      import("cubing/puzzles"),
+      import("cubing/twisty"),
+    ]);
+    const [kpuzzle, llSVG] = await Promise.all([cube3x3x3.kpuzzle(), cube3x3x3.llSVG()]);
+    return {
+      kpuzzle,
+      llSVG,
+      stickeringMask: (stickering) => cube3x3x3.stickeringMask(stickering as never),
+      TwistyAnimatedSVG: ExperimentalSVGAnimator,
+    };
+  })();
+  return threeByThreeAssetsPromise;
+}
+
+function ThreeByThreeThumbnail({ algorithm }: { algorithm: Algorithm }) {
+  const hostRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) {
+      return;
+    }
+    let cancelled = false;
+
+    void (async () => {
+      const { Alg } = await import("cubing/alg");
+      const { kpuzzle, llSVG, stickeringMask, TwistyAnimatedSVG } = await loadThreeByThreeAssets();
+      if (cancelled) {
+        return;
+      }
+      const setupAlg = new Alg(algorithm.alg).invert().toString();
+      const pattern = kpuzzle.defaultPattern().applyAlg(setupAlg);
+      const mask = algorithm.stickering ? await stickeringMask(algorithm.stickering) : undefined;
+      if (cancelled) {
+        return;
+      }
+      const animator = new TwistyAnimatedSVG(kpuzzle, llSVG, mask);
+      animator.drawPattern(pattern);
+      animator.svgElement.setAttribute("width", "100%");
+      animator.svgElement.setAttribute("height", "100%");
+      animator.svgElement.style.display = "block";
+      host.replaceChildren(animator.wrapperElement);
+    })();
+
+    return () => {
+      cancelled = true;
+      host.replaceChildren();
+    };
+  }, [algorithm.alg]);
+
+  return <div ref={hostRef} className="h-full w-full" aria-hidden="true" />;
+}
+
+const STRATEGIES: Record<
+  PuzzleId,
+  (({ algorithm }: { algorithm: Algorithm }) => React.ReactNode) | undefined
+> = {
+  "3x3x3": ThreeByThreeThumbnail,
+  "2x2x2": undefined,
+  "4x4x4": undefined,
+  "5x5x5": undefined,
+  "6x6x6": undefined,
+  "7x7x7": undefined,
+  megaminx: undefined,
+  pyraminx: undefined,
+  skewb: undefined,
+  clock: undefined,
+  square1: undefined,
+  fto: undefined,
+};
+
+export function AlgorithmThumbnail({ algorithm }: { algorithm: Algorithm }) {
+  const Strategy = STRATEGIES[algorithm.puzzleId];
+  if (!Strategy) {
+    return (
+      <div className="flex h-full w-full items-center justify-center font-mono text-2xl text-muted-foreground">
+        {algorithm.name}
+      </div>
+    );
+  }
+  return <Strategy algorithm={algorithm} />;
+}

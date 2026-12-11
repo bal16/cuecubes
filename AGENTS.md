@@ -171,6 +171,10 @@ the framework-mandated route files below.
   wrapper component: `src/components/cube/CubeViewer.tsx`. Nowhere else.
   The one exception is the stable `cubing/alg` parser (`Alg`), which data
   validation code and tests may import to parse/validate notation strings.
+  A second narrow exception is the catalog thumbnail renderer
+  (`features/algorithm-catalog/thumbnails/`), which may dynamically import
+  `cubing/puzzles` + `ExperimentalSVGAnimator` client-only to draw static
+  SVG thumbnails from patterns — never in list-page SSR.
 - `CubeViewer` exposes a small typed prop surface (`puzzle`, `alg`,
   `setupAlg`, `stickering`, `visualization`, `backView`, `speed`,
   `onCurrentMove`, …). `puzzle` accepts any cubing.js `PuzzleID`
