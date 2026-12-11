@@ -10,8 +10,8 @@ type StickeringMask = Awaited<
 
 interface PuzzleThumbnailAssets {
   kpuzzle: KPuzzle;
-  llSVG: string;
-  stickeringMask: (stickering: string) => Promise<StickeringMask>;
+  svg: string;
+  stickeringMask?: (stickering: string) => Promise<StickeringMask>;
   TwistyAnimatedSVG: typeof import("cubing/twisty").ExperimentalSVGAnimator;
 }
 
@@ -20,20 +20,24 @@ const assetsByPuzzle = new Map<PuzzleId, Promise<PuzzleThumbnailAssets>>();
 function loadPuzzleAssets(puzzleId: PuzzleId) {
   let promise = assetsByPuzzle.get(puzzleId);
   promise ??= (async () => {
-    const [{ cube2x2x2, cube3x3x3 }, { ExperimentalSVGAnimator }] = await Promise.all([
+    const [{ cube2x2x2, cube3x3x3, puzzles }, { ExperimentalSVGAnimator }] = await Promise.all([
       import("cubing/puzzles"),
       import("cubing/twisty"),
     ]);
-    const definition = puzzleId === "2x2x2" ? cube2x2x2 : cube3x3x3;
-    if (!definition.llSVG || !definition.stickeringMask) {
+    const definition =
+      puzzleId === "2x2x2" ? cube2x2x2 : puzzleId === "3x3x3" ? cube3x3x3 : puzzles[puzzleId];
+    if (!definition) {
       throw new Error(`Puzzle ${puzzleId} has no thumbnail assets`);
     }
     const stickeringMaskFn = definition.stickeringMask;
-    const [kpuzzle, llSVG] = await Promise.all([definition.kpuzzle(), definition.llSVG()]);
+    const [kpuzzle, llSVG] = await Promise.all([definition.kpuzzle(), definition.llSVG?.()]);
+    const svg = llSVG && llSVG.length > 100 ? llSVG : await definition.svg();
     return {
       kpuzzle,
-      llSVG,
-      stickeringMask: (stickering) => stickeringMaskFn(stickering as never),
+      svg,
+      stickeringMask: stickeringMaskFn
+        ? (stickering: string) => stickeringMaskFn(stickering as never)
+        : undefined,
       TwistyAnimatedSVG: ExperimentalSVGAnimator,
     };
   })();
@@ -53,7 +57,7 @@ function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
 
     void (async () => {
       const { Alg } = await import("cubing/alg");
-      const { kpuzzle, llSVG, stickeringMask, TwistyAnimatedSVG } = await loadPuzzleAssets(
+      const { kpuzzle, svg, stickeringMask, TwistyAnimatedSVG } = await loadPuzzleAssets(
         algorithm.puzzleId,
       );
       if (cancelled) {
@@ -61,11 +65,14 @@ function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
       }
       const setupAlg = new Alg(algorithm.alg).invert().toString();
       const pattern = kpuzzle.defaultPattern().applyAlg(setupAlg);
-      const mask = algorithm.stickering ? await stickeringMask(algorithm.stickering) : undefined;
+      const mask =
+        algorithm.stickering && stickeringMask
+          ? await stickeringMask(algorithm.stickering)
+          : undefined;
       if (cancelled) {
         return;
       }
-      const animator = new TwistyAnimatedSVG(kpuzzle, llSVG, mask);
+      const animator = new TwistyAnimatedSVG(kpuzzle, svg, mask);
       animator.drawPattern(pattern);
       animator.wrapperElement.style.width = "100%";
       animator.wrapperElement.style.height = "100%";
@@ -93,8 +100,8 @@ const STRATEGIES: Record<
   "5x5x5": undefined,
   "6x6x6": undefined,
   "7x7x7": undefined,
-  megaminx: undefined,
-  pyraminx: undefined,
+  megaminx: CubeThumbnail,
+  pyraminx: CubeThumbnail,
   skewb: undefined,
   clock: undefined,
   square1: undefined,
