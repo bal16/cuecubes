@@ -273,3 +273,32 @@
     }
   }
 }
+
+@layer components {
+  [data-slot="sidebar-content"][data-fade="top"] {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 24px);
+    mask-image: linear-gradient(to bottom, transparent 0, black 24px);
+  }
+
+  [data-slot="sidebar-content"][data-fade="bottom"] {
+    -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 24px), transparent 100%);
+    mask-image: linear-gradient(to bottom, black calc(100% - 24px), transparent 100%);
+  }
+
+  [data-slot="sidebar-content"][data-fade="both"] {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      black 24px,
+      black calc(100% - 24px),
+      transparent 100%
+    );
+  }
+}

@@ -60,6 +60,8 @@ export function AppShell({
   const setAutoplay = useSettingsStore((s) => s.setAutoplay);
   const theme = useSettingsStore((s) => s.theme);
   const setTheme = useSettingsStore((s) => s.setTheme);
+  const [contentFade, setContentFade] = useState<"none" | "top" | "bottom" | "both">("none");
+  const [sidebarContentEl, setSidebarContentEl] = useState<HTMLDivElement | null>(null);
   const activePuzzle = useSettingsStore((s) => s.activePuzzle);
   const setActivePuzzle = useSettingsStore((s) => s.setActivePuzzle);
 
@@ -71,6 +73,42 @@ export function AppShell({
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
+
+  useEffect(() => {
+    const element = sidebarContentEl;
+    if (!element) {
+      return;
+    }
+    function updateContentFade() {
+      if (!element) {
+        return;
+      }
+      const canScrollUp = element.scrollTop > 0;
+      const canScrollDown = element.scrollTop < element.scrollHeight - element.clientHeight - 1;
+      setContentFade(
+        canScrollUp && canScrollDown
+          ? "both"
+          : canScrollUp
+            ? "top"
+            : canScrollDown
+              ? "bottom"
+              : "none",
+      );
+    }
+    updateContentFade();
+    element.addEventListener("scroll", updateContentFade, { passive: true });
+    const resizeObserver = new ResizeObserver(updateContentFade);
+    resizeObserver.observe(element);
+    const mutationObserver = new MutationObserver(updateContentFade);
+    mutationObserver.observe(element, { childList: true, subtree: true });
+    window.addEventListener("resize", updateContentFade);
+    return () => {
+      element.removeEventListener("scroll", updateContentFade);
+      resizeObserver.disconnect();
+      mutationObserver.disconnect();
+      window.removeEventListener("resize", updateContentFade);
+    };
+  }, [sidebarContentEl]);
 
   useEffect(() => {
     const puzzleParam = new URLSearchParams(search).get("puzzle");
@@ -101,7 +139,7 @@ export function AppShell({
           </span>
           <PuzzleSwitcher />
         </SidebarHeader>
-        <SidebarContent>
+        <SidebarContent ref={setSidebarContentEl} data-fade={contentFade}>
           {showingLocal ? (
             <SidebarGroup>
               <SidebarMenu>
