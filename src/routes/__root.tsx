@@ -1,4 +1,9 @@
+import { useEffect } from "react";
+
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
+
+import interFontUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import spaceGroteskFontUrl from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/config/site";
 import { NotFoundScreen } from "@/features/home/screens/NotFoundScreen";
@@ -13,6 +18,26 @@ export const Route = createRootRoute({
       description: SITE_DESCRIPTION,
       path: "/",
     });
+    // Production only: in dev the CSS arrives via JS after window load, so a
+    // preload there is reported as unused (and local downloads are instant).
+    const fontPreloadLinks = import.meta.env.DEV
+      ? []
+      : ([
+          {
+            rel: "preload",
+            href: interFontUrl,
+            as: "font",
+            type: "font/woff2",
+            crossOrigin: "anonymous",
+          },
+          {
+            rel: "preload",
+            href: spaceGroteskFontUrl,
+            as: "font",
+            type: "font/woff2",
+            crossOrigin: "anonymous",
+          },
+        ] as const);
     return {
       meta: [
         { charSet: "utf-8" },
@@ -20,7 +45,13 @@ export const Route = createRootRoute({
         ...page.meta,
       ],
       // Routes own their canonical link via buildPageMetadata; root meta is the fallback set.
-      links: [{ rel: "stylesheet", href: appCss }],
+      links: [
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        // Preload the two fonts used above the fold (LCP headline/body) so the
+        // browser starts them alongside the stylesheet instead of after it.
+        ...fontPreloadLinks,
+        { rel: "stylesheet", href: appCss },
+      ],
     };
   },
   shellComponent: RootDocument,
@@ -28,6 +59,21 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  // SSR emits a relative canonical when VITE_SITE_URL is unset (the server
+  // has no origin); absolutize it once on mount, preserving the path.
+  useEffect(() => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const href = canonical?.getAttribute("href");
+    if (canonical && href && !href.startsWith("http")) {
+      canonical.setAttribute("href", new URL(href, window.location.origin).href);
+    }
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    const content = ogUrl?.getAttribute("content");
+    if (ogUrl && content && !content.startsWith("http")) {
+      ogUrl.setAttribute("content", new URL(content, window.location.origin).href);
+    }
+  }, []);
+
   return (
     <html lang="en" className="dark">
       <head>

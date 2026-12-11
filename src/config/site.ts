@@ -11,5 +11,10 @@ const siteUrl = import.meta.env.VITE_SITE_URL as string | undefined;
 export const SITE_URL = siteUrl?.replace(/\/$/, "") || undefined;
 
 export function absoluteUrl(path: string): string {
-  return SITE_URL ? `${SITE_URL}${path}` : path;
+  if (SITE_URL) {
+    return `${SITE_URL}${path}`;
+  }
+  // Without the env var (local preview), fall back to the served origin so
+  // canonical/og:url stay absolute; on the server there is no origin yet.
+  return typeof window !== "undefined" ? `${window.location.origin}${path}` : path;
 }
