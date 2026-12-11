@@ -17,12 +17,13 @@ export function NotFoundScreen() {
           {t(language, "home.notFoundDescription")}
         </p>
         <div className="mt-2 flex flex-wrap justify-center gap-2">
-          <Button type="button" className="min-h-11" render={<Link to="/" />}>
+          <Button type="button" nativeButton={false} className="min-h-11" render={<Link to="/" />}>
             <HouseIcon />
             {t(language, "home.notFoundHome")}
           </Button>
           <Button
             type="button"
+            nativeButton={false}
             variant="outline"
             className="min-h-11"
             render={<Link to="/timer" />}
