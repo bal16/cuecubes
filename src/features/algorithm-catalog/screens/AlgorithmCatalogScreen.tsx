@@ -28,6 +28,7 @@ const CATEGORY_TABS_BY_PUZZLE: Partial<
     { label: "F2L", value: "F2L" },
     { label: "OLL", value: "OLL" },
     { label: "PLL", value: "PLL" },
+    { label: "Patterns", value: "PATTERNS" },
   ],
   "2x2x2": [{ label: "All" }, { label: "OLL", value: "OLL" }, { label: "PBL", value: "PBL" }],
   pyraminx: [{ label: "All" }, { label: "LL", value: "LL" }],

@@ -235,7 +235,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
             <CubeViewer
               puzzle={algorithm.puzzleId}
               alg={displayedAlg}
-              setupAnchor="end"
+              setupAnchor={algorithm.category === "PATTERNS" ? "start" : "end"}
               stickering={
                 (customAlg ? undefined : algorithm.stickering) as CubeStickering | undefined
               }

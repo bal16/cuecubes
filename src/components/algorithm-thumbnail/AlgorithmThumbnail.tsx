@@ -63,7 +63,10 @@ function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
       if (cancelled) {
         return;
       }
-      const setupAlg = new Alg(algorithm.alg).invert().toString();
+      const setupAlg =
+        algorithm.category === "PATTERNS"
+          ? algorithm.alg
+          : new Alg(algorithm.alg).invert().toString();
       let pattern;
       try {
         pattern = kpuzzle.defaultPattern().applyAlg(setupAlg);
