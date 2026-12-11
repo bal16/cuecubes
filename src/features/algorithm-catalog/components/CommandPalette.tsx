@@ -24,7 +24,7 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { t } from "@/i18n/messages";
+import { formatMessage, t } from "@/i18n/messages";
 import { useFavoritesStore } from "@/stores/favorites-store";
 import { useSettingsStore } from "@/stores/settings-store";
 import { CONTENT_PUZZLE_IDS, type ContentPuzzleId } from "@/types/puzzle-id";
@@ -150,14 +150,14 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const pages = [
     {
       id: "home",
-      title: "Home",
+      title: t(language, "shell.home"),
       icon: HouseIcon,
       keywords: "home",
       run: () => void navigate({ to: "/" }),
     },
     {
       id: "algorithms",
-      title: "Algorithms",
+      title: t(language, "catalog.title"),
       icon: SquaresFourIcon,
       keywords: "algorithms catalog oll pll",
       run: () =>
@@ -165,21 +165,21 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     },
     {
       id: "notation",
-      title: "Notation",
+      title: t(language, "notation.title"),
       icon: TextAaIcon,
       keywords: "notation reference moves",
       run: () => void navigate({ to: "/notation", search: { puzzle: activePuzzle } }),
     },
     {
       id: "timer",
-      title: "Timer",
+      title: t(language, "timer.title"),
       icon: TimerIcon,
       keywords: "timer scramble practice",
       run: () => void navigate({ to: "/timer" }),
     },
     {
       id: "favorites",
-      title: "Favorites",
+      title: t(language, "favorites.title"),
       icon: HeartIcon,
       keywords: "favorites starred mastered",
       run: () => void navigate({ to: "/favorites" }),
@@ -247,7 +247,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const settingsItems: SettingsItem[] = [
     ...CONTENT_PUZZLE_IDS.map((puzzleId) => ({
       id: `puzzle-${puzzleId}`,
-      title: `Puzzle: ${puzzleId}`,
+      title: formatMessage(t(language, "shell.puzzleLabel"), { puzzle: puzzleId }),
       icon: CubeIcon,
       keywords: `puzzle switch switcher ${puzzleId}`,
       checked: puzzleId === activePuzzle,
@@ -256,7 +256,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     })),
     {
       id: "theme-dark",
-      title: "Dark mode",
+      title: t(language, "shell.darkMode"),
       icon: MoonIcon,
       keywords: "theme dark mode gelap",
       checked: theme === "dark",
@@ -265,7 +265,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     },
     {
       id: "theme-light",
-      title: "Light mode",
+      title: t(language, "shell.lightMode"),
       icon: SunIcon,
       keywords: "theme light mode terang",
       checked: theme === "light",
@@ -274,7 +274,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     },
     {
       id: "autoplay",
-      title: "Autoplay",
+      title: t(language, "shell.autoplay"),
       icon: PlayIcon,
       keywords: "autoplay animation playback",
       checked: autoplay,
@@ -363,7 +363,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     <CommandDialog
       open={open}
       onOpenChange={handleOpenChange}
-      title="Command Palette"
+      title={t(language, "search.paletteTitle")}
       description={t(language, "search.paletteDescription")}
       className="hatch-behind sm:max-w-xl"
       showCloseButton={false}
@@ -413,7 +413,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 </CommandGroup>
               ))}
               {visiblePages.length > 0 ? (
-                <CommandGroup heading="Pages">
+                <CommandGroup heading={t(language, "search.groupPages")}>
                   {visiblePages.map((page) => {
                     const Icon = page.icon;
                     return (
@@ -430,7 +430,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 </CommandGroup>
               ) : null}
               {visibleSettings.length > 0 ? (
-                <CommandGroup heading="Site settings">
+                <CommandGroup heading={t(language, "search.groupSettings")}>
                   {visibleSettings.map(renderSettingsItem)}
                 </CommandGroup>
               ) : null}
@@ -438,11 +438,11 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           ) : (
             <>
               {favoriteItems.length > 0 ? (
-                <CommandGroup heading="Favorites">
+                <CommandGroup heading={t(language, "favorites.title")}>
                   {favoriteItems.map(renderAlgorithmItem)}
                 </CommandGroup>
               ) : null}
-              <CommandGroup heading="Pages">
+              <CommandGroup heading={t(language, "search.groupPages")}>
                 {pages.map((page) => {
                   const Icon = page.icon;
                   return (
@@ -457,7 +457,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   );
                 })}
               </CommandGroup>
-              <CommandGroup heading="Site settings">
+              <CommandGroup heading={t(language, "search.groupSettings")}>
                 {visibleSettings.map(renderSettingsItem)}
               </CommandGroup>
             </>
