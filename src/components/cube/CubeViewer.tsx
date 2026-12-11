@@ -163,10 +163,12 @@ export function CubeViewer({
   useEffect(() => {
     const player = playerRef.current;
     if (player) {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const effectiveAutoplay = autoplay && !prefersReducedMotion;
       player.experimentalModel.playingInfo.set({
         direction: 1,
-        playing: autoplay,
-        loop: autoplay,
+        playing: effectiveAutoplay,
+        loop: effectiveAutoplay,
       });
     }
   }, [autoplay]);
@@ -222,7 +224,8 @@ export function CubeViewer({
         player.style.height = "100%";
         host.replaceChildren(player);
 
-        const initialAutoplay = useSettingsStore.getState().autoplay;
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const initialAutoplay = useSettingsStore.getState().autoplay && !prefersReducedMotion;
         player.experimentalModel.playingInfo.set({
           direction: 1,
           playing: initialAutoplay,
