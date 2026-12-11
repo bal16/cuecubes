@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { Algorithm } from "@/features/algorithm-catalog/types/algorithm";
 import type { KPuzzle } from "cubing/kpuzzle";
@@ -47,8 +47,40 @@ function loadPuzzleAssets(puzzleId: PuzzleId) {
 
 function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+
+  // Generate the SVG only when the card approaches the viewport (with margin
+  // so it is ready by the time it scrolls in); above-the-fold cards trigger
+  // immediately, and this also defers downloading the cubing puzzle chunks.
+  useEffect(() => {
+    if (isNearViewport) {
+      return;
+    }
+    if (typeof IntersectionObserver === "undefined") {
+      setIsNearViewport(true);
+      return;
+    }
+    const host = hostRef.current;
+    if (!host) {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [isNearViewport]);
 
   useEffect(() => {
+    if (!isNearViewport) {
+      return;
+    }
     const host = hostRef.current;
     if (!host) {
       return;
@@ -104,7 +136,7 @@ function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
       cancelled = true;
       host.replaceChildren();
     };
-  }, [algorithm.alg, algorithm.puzzleId, algorithm.stickering]);
+  }, [algorithm.alg, algorithm.puzzleId, algorithm.stickering, isNearViewport]);
 
   return <div ref={hostRef} className="h-full w-full" aria-hidden="true" />;
 }
