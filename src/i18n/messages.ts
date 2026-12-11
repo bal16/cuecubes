@@ -1,4 +1,4 @@
-export const SUPPORTED_LANGUAGES = ["en", "id"] as const;
+export const SUPPORTED_LANGUAGES = ["en", "id", "jv"] as const;
 
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
@@ -108,7 +108,59 @@ const id: Record<MessageKey, string> = {
   "timer.ariaStop": "Hentikan timer",
 };
 
-export const messages: Record<Language, Record<MessageKey, string>> = { en, id };
+const jv: Record<MessageKey, string> = {
+  "home.heroDescription":
+    "Delengen saben gerakan saka endi wae, sinau notasi siji-siji, lan latihanen kasus-kasuse nganti apal.",
+  "home.notationDescription":
+    "Saben lambang puteran kanggo puzzle-mu saiki, saka gerakan wajah nganti rotasi.",
+  "home.pllDescription": "Ngatur ulang lapisan terakhir. Awalana saka kasus sing paling umum.",
+  "home.ollDescription":
+    "Ngatur orientasi lapisan terakhir. Limang puluh pitu kasus, siji pola saben wektu.",
+  "home.f2lDescription":
+    "Pasangna corner karo edge-ne banjur lebokna loro-lorone bebarengan — rong lapisan pisanan sajrone siji gerakan.",
+  "home.twoByTwoDescription":
+    "Metode Ortega: 7 OLL lan 8 PBL dibangun saka kasus 3x3 sing wis kokkenal.",
+  "home.pyraminxDescription":
+    "Rampungna lapisan dasar siji-siji, banjur rampungna lapisan terakhir nganggo lima algoritma.",
+  "home.megaminxDescription":
+    "Metode last-face bertahap: 32 algoritma kanggo edge, corner, lan permutasi.",
+  "home.fourByFourDescription":
+    "Metode reduksi: center lan edge pasangan dikecilake dadi 3x3 — plus parity.",
+  "home.favoritesEmpty": "Bintangna algoritma supaya kesemat ing kene",
+  "home.favoritesCountOne": "{count} algoritma favorit",
+  "home.favoritesCountMany": "{count} algoritma favorit",
+  "catalog.subtitle": "{count} algoritma kanggo {puzzle}.",
+  "catalog.searchPlaceholder": "Goleki jeneng utawa alias",
+  "catalog.searchLabel": "Goleki algoritma",
+  "catalog.empty": "Ora ana algoritma sing cocog karo panelusuranmu.",
+  "favorites.countOne": "{count} favorit",
+  "favorites.countMany": "{count} favorit",
+  "favorites.loading": "Lagi mbukak favorit…",
+  "favorites.empty": "Durung ana favorit. Bintangna algoritma ing katalog supaya kesemat ing kene.",
+  "notation.subtitle": "Token gerakan lan apa sing diputer ing {puzzle}.",
+  "notation.modifierQuarter": "Seprapat puteran searah karo arah maca gerakan.",
+  "notation.modifierPrime": "Seprapat puteran arah kosok baline, nglawan arah puteran jam.",
+  "notation.modifierDouble": "Rong seprapat puteran, separo puteran lapisane.",
+  "detail.clickTokenHint": "Klik tokene kanggo mlumpat menyang gerakan iku.",
+  "detail.customAlgHint": "Algoritma khusus saka playground ing ngisor.",
+  "detail.playgroundDescription": "Coba notasi apa wae; iku bakal ngganti algoritma ing viewer.",
+  "timer.hintReady": "Tahana space utawa penceten lan tahana timere, banjur culna kanggo miwiti.",
+  "timer.hintArming": "Tetepa ditahan…",
+  "timer.hintArmed": "Wis siap — uculna kanggo miwiti!",
+  "timer.hintRunning": "Mlaku. Pencet space utawa ndemok kanggo mungkasi.",
+  "timer.recordedTime": "Kacathet {time} detik.",
+  "timer.hintHoldNext": "Tahana kanggo miwiti scramble sabanjure.",
+  "timer.hintGeneratingNext": "Nggawe scramble sabanjure…",
+  "timer.generatingScramble": "Nggawe scramble…",
+  "timer.loadingCube": "Lagi mbukak kubus…",
+  "timer.emptyHistory": "Durung ana solve kanggo {puzzle}. Pencet space kanggo miwiti timere.",
+  "timer.deleteSolveLabel": "Busak solve {time}",
+  "timer.ariaHoldToStart": "Tahana kanggo miwiti timer",
+  "timer.ariaReleaseToStart": "Uculna kanggo miwiti timer",
+  "timer.ariaStop": "Mungkasi timer",
+};
+
+export const messages: Record<Language, Record<MessageKey, string>> = { en, id, jv };
 
 export function t(language: Language, key: MessageKey): string {
   return messages[language][key];

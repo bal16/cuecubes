@@ -35,7 +35,7 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: "cuecubes:settings:v1",
-      version: 4,
+      version: 5,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
       migrate: (persistedState) => {
