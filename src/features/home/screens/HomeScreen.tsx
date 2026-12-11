@@ -7,6 +7,7 @@ import {
   SquaresFourIcon,
   StackIcon,
   TextAaIcon,
+  TimerIcon,
   TriangleIcon,
 } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
@@ -197,6 +198,20 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
             </Button>
           </div>
         </Card>
+      </section>
+
+      <section aria-label="Timer" className="flex flex-col gap-3">
+        <h2 className={SECTION_HEADING_CLASS_NAME}>Timer</h2>
+        <Link
+          to="/timer"
+          className="hatch-behind-hover relative block focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <Card className="flex min-h-11 flex-row items-center gap-3 px-4 transition-colors hover:bg-accent">
+            <TimerIcon />
+            <span className="font-medium">{t(language, "home.timerOpen")}</span>
+            <ArrowRightIcon className="ml-auto" />
+          </Card>
+        </Link>
       </section>
 
       <section aria-label="Your favorites" className="flex flex-col gap-3">
