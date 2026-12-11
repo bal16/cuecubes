@@ -191,6 +191,7 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
             ) : null}
             <p className="font-mono text-sm">{algorithmOfDay.alg}</p>
             <Button
+              nativeButton={false}
               className="mt-2"
               render={<Link to="/algorithms/$id" params={{ id: algorithmOfDay.slug }} />}
             >

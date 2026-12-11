@@ -45,6 +45,7 @@ export function FavoritesScreen({ algorithms }: FavoritesScreenProps) {
         <div className="flex flex-col items-start gap-3">
           <p className="text-muted-foreground">{t(language, "favorites.empty")}</p>
           <Button
+            nativeButton={false}
             variant="outline"
             render={<Link to="/algorithms" search={{ puzzle: "3x3x3", category: undefined }} />}
           >

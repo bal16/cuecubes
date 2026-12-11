@@ -68,6 +68,7 @@ export function AboutScreen() {
         </p>
         <div className="flex flex-wrap gap-2">
           <Button
+            nativeButton={false}
             render={
               <a
                 href={REPO_URL}
@@ -80,6 +81,7 @@ export function AboutScreen() {
             {t(language, "about.contributeRepo")}
           </Button>
           <Button
+            nativeButton={false}
             variant="outline"
             render={
               <a
