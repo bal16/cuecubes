@@ -271,6 +271,7 @@ export async function renderShareCard(
     scrambleLabelY = cardY + cardH * 0.62;
   }
   ctx.font = `700 ${Math.round(24 * u)}px ${MONO_FONT}`;
+  ctx.fillStyle = tokens.foreground;
   ctx.globalAlpha = 0.72;
   ctx.fillText("SCRAMBLE", scrambleX, scrambleLabelY);
   ctx.globalAlpha = 1;
