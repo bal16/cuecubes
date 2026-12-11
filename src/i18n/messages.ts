@@ -24,6 +24,10 @@ const en = {
   "home.fourByFourDescription":
     "Reduction method: centers and paired edges shrink it to a 3x3 — plus parity.",
   "home.favoritesEmpty": "Star algorithms to pin them here",
+  "home.notFoundTitle": "Page not found",
+  "home.notFoundDescription": "The page you are looking for does not exist or was moved.",
+  "home.notFoundHome": "Back to home",
+  "home.notFoundTimer": "Open the timer",
   "home.favoritesCountOne": "{count} favorited algorithm",
   "home.favoritesCountMany": "{count} favorited algorithms",
   "catalog.subtitle": "{count} algorithms for {puzzle}.",
@@ -107,6 +111,10 @@ const id: Record<MessageKey, string> = {
   "home.fourByFourDescription":
     "Metode reduksi: center dan edge berpasangan diperkecil menjadi 3x3 — plus parity.",
   "home.favoritesEmpty": "Bintangi algoritma untuk menyematkannya di sini",
+  "home.notFoundTitle": "Halaman tidak ditemukan",
+  "home.notFoundDescription": "Halaman yang kamu cari tidak ada atau sudah dipindahkan.",
+  "home.notFoundHome": "Kembali ke beranda",
+  "home.notFoundTimer": "Buka timer",
   "home.favoritesCountOne": "{count} algoritma favorit",
   "home.favoritesCountMany": "{count} algoritma favorit",
   "catalog.subtitle": "{count} algoritma untuk {puzzle}.",
@@ -182,6 +190,10 @@ const jv: Record<MessageKey, string> = {
   "home.fourByFourDescription":
     "Metode reduksi: center lan edge pasangan dikecilake dadi 3x3 — plus parity.",
   "home.favoritesEmpty": "Bintangna algoritma supaya kesemat ing kene",
+  "home.notFoundTitle": "Kaca ora ditemokna",
+  "home.notFoundDescription": "Kaca sing kokgoleki ora ana utawa wis dipindah.",
+  "home.notFoundHome": "Bali menyang beranda",
+  "home.notFoundTimer": "Bukak timer",
   "home.favoritesCountOne": "{count} algoritma favorit",
   "home.favoritesCountMany": "{count} algoritma favorit",
   "catalog.subtitle": "{count} algoritma kanggo {puzzle}.",

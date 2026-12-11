@@ -1,5 +1,7 @@
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 
+import { NotFoundScreen } from "@/features/home/screens/NotFoundScreen";
+
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -24,6 +26,7 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFoundScreen,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
