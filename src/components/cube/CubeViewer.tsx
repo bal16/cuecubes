@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useSettingsStore } from "@/stores/settings-store";
 import type {
@@ -51,6 +51,7 @@ export function CubeViewer({
   className,
 }: CubeViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const playerRef = useRef<TwistyPlayer | null>(null);
   const currentMoveRef = useRef<string | null>(null);
   const onCurrentMoveRef = useRef(onCurrentMove);
@@ -82,64 +83,77 @@ export function CubeViewer({
     let player: TwistyPlayer | undefined;
     let listener: CurrentMoveInfoListener | undefined;
 
-    void import("cubing/twisty").then(({ TwistyPlayer: TwistyPlayerCtor }) => {
-      if (cancelled) {
-        return;
-      }
-      const config: TwistyPlayerConfig = {
-        puzzle,
-        alg,
-        controlPanel: showControls ? "bottom-row" : "none",
-        background: "none",
-        // Ghost facelets clutter the view; use backView for the back face.
-        hintFacelets: "none",
-      };
-      if (setupAlg !== undefined) config.experimentalSetupAlg = setupAlg;
-      if (setupAnchor !== undefined) {
-        config.experimentalSetupAnchor = setupAnchor;
-      }
-      if (stickering !== undefined) {
-        config.experimentalStickering = stickering;
-      }
-      if (visualization !== undefined) config.visualization = visualization;
-      if (backView !== undefined) config.backView = backView;
-      if (speed !== undefined) config.tempoScale = speed;
+    if (!document.createElement("canvas").getContext("webgl2")) {
+      console.error("[CubeViewer] WebGL2 unavailable in this browser");
+      setLoadError("3D cube requires WebGL2, which this browser could not provide.");
+      return;
+    }
 
-      player = new TwistyPlayerCtor(config);
-      playerRef.current = player;
-      host.replaceChildren(player);
-      const autoplay = useSettingsStore.getState().autoplay;
-      player.experimentalModel.playingInfo.set({
-        direction: 1,
-        playing: autoplay,
-        loop: autoplay,
-      });
+    void import("cubing/twisty")
+      .then(({ TwistyPlayer: TwistyPlayerCtor }) => {
+        if (cancelled) {
+          return;
+        }
+        const config: TwistyPlayerConfig = {
+          puzzle,
+          alg,
+          controlPanel: showControls ? "bottom-row" : "none",
+          background: "none",
+          // Ghost facelets clutter the view; use backView for the back face.
+          hintFacelets: "none",
+        };
+        if (setupAlg !== undefined) config.experimentalSetupAlg = setupAlg;
+        if (setupAnchor !== undefined) {
+          config.experimentalSetupAnchor = setupAnchor;
+        }
+        if (stickering !== undefined) {
+          config.experimentalStickering = stickering;
+        }
+        if (visualization !== undefined) config.visualization = visualization;
+        if (backView !== undefined) config.backView = backView;
+        if (speed !== undefined) config.tempoScale = speed;
 
-      const indexerPromise = player.experimentalModel.indexer.get();
-      listener = (info) => {
-        const current = info.currentMoves[0] ?? info.movesStarting[0] ?? info.movesFinishing[0];
-        const moveText = current ? current.move.toString() : null;
-        // patternIndex lags the executing move; the indexer's timestamp
-        // lookup gives the exact leaf index for this move's start.
-        void indexerPromise.then((indexer) => {
-          // Midpoint lookup: exact start timestamps resolve to previous move.
-          const moveIndex = current
-            ? Number(
-                indexer.timestampToIndex(
-                  ((current.startTimestamp + current.endTimestamp) /
-                    2) as typeof current.startTimestamp,
-                ),
-              )
-            : null;
-          const key = `${moveIndex}:${moveText}`;
-          if (key !== currentMoveRef.current) {
-            currentMoveRef.current = key;
-            onCurrentMoveRef.current?.(moveText, moveIndex);
-          }
+        player = new TwistyPlayerCtor(config);
+        playerRef.current = player;
+        host.replaceChildren(player);
+        const autoplay = useSettingsStore.getState().autoplay;
+        player.experimentalModel.playingInfo.set({
+          direction: 1,
+          playing: autoplay,
+          loop: autoplay,
         });
-      };
-      player.experimentalModel.currentMoveInfo.addFreshListener(listener);
-    });
+
+        const indexerPromise = player.experimentalModel.indexer.get();
+        listener = (info) => {
+          const current = info.currentMoves[0] ?? info.movesStarting[0] ?? info.movesFinishing[0];
+          const moveText = current ? current.move.toString() : null;
+          // patternIndex lags the executing move; the indexer's timestamp
+          // lookup gives the exact leaf index for this move's start.
+          void indexerPromise.then((indexer) => {
+            // Midpoint lookup: exact start timestamps resolve to previous move.
+            const moveIndex = current
+              ? Number(
+                  indexer.timestampToIndex(
+                    ((current.startTimestamp + current.endTimestamp) /
+                      2) as typeof current.startTimestamp,
+                  ),
+                )
+              : null;
+            const key = `${moveIndex}:${moveText}`;
+            if (key !== currentMoveRef.current) {
+              currentMoveRef.current = key;
+              onCurrentMoveRef.current?.(moveText, moveIndex);
+            }
+          });
+        };
+        player.experimentalModel.currentMoveInfo.addFreshListener(listener);
+      })
+      .catch((error: unknown) => {
+        console.error("[CubeViewer] failed to load cubing/twisty", error);
+        if (!cancelled) {
+          setLoadError("3D cube failed to load in this browser.");
+        }
+      });
 
     return () => {
       cancelled = true;
@@ -190,6 +204,13 @@ export function CubeViewer({
   // Plain join, not cn(): tailwind-merge drops these as w-/h- conflicts.
   const hostClassName = "[&>twisty-player]:block [&>twisty-player]:h-full [&>twisty-player]:w-full";
   return (
-    <div ref={hostRef} className={className ? `${hostClassName} ${className}` : hostClassName} />
+    <>
+      <div ref={hostRef} className={className ? `${hostClassName} ${className}` : hostClassName} />
+      {loadError ? (
+        <p role="alert" className="text-sm text-destructive">
+          {loadError}
+        </p>
+      ) : null}
+    </>
   );
 }
