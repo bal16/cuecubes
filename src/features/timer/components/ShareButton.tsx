@@ -1,6 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
-import { CaretDownIcon, LinkIcon, ShareIcon, TextAaIcon } from "@phosphor-icons/react";
+import { CaretDownIcon, LinkIcon, ShareIcon, SpinnerIcon, TextAaIcon } from "@phosphor-icons/react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -8,8 +8,12 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { toast } from "@/components/ui/toast";
 import { formatMessage, t, type MessageKey } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 
@@ -49,57 +53,96 @@ export interface ShareButtonProps {
 
 export function ShareButton({ entry, stats, variant = "button" }: ShareButtonProps) {
   const language = useSettingsStore((s) => s.language);
-  const [feedbackKey, setFeedbackKey] = useState<MessageKey | null>(null);
-  const feedbackTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (feedbackTimerRef.current !== null) {
-        window.clearTimeout(feedbackTimerRef.current);
-      }
-    };
-  }, []);
-
-  const showFeedback = (key: MessageKey) => {
-    setFeedbackKey(key);
-    if (feedbackTimerRef.current !== null) {
-      window.clearTimeout(feedbackTimerRef.current);
-    }
-    feedbackTimerRef.current = window.setTimeout(() => setFeedbackKey(null), 2000);
-  };
+  const [isBusy, setIsBusy] = useState(false);
 
   const handleShare = async (aspect: ShareAspect, options: ShareCardOptions) => {
-    const outcome = await shareResult(entry, aspect, stats, language, options);
-    if (outcome === "failed") {
-      showFeedback("timer.shareFailed");
+    if (isBusy) {
+      return;
+    }
+    setIsBusy(true);
+    const toastId = toast.add({
+      type: "loading",
+      title: t(language, "timer.sharePreparing"),
+      timeout: 0,
+    });
+    try {
+      const outcome = await shareResult(entry, aspect, stats, language, options);
+      if (outcome === "cancelled") {
+        toast.close(toastId);
+      } else if (outcome === "failed") {
+        toast.update(toastId, {
+          type: "error",
+          title: t(language, "timer.shareFailed"),
+          timeout: 4000,
+        });
+      } else {
+        toast.update(toastId, {
+          type: "success",
+          title: t(
+            language,
+            outcome === "downloaded" ? "timer.shareDownloaded" : "timer.shareSuccess",
+          ),
+          timeout: 3000,
+        });
+      }
+    } finally {
+      setIsBusy(false);
     }
   };
 
   const handleCopyLink = async () => {
-    showFeedback((await copyShareLink(entry)) ? "timer.linkCopied" : "timer.shareFailed");
+    if (isBusy) {
+      return;
+    }
+    setIsBusy(true);
+    try {
+      const copied = await copyShareLink(entry);
+      toast.add(
+        copied
+          ? { type: "success", title: t(language, "timer.linkCopied") }
+          : { type: "error", title: t(language, "timer.shareFailed") },
+      );
+    } finally {
+      setIsBusy(false);
+    }
   };
 
   const handleCopyText = async () => {
-    showFeedback(
-      (await copyShareText(entry, stats, language)) ? "timer.textCopied" : "timer.shareFailed",
-    );
+    if (isBusy) {
+      return;
+    }
+    setIsBusy(true);
+    try {
+      const copied = await copyShareText(entry, stats, language);
+      toast.add(
+        copied
+          ? { type: "success", title: t(language, "timer.textCopied") }
+          : { type: "error", title: t(language, "timer.shareFailed") },
+      );
+    } finally {
+      setIsBusy(false);
+    }
   };
 
   const menuItems = (
     <>
-      {SHARE_VARIANTS.map((variant, variantIndex) => (
-        <Fragment key={variant.labelKey}>
-          {SHARE_ASPECT_ITEMS.map((item) => (
-            <DropdownMenuItem
-              key={`${variant.labelKey}-${item.aspect}`}
-              onClick={() => void handleShare(item.aspect, variant.options)}
-            >
-              <ShareIcon />
-              {`${t(language, item.labelKey)} · ${t(language, variant.labelKey)}`}
-            </DropdownMenuItem>
-          ))}
-          {variantIndex < SHARE_VARIANTS.length - 1 ? <DropdownMenuSeparator /> : null}
-        </Fragment>
+      {SHARE_VARIANTS.map((shareVariant) => (
+        <DropdownMenuSub key={shareVariant.labelKey}>
+          <DropdownMenuSubTrigger>
+            <ShareIcon />
+            {t(language, shareVariant.labelKey)}
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            {SHARE_ASPECT_ITEMS.map((item) => (
+              <DropdownMenuItem
+                key={item.aspect}
+                onClick={() => void handleShare(item.aspect, shareVariant.options)}
+              >
+                {t(language, item.labelKey)}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
       ))}
       <DropdownMenuSeparator />
       <DropdownMenuItem onClick={() => void handleCopyLink()}>
@@ -113,10 +156,10 @@ export function ShareButton({ entry, stats, variant = "button" }: ShareButtonPro
     </>
   );
 
-  const feedbackText = feedbackKey ? t(language, feedbackKey) : null;
   const shareLabel = formatMessage(t(language, "timer.shareResult"), {
     time: formatTime(entry.timeMs),
   });
+  const busyIcon = isBusy ? <SpinnerIcon className="animate-spin" /> : <ShareIcon />;
 
   if (variant === "icon") {
     return (
@@ -128,11 +171,12 @@ export function ShareButton({ entry, stats, variant = "button" }: ShareButtonPro
               variant="ghost"
               size="icon-sm"
               className="min-h-11 min-w-11"
-              aria-label={feedbackText ?? shareLabel}
+              aria-label={shareLabel}
+              disabled={isBusy}
             />
           }
         >
-          <ShareIcon />
+          {busyIcon}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">{menuItems}</DropdownMenuContent>
       </DropdownMenu>
@@ -140,36 +184,33 @@ export function ShareButton({ entry, stats, variant = "button" }: ShareButtonPro
   }
 
   return (
-    <span className="inline-flex items-center gap-2">
-      <DropdownMenu>
-        <span className="inline-flex">
-          <Button
-            type="button"
-            className="min-h-11 rounded-r-none border-r-0"
-            aria-label={shareLabel}
-            onClick={() => void handleShare("square", DEFAULT_SHARE_CARD_OPTIONS)}
-          >
-            <ShareIcon />
-            {feedbackText ?? t(language, "timer.shareLabel")}
-          </Button>
-          <DropdownMenuTrigger
-            render={
-              <Button
-                type="button"
-                variant="default"
-                className="min-h-11 rounded-l-none px-2"
-                aria-label={t(language, "timer.shareLabel")}
-              />
-            }
-          >
-            <CaretDownIcon />
-          </DropdownMenuTrigger>
-        </span>
-        <DropdownMenuContent align="end">{menuItems}</DropdownMenuContent>
-      </DropdownMenu>
-      <span aria-live="polite" className="sr-only">
-        {feedbackText ?? ""}
+    <DropdownMenu>
+      <span className="inline-flex">
+        <Button
+          type="button"
+          className="min-h-11 rounded-r-none border-r-0"
+          aria-label={shareLabel}
+          disabled={isBusy}
+          onClick={() => void handleShare("square", DEFAULT_SHARE_CARD_OPTIONS)}
+        >
+          {busyIcon}
+          {t(language, "timer.shareLabel")}
+        </Button>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              type="button"
+              variant="default"
+              className="min-h-11 rounded-l-none px-2"
+              aria-label={t(language, "timer.shareLabel")}
+              disabled={isBusy}
+            />
+          }
+        >
+          <CaretDownIcon />
+        </DropdownMenuTrigger>
       </span>
-    </span>
+      <DropdownMenuContent align="end">{menuItems}</DropdownMenuContent>
+    </DropdownMenu>
   );
 }

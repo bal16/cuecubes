@@ -5,6 +5,7 @@ import { useNavigate } from "@tanstack/react-router";
 
 import { CubeViewer, generateRandomScramble } from "@/components/cube/CubeViewer";
 import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/toast";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatMessage, t, type MessageKey } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
@@ -269,6 +270,7 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-10">
+      <Toaster />
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-3xl font-semibold">Timer</h1>
         <span className="inline-flex items-center rounded-md border-2 border-foreground/60 px-2.5 py-0.5 text-xs font-medium tracking-wider uppercase">
