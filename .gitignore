@@ -37,3 +37,6 @@ todos.json
 !.vscode/settings.json
 .idea/
 .DS_Store
+
+# spike experiment scaffolds (their results are committed under docs/spikes/)
+docs/spikes/spike-*/
