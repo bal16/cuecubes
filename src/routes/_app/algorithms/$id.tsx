@@ -1,13 +1,17 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 
 import { localAlgorithmRepository } from "@/features/algorithm-catalog/api/algorithm-repository";
 import { AlgorithmDetailScreen } from "@/features/algorithm-catalog/screens/AlgorithmDetailScreen";
 
 export const Route = createFileRoute("/_app/algorithms/$id")({
   loader: async ({ params }) => {
-    const algorithm = await localAlgorithmRepository.getBySlug(params.id);
+    const canonicalId = params.id.toLowerCase();
+    const algorithm = await localAlgorithmRepository.getBySlug(canonicalId);
     if (!algorithm) {
       throw notFound();
+    }
+    if (canonicalId !== params.id) {
+      throw redirect({ to: "/algorithms/$id", params: { id: algorithm.slug } });
     }
     const siblings = await localAlgorithmRepository.list({
       puzzleId: algorithm.puzzleId,
