@@ -119,7 +119,7 @@ export function AlgorithmCatalogScreen({
             <li key={algorithm.id} className="hatch-behind-hover relative h-full">
               <FavoriteButton
                 slug={algorithm.slug}
-                className="absolute top-2 right-2 z-10 bg-background/60 backdrop-blur"
+                className="absolute top-2 right-2 z-10 bg-background/60"
               />
               <Link
                 to="/algorithms/$id"
