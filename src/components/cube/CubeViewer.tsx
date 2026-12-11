@@ -29,7 +29,8 @@ export interface CubeViewerProps {
   speed?: number;
   showControls?: boolean;
   onCurrentMove?: (move: string | null, index: number | null) => void;
-  seekIndex?: number | null;
+  /** New object identity per request; playback resumes from the move. */
+  seekRequest?: { index: number; nonce: number } | null;
   className?: string;
 }
 
@@ -45,7 +46,7 @@ export function CubeViewer({
   speed,
   showControls = true,
   onCurrentMove,
-  seekIndex,
+  seekRequest,
   className,
 }: CubeViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -94,6 +95,11 @@ export function CubeViewer({
       player = new TwistyPlayerCtor(config);
       playerRef.current = player;
       host.replaceChildren(player);
+      player.experimentalModel.playingInfo.set({
+        direction: 1,
+        playing: true,
+        loop: true,
+      });
 
       const indexerPromise = player.experimentalModel.indexer.get();
       listener = (info) => {
@@ -147,23 +153,25 @@ export function CubeViewer({
 
   useEffect(() => {
     const player = playerRef.current;
-    if (!player || seekIndex === null || seekIndex === undefined) {
+    if (!player || !seekRequest) {
       return;
     }
     let cancelled = false;
-    player.pause();
     void (async () => {
       const indexer = await player.experimentalModel.indexer.get();
       if (cancelled) {
         return;
       }
-      const timestamp = indexer.indexToMoveStartTimestamp(seekIndex as ExperimentalLeafIndex);
+      const timestamp = indexer.indexToMoveStartTimestamp(
+        seekRequest.index as ExperimentalLeafIndex,
+      );
       player.experimentalModel.timestampRequest.set(timestamp);
+      player.play();
     })();
     return () => {
       cancelled = true;
     };
-  }, [seekIndex]);
+  }, [seekRequest]);
 
   // Plain join, not cn(): tailwind-merge drops these as w-/h- conflicts.
   const hostClassName = "[&>twisty-player]:block [&>twisty-player]:h-full [&>twisty-player]:w-full";

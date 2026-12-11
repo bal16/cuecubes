@@ -29,7 +29,8 @@ const CHIP_CLASS_NAME =
 
 export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDetailScreenProps) {
   const [activeMove, setActiveMove] = useState<string | null>(null);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [highlightIndex, setHighlightIndex] = useState<number | null>(null);
+  const [seekRequest, setSeekRequest] = useState<{ index: number; nonce: number } | null>(null);
   const [speed, setSpeed] = useState<number>(1);
   const [playgroundInput, setPlaygroundInput] = useState("");
   const [playgroundError, setPlaygroundError] = useState<string | null>(null);
@@ -40,7 +41,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
 
   const handleCurrentMove = useCallback((move: string | null, index: number | null) => {
     setActiveMove(move);
-    setActiveIndex(move ? index : null);
+    setHighlightIndex(move ? index : null);
   }, []);
 
   const applyPlayground = () => {
@@ -51,7 +52,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
     }
     setPlaygroundError(null);
     setCustomAlg(result.alg);
-    setActiveIndex(null);
+    setHighlightIndex(null);
   };
 
   return (
@@ -101,11 +102,12 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
                 <button
                   key={`${token}-${index}`}
                   type="button"
-                  onClick={() => setActiveIndex(index)}
-                  aria-pressed={activeIndex === index}
+                  onClick={() => setSeekRequest({ index, nonce: Date.now() })}
+                  aria-pressed={highlightIndex === index}
                   className={cn(
                     "rounded px-1 transition-colors hover:bg-accent",
-                    activeIndex === index && "bg-primary text-primary-foreground hover:bg-primary",
+                    highlightIndex === index &&
+                      "bg-primary text-primary-foreground hover:bg-primary",
                   )}
                 >
                   {token}
@@ -184,7 +186,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
                 onClick={() => {
                   setCustomAlg(null);
                   setPlaygroundError(null);
-                  setActiveIndex(null);
+                  setHighlightIndex(null);
                 }}
               >
                 Reset to {algorithm.name}
@@ -226,7 +228,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
             }
             speed={speed}
             onCurrentMove={handleCurrentMove}
-            seekIndex={activeIndex}
+            seekRequest={seekRequest}
             className="h-80 w-full"
           />
           <div
