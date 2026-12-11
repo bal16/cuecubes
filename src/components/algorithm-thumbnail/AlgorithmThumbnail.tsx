@@ -52,98 +52,97 @@ function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
   // Generate the SVG only when the card approaches the viewport (with margin
   // so it is ready by the time it scrolls in); above-the-fold cards trigger
   // immediately, and this also defers downloading the cubing puzzle chunks.
-  function observeViewportProximity() {
-    if (isNearViewport) {
-      return;
-    }
-    if (typeof IntersectionObserver === "undefined") {
-      setIsNearViewport(true);
-      return;
-    }
-    const host = hostRef.current;
-    if (!host) {
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsNearViewport(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(host);
-    return () => observer.disconnect();
-  }
-  useEffect(observeViewportProximity, [isNearViewport]);
-
-  function renderThumbnailWhenNearViewport() {
-    if (!isNearViewport) {
-      return;
-    }
-    const host = hostRef.current;
-    if (!host) {
-      return;
-    }
-    let cancelled = false;
-
-    void (async () => {
-      const { Alg } = await import("cubing/alg");
-      const { kpuzzle, svg, stickeringMask, TwistyAnimatedSVG } = await loadPuzzleAssets(
-        algorithm.puzzleId,
+  useEffect(
+    function observeViewportProximity() {
+      if (isNearViewport) {
+        return;
+      }
+      if (typeof IntersectionObserver === "undefined") {
+        setIsNearViewport(true);
+        return;
+      }
+      const host = hostRef.current;
+      if (!host) {
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            setIsNearViewport(true);
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "300px" },
       );
-      if (cancelled) {
-        return;
-      }
-      const setupAlg =
-        algorithm.category === "PATTERNS"
-          ? algorithm.alg
-          : new Alg(algorithm.alg).invert().toString();
-      let pattern;
-      try {
-        pattern = kpuzzle.defaultPattern().applyAlg(setupAlg);
-      } catch {
-        return;
-      }
-      let mask: StickeringMask | undefined;
-      try {
-        mask =
-          algorithm.stickering && stickeringMask
-            ? await stickeringMask(algorithm.stickering)
-            : undefined;
-      } catch {
-        mask = undefined;
-      }
-      if (cancelled) {
-        return;
-      }
-      let animator: InstanceType<typeof TwistyAnimatedSVG>;
-      try {
-        animator = new TwistyAnimatedSVG(kpuzzle, svg, mask);
-        animator.drawPattern(pattern);
-      } catch {
-        animator = new TwistyAnimatedSVG(kpuzzle, svg, undefined);
-        animator.drawPattern(pattern);
-      }
-      animator.wrapperElement.style.width = "100%";
-      animator.wrapperElement.style.height = "100%";
-      animator.svgElement.style.width = "100%";
-      animator.svgElement.style.display = "block";
-      host.replaceChildren(animator.wrapperElement);
-    })();
+      observer.observe(host);
+      return () => observer.disconnect();
+    },
+    [isNearViewport],
+  );
 
-    return () => {
-      cancelled = true;
-      host.replaceChildren();
-    };
-  }
-  useEffect(renderThumbnailWhenNearViewport, [
-    algorithm.alg,
-    algorithm.puzzleId,
-    algorithm.stickering,
-    isNearViewport,
-  ]);
+  useEffect(
+    function renderThumbnailWhenNearViewport() {
+      if (!isNearViewport) {
+        return;
+      }
+      const host = hostRef.current;
+      if (!host) {
+        return;
+      }
+      let cancelled = false;
+
+      void (async () => {
+        const { Alg } = await import("cubing/alg");
+        const { kpuzzle, svg, stickeringMask, TwistyAnimatedSVG } = await loadPuzzleAssets(
+          algorithm.puzzleId,
+        );
+        if (cancelled) {
+          return;
+        }
+        const setupAlg =
+          algorithm.category === "PATTERNS"
+            ? algorithm.alg
+            : new Alg(algorithm.alg).invert().toString();
+        let pattern;
+        try {
+          pattern = kpuzzle.defaultPattern().applyAlg(setupAlg);
+        } catch {
+          return;
+        }
+        let mask: StickeringMask | undefined;
+        try {
+          mask =
+            algorithm.stickering && stickeringMask
+              ? await stickeringMask(algorithm.stickering)
+              : undefined;
+        } catch {
+          mask = undefined;
+        }
+        if (cancelled) {
+          return;
+        }
+        let animator: InstanceType<typeof TwistyAnimatedSVG>;
+        try {
+          animator = new TwistyAnimatedSVG(kpuzzle, svg, mask);
+          animator.drawPattern(pattern);
+        } catch {
+          animator = new TwistyAnimatedSVG(kpuzzle, svg, undefined);
+          animator.drawPattern(pattern);
+        }
+        animator.wrapperElement.style.width = "100%";
+        animator.wrapperElement.style.height = "100%";
+        animator.svgElement.style.width = "100%";
+        animator.svgElement.style.display = "block";
+        host.replaceChildren(animator.wrapperElement);
+      })();
+
+      return () => {
+        cancelled = true;
+        host.replaceChildren();
+      };
+    },
+    [algorithm.alg, algorithm.puzzleId, algorithm.stickering, isNearViewport],
+  );
 
   return <div ref={hostRef} className="h-full w-full" aria-hidden="true" />;
 }

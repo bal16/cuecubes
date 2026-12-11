@@ -143,12 +143,14 @@ export function CubeViewer({
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
   const [internalSeek, setInternalSeek] = useState(seekRequest ?? null);
 
-  function syncSeekRequest() {
-    if (seekRequest) {
-      setInternalSeek(seekRequest);
-    }
-  }
-  useEffect(syncSeekRequest, [seekRequest]);
+  useEffect(
+    function syncSeekRequest() {
+      if (seekRequest) {
+        setInternalSeek(seekRequest);
+      }
+    },
+    [seekRequest],
+  );
 
   const seekTo = (index: number) => {
     setInternalSeek({ index, nonce: Date.now() });
@@ -156,27 +158,31 @@ export function CubeViewer({
   const playerRef = useRef<TwistyPlayer | null>(null);
   const onCurrentMoveRef = useRef(onCurrentMove);
 
-  function updateCurrentMoveHandler() {
-    onCurrentMoveRef.current = onCurrentMove;
-  }
-  useEffect(updateCurrentMoveHandler, [onCurrentMove]);
+  useEffect(
+    function updateCurrentMoveHandler() {
+      onCurrentMoveRef.current = onCurrentMove;
+    },
+    [onCurrentMove],
+  );
 
   const autoplay = useSettingsStore((s) => s.autoplay);
-  function applyAutoplaySetting() {
-    const player = playerRef.current;
-    if (player) {
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const effectiveAutoplay = autoplay && !prefersReducedMotion;
-      player.experimentalModel.playingInfo.set({
-        direction: 1,
-        playing: effectiveAutoplay,
-        loop: effectiveAutoplay,
-      });
-    }
-  }
-  useEffect(applyAutoplaySetting, [autoplay]);
+  useEffect(
+    function applyAutoplaySetting() {
+      const player = playerRef.current;
+      if (player) {
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const effectiveAutoplay = autoplay && !prefersReducedMotion;
+        player.experimentalModel.playingInfo.set({
+          direction: 1,
+          playing: effectiveAutoplay,
+          loop: effectiveAutoplay,
+        });
+      }
+    },
+    [autoplay],
+  );
 
-  function initializePlayer() {
+  useEffect(function initializePlayer() {
     const host = hostRef.current;
     if (!host) {
       return;
@@ -262,80 +268,87 @@ export function CubeViewer({
       playerRef.current = null;
       host.replaceChildren();
     };
-  }
-  useEffect(initializePlayer, []);
+  }, []);
 
-  function syncAlg() {
-    const player = playerRef.current;
-    if (player) {
-      player.alg = alg;
-    }
-  }
-  useEffect(syncAlg, [alg]);
+  useEffect(
+    function syncAlg() {
+      const player = playerRef.current;
+      if (player) {
+        player.alg = alg;
+      }
+    },
+    [alg],
+  );
 
-  function syncSpeed() {
-    const player = playerRef.current;
-    if (player && speed !== undefined) {
-      player.tempoScale = speed;
-    }
-  }
-  useEffect(syncSpeed, [speed]);
+  useEffect(
+    function syncSpeed() {
+      const player = playerRef.current;
+      if (player && speed !== undefined) {
+        player.tempoScale = speed;
+      }
+    },
+    [speed],
+  );
 
-  function applySeekRequest() {
-    const player = playerRef.current;
-    if (!player || !internalSeek) {
-      return;
-    }
-    let cancelled = false;
-    void (async () => {
-      const indexer = await player.experimentalModel.indexer.get();
-      if (cancelled) {
+  useEffect(
+    function applySeekRequest() {
+      const player = playerRef.current;
+      if (!player || !internalSeek) {
         return;
       }
-      const timestamp = indexer.indexToMoveStartTimestamp(
-        internalSeek.index as ExperimentalLeafIndex,
-      );
-      player.experimentalModel.timestampRequest.set(timestamp);
-      player.play();
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }
-  useEffect(applySeekRequest, [internalSeek]);
+      let cancelled = false;
+      void (async () => {
+        const indexer = await player.experimentalModel.indexer.get();
+        if (cancelled) {
+          return;
+        }
+        const timestamp = indexer.indexToMoveStartTimestamp(
+          internalSeek.index as ExperimentalLeafIndex,
+        );
+        player.experimentalModel.timestampRequest.set(timestamp);
+        player.play();
+      })();
+      return () => {
+        cancelled = true;
+      };
+    },
+    [internalSeek],
+  );
 
-  function listenForSpaceToggle() {
-    if (!keyboardTogglePlay || !showControls || !playerReady) {
-      return;
-    }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.code !== "Space" ||
-        event.repeat ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.altKey
-      ) {
+  useEffect(
+    function listenForSpaceToggle() {
+      if (!keyboardTogglePlay || !showControls || !playerReady) {
         return;
       }
-      const target = event.target;
-      // Leave Space to typing fields and focused controls, which activate natively.
-      if (
-        target instanceof HTMLInputElement ||
-        target instanceof HTMLTextAreaElement ||
-        target instanceof HTMLSelectElement ||
-        (target instanceof HTMLElement && target.isContentEditable) ||
-        (target instanceof HTMLElement && target.closest('button, a[href], [role="slider"]'))
-      ) {
-        return;
-      }
-      event.preventDefault();
-      playerRef.current?.togglePlay();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }
-  useEffect(listenForSpaceToggle, [keyboardTogglePlay, showControls, playerReady]);
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (
+          event.code !== "Space" ||
+          event.repeat ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.altKey
+        ) {
+          return;
+        }
+        const target = event.target;
+        // Leave Space to typing fields and focused controls, which activate natively.
+        if (
+          target instanceof HTMLInputElement ||
+          target instanceof HTMLTextAreaElement ||
+          target instanceof HTMLSelectElement ||
+          (target instanceof HTMLElement && target.isContentEditable) ||
+          (target instanceof HTMLElement && target.closest('button, a[href], [role="slider"]'))
+        ) {
+          return;
+        }
+        event.preventDefault();
+        playerRef.current?.togglePlay();
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => window.removeEventListener("keydown", handleKeyDown);
+    },
+    [keyboardTogglePlay, showControls, playerReady],
+  );
 
   const toggleFullscreen = () => {
     const host = hostRef.current;

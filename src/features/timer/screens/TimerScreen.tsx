@@ -60,16 +60,17 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
   });
   const { phase, elapsedMs, reset } = machine;
 
-  function rehydrateTimerStore() {
+  useEffect(function rehydrateTimerStore() {
     void useTimerStore.persist.rehydrate();
-  }
-  useEffect(rehydrateTimerStore, []);
+  }, []);
 
-  function loadScrambleForActivePuzzle() {
-    reset();
-    void loadScramble(activePuzzle);
-  }
-  useEffect(loadScrambleForActivePuzzle, [activePuzzle, loadScramble, reset]);
+  useEffect(
+    function loadScrambleForActivePuzzle() {
+      reset();
+      void loadScramble(activePuzzle);
+    },
+    [activePuzzle, loadScramble, reset],
+  );
 
   const puzzleEntries = entries.filter((entry) => entry.puzzleId === activePuzzle);
   const newestFirst = [...puzzleEntries].reverse();

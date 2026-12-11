@@ -69,103 +69,112 @@ export function AppShell({
   const activePuzzle = useSettingsStore((s) => s.activePuzzle);
   const setActivePuzzle = useSettingsStore((s) => s.setActivePuzzle);
 
-  function rehydratePersistedStores() {
+  useEffect(function rehydratePersistedStores() {
     void useSettingsStore.persist.rehydrate();
     void useFavoritesStore.persist.rehydrate();
-  }
-  useEffect(rehydratePersistedStores, []);
+  }, []);
 
   const hasAppliedThemeRef = useRef(false);
   const isThemeTransitioningRef = useRef(false);
-  function applyThemePreference() {
-    const rootElement = document.documentElement;
-    const applyTheme = () => rootElement.classList.toggle("dark", theme === "dark");
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (
-      !hasAppliedThemeRef.current ||
-      prefersReducedMotion ||
-      !("startViewTransition" in document) ||
-      isThemeTransitioningRef.current
-    ) {
+  useEffect(
+    function applyThemePreference() {
+      const rootElement = document.documentElement;
+      const applyTheme = () => rootElement.classList.toggle("dark", theme === "dark");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (
+        !hasAppliedThemeRef.current ||
+        prefersReducedMotion ||
+        !("startViewTransition" in document) ||
+        isThemeTransitioningRef.current
+      ) {
+        hasAppliedThemeRef.current = true;
+        applyTheme();
+        return;
+      }
       hasAppliedThemeRef.current = true;
-      applyTheme();
-      return;
-    }
-    hasAppliedThemeRef.current = true;
-    isThemeTransitioningRef.current = true;
-    const directionClass = theme === "dark" ? "theme-to-dark" : "theme-to-light";
-    rootElement.classList.add(directionClass);
-    const transition = document.startViewTransition(applyTheme);
-    void transition.finished
-      .catch(() => undefined)
-      .finally(() => {
-        isThemeTransitioningRef.current = false;
-        rootElement.classList.remove(directionClass);
-      });
-  }
-  useEffect(applyThemePreference, [theme]);
+      isThemeTransitioningRef.current = true;
+      const directionClass = theme === "dark" ? "theme-to-dark" : "theme-to-light";
+      rootElement.classList.add(directionClass);
+      const transition = document.startViewTransition(applyTheme);
+      void transition.finished
+        .catch(() => undefined)
+        .finally(() => {
+          isThemeTransitioningRef.current = false;
+          rootElement.classList.remove(directionClass);
+        });
+    },
+    [theme],
+  );
 
-  function syncDocumentLanguage() {
-    document.documentElement.lang = language;
-  }
-  useEffect(syncDocumentLanguage, [language]);
+  useEffect(
+    function syncDocumentLanguage() {
+      document.documentElement.lang = language;
+    },
+    [language],
+  );
 
-  function observeSidebarContentFade() {
-    const element = sidebarContentEl;
-    if (!element) {
-      return;
-    }
-    function updateContentFade() {
+  useEffect(
+    function observeSidebarContentFade() {
+      const element = sidebarContentEl;
       if (!element) {
         return;
       }
-      const canScrollUp = element.scrollTop > 0;
-      const canScrollDown = element.scrollTop < element.scrollHeight - element.clientHeight - 1;
-      setContentFade(
-        canScrollUp && canScrollDown
-          ? "both"
-          : canScrollUp
-            ? "top"
-            : canScrollDown
-              ? "bottom"
-              : "none",
-      );
-    }
-    updateContentFade();
-    element.addEventListener("scroll", updateContentFade, { passive: true });
-    const resizeObserver = new ResizeObserver(updateContentFade);
-    resizeObserver.observe(element);
-    const mutationObserver = new MutationObserver(updateContentFade);
-    mutationObserver.observe(element, { childList: true, subtree: true });
-    window.addEventListener("resize", updateContentFade);
-    return () => {
-      element.removeEventListener("scroll", updateContentFade);
-      resizeObserver.disconnect();
-      mutationObserver.disconnect();
-      window.removeEventListener("resize", updateContentFade);
-    };
-  }
-  useEffect(observeSidebarContentFade, [sidebarContentEl]);
-
-  function syncActivePuzzleFromUrl() {
-    const puzzleParam = new URLSearchParams(search).get("puzzle");
-    if (isContentPuzzleId(puzzleParam)) {
-      setActivePuzzle(puzzleParam);
-      return;
-    }
-    if (pathname.startsWith("/algorithms/")) {
-      const slugPuzzle = pathname.split("/")[2]?.split("-")[0];
-      if (isContentPuzzleId(slugPuzzle)) {
-        setActivePuzzle(slugPuzzle);
+      function updateContentFade() {
+        if (!element) {
+          return;
+        }
+        const canScrollUp = element.scrollTop > 0;
+        const canScrollDown = element.scrollTop < element.scrollHeight - element.clientHeight - 1;
+        setContentFade(
+          canScrollUp && canScrollDown
+            ? "both"
+            : canScrollUp
+              ? "top"
+              : canScrollDown
+                ? "bottom"
+                : "none",
+        );
       }
-    }
-  }
-  useEffect(syncActivePuzzleFromUrl, [pathname, search, setActivePuzzle]);
+      updateContentFade();
+      element.addEventListener("scroll", updateContentFade, { passive: true });
+      const resizeObserver = new ResizeObserver(updateContentFade);
+      resizeObserver.observe(element);
+      const mutationObserver = new MutationObserver(updateContentFade);
+      mutationObserver.observe(element, { childList: true, subtree: true });
+      window.addEventListener("resize", updateContentFade);
+      return () => {
+        element.removeEventListener("scroll", updateContentFade);
+        resizeObserver.disconnect();
+        mutationObserver.disconnect();
+        window.removeEventListener("resize", updateContentFade);
+      };
+    },
+    [sidebarContentEl],
+  );
 
-  function collapseLocalNavOnRouteChange() {
-    setShowGlobal(false);
-  }
-  useEffect(collapseLocalNavOnRouteChange, [pathname]);
+  useEffect(
+    function syncActivePuzzleFromUrl() {
+      const puzzleParam = new URLSearchParams(search).get("puzzle");
+      if (isContentPuzzleId(puzzleParam)) {
+        setActivePuzzle(puzzleParam);
+        return;
+      }
+      if (pathname.startsWith("/algorithms/")) {
+        const slugPuzzle = pathname.split("/")[2]?.split("-")[0];
+        if (isContentPuzzleId(slugPuzzle)) {
+          setActivePuzzle(slugPuzzle);
+        }
+      }
+    },
+    [pathname, search, setActivePuzzle],
+  );
+
+  useEffect(
+    function collapseLocalNavOnRouteChange() {
+      setShowGlobal(false);
+    },
+    [pathname],
+  );
 
   const showingLocal = Boolean(localNav) && !showGlobal;
 
