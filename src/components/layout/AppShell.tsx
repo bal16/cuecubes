@@ -11,7 +11,7 @@ import {
   TimerIcon,
 } from "@phosphor-icons/react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Switch } from "@/components/ui/switch";
 import {
@@ -77,8 +77,33 @@ export function AppShell({
     void useFavoritesStore.persist.rehydrate();
   }, []);
 
+  const hasAppliedThemeRef = useRef(false);
+  const isThemeTransitioningRef = useRef(false);
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
+    const rootElement = document.documentElement;
+    const applyTheme = () => rootElement.classList.toggle("dark", theme === "dark");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (
+      !hasAppliedThemeRef.current ||
+      prefersReducedMotion ||
+      !("startViewTransition" in document) ||
+      isThemeTransitioningRef.current
+    ) {
+      hasAppliedThemeRef.current = true;
+      applyTheme();
+      return;
+    }
+    hasAppliedThemeRef.current = true;
+    isThemeTransitioningRef.current = true;
+    const directionClass = theme === "dark" ? "theme-to-dark" : "theme-to-light";
+    rootElement.classList.add(directionClass);
+    const transition = document.startViewTransition(applyTheme);
+    void transition.finished
+      .catch(() => undefined)
+      .finally(() => {
+        isThemeTransitioningRef.current = false;
+        rootElement.classList.remove(directionClass);
+      });
   }, [theme]);
 
   useEffect(() => {
