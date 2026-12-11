@@ -1,43 +1,138 @@
-import { ArrowRightIcon, HeartIcon, SquaresFourIcon, TextAaIcon } from "@phosphor-icons/react";
+import {
+  ArrowRightIcon,
+  CubeIcon,
+  HeartIcon,
+  PentagonIcon,
+  SquaresFourIcon,
+  TextAaIcon,
+  TriangleIcon,
+} from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
 import { AlgorithmThumbnail } from "@/components/algorithm-thumbnail/AlgorithmThumbnail";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useFavoritesStore } from "@/stores/favorites-store";
+import { useSettingsStore } from "@/stores/settings-store";
+import type { PuzzleId } from "@/types/puzzle-id";
 
-import type { Algorithm } from "@/features/algorithm-catalog/types/algorithm";
+import type { Algorithm, AlgorithmCategory } from "@/features/algorithm-catalog/types/algorithm";
 
 export interface HomeScreenProps {
   algorithmOfDay: Algorithm;
 }
 
-const PATH_LINKS = [
+type PathLink =
+  | {
+      kind: "notation";
+      title: string;
+      description: string;
+      icon: typeof TextAaIcon;
+    }
+  | {
+      kind: "algorithms";
+      title: string;
+      description: string;
+      icon: typeof SquaresFourIcon;
+      puzzle: PuzzleId;
+      category?: AlgorithmCategory;
+    };
+
+const LEARNING_PATH_LINKS: PathLink[] = [
   {
+    kind: "notation",
     title: "Notation",
-    description: "Learn every turn symbol, from face moves to slices and rotations.",
+    description: "Every turn symbol for your current puzzle, from face moves to rotations.",
     icon: TextAaIcon,
-    to: "/notation" as const,
-    search: undefined,
   },
   {
+    kind: "algorithms",
     title: "PLL",
     description: "Permute the last layer. Start with the most common cases.",
     icon: SquaresFourIcon,
-    to: "/algorithms" as const,
-    search: { puzzle: "3x3x3" as const, category: "PLL" as const },
+    puzzle: "3x3x3",
+    category: "PLL",
   },
   {
+    kind: "algorithms",
     title: "OLL",
     description: "Orient the last layer. Fifty-seven cases, one pattern at a time.",
     icon: SquaresFourIcon,
-    to: "/algorithms" as const,
-    search: { puzzle: "3x3x3" as const, category: "OLL" as const },
+    puzzle: "3x3x3",
+    category: "OLL",
   },
-] as const;
+];
+
+const PUZZLE_LINKS: PathLink[] = [
+  {
+    kind: "algorithms",
+    title: "2x2x2",
+    description: "Ortega method: 7 OLL and 8 PBL algorithms built from the 3x3 cases you know.",
+    icon: CubeIcon,
+    puzzle: "2x2x2",
+  },
+  {
+    kind: "algorithms",
+    title: "Pyraminx",
+    description: "Solve the base layer by layer, then finish the last layer with five algorithms.",
+    icon: TriangleIcon,
+    puzzle: "pyraminx",
+  },
+  {
+    kind: "algorithms",
+    title: "Megaminx",
+    description: "Staged last-face method: 32 algorithms for edges, corners, and permutation.",
+    icon: PentagonIcon,
+    puzzle: "megaminx",
+  },
+];
+
+const SECTION_HEADING_CLASS_NAME =
+  "text-xs font-medium tracking-wider text-muted-foreground uppercase";
 
 export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
   const favoriteCount = useFavoritesStore((s) => s.favoriteIds.length);
+  const activePuzzle = useSettingsStore((s) => s.activePuzzle);
+
+  const renderCards = (links: PathLink[]) => (
+    <ul className="grid gap-4 sm:grid-cols-3">
+      {links.map((item) => {
+        const Icon = item.icon;
+        const card = (
+          <Card className="h-full transition-colors hover:bg-accent">
+            <CardContent className="flex h-full flex-col gap-3">
+              <Icon className="size-6" />
+              <span className="text-lg font-medium">{item.title}</span>
+              <span className="text-sm text-muted-foreground">{item.description}</span>
+              <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium">
+                Start <ArrowRightIcon />
+              </span>
+            </CardContent>
+          </Card>
+        );
+        const linkClassName =
+          "flex h-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
+
+        return (
+          <li key={item.title} className="hatch-behind-hover relative h-full">
+            {item.kind === "notation" ? (
+              <Link to="/notation" search={{ puzzle: activePuzzle }} className={linkClassName}>
+                {card}
+              </Link>
+            ) : (
+              <Link
+                to="/algorithms"
+                search={{ puzzle: item.puzzle, category: item.category }}
+                className={linkClassName}
+              >
+                {card}
+              </Link>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-10">
@@ -49,41 +144,26 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
         </p>
       </div>
 
-      <ul className="grid gap-4 sm:grid-cols-3">
-        {PATH_LINKS.map((item) => {
-          const Icon = item.icon;
-          return (
-            <li key={item.title} className="hatch-behind-hover relative h-full">
-              <Link
-                to={item.to}
-                search={item.search}
-                className="flex h-full focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-              >
-                <Card className="h-full transition-colors hover:bg-accent">
-                  <CardContent className="flex h-full flex-col gap-3">
-                    <Icon className="size-6" />
-                    <span className="text-lg font-medium">{item.title}</span>
-                    <span className="text-sm text-muted-foreground">{item.description}</span>
-                    <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium">
-                      Start <ArrowRightIcon />
-                    </span>
-                  </CardContent>
-                </Card>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <section aria-label="Learning path" className="flex flex-col gap-3">
+        <h2 className={SECTION_HEADING_CLASS_NAME}>Learning path</h2>
+        {renderCards(LEARNING_PATH_LINKS)}
+      </section>
+
+      <section aria-label="More puzzles" className="flex flex-col gap-3">
+        <h2 className={SECTION_HEADING_CLASS_NAME}>More puzzles</h2>
+        {renderCards(PUZZLE_LINKS)}
+      </section>
 
       <section aria-label="Algorithm of the day" className="flex flex-col gap-3">
-        <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-          Algorithm of the day
-        </h2>
+        <h2 className={SECTION_HEADING_CLASS_NAME}>Algorithm of the day</h2>
         <Card className="px-4 sm:flex-row sm:items-center">
           <div className="aspect-[4/3] w-full shrink-0 rounded-lg bg-muted/40 p-3 sm:w-52">
             <AlgorithmThumbnail algorithm={algorithmOfDay} />
           </div>
           <div className="flex min-w-0 flex-col items-start gap-2">
+            <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+              {algorithmOfDay.puzzleId}
+            </p>
             <p className="text-xl font-semibold">{algorithmOfDay.name}</p>
             {algorithmOfDay.aliases?.length ? (
               <p className="text-sm text-muted-foreground">{algorithmOfDay.aliases.join(" · ")}</p>
@@ -100,9 +180,7 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
       </section>
 
       <section aria-label="Your favorites" className="flex flex-col gap-3">
-        <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-          Your favorites
-        </h2>
+        <h2 className={SECTION_HEADING_CLASS_NAME}>Your favorites</h2>
         <Link
           to="/favorites"
           className="hatch-behind-hover relative block focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"

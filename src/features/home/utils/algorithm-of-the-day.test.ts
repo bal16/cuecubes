@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { pickAlgorithmOfDay } from "./algorithm-of-the-day";
+import { isAlgorithmOfDayEligible, pickAlgorithmOfDay } from "./algorithm-of-the-day";
 
 describe("pickAlgorithmOfDay", () => {
   const items = ["a", "b", "c"];
@@ -15,5 +15,26 @@ describe("pickAlgorithmOfDay", () => {
       const picked = pickAlgorithmOfDay(items, new Date(`2026-01-${day}T00:00:00Z`));
       expect(items).toContain(picked);
     }
+  });
+});
+
+describe("isAlgorithmOfDayEligible", () => {
+  it("admits every non-megaminx puzzle", () => {
+    expect(isAlgorithmOfDayEligible({ puzzleId: "3x3x3", slug: "3x3x3-pll-t" })).toBe(true);
+    expect(isAlgorithmOfDayEligible({ puzzleId: "2x2x2", slug: "2x2x2-pbl-adj-adj" })).toBe(true);
+    expect(isAlgorithmOfDayEligible({ puzzleId: "pyraminx", slug: "pyraminx-ll-cycle-cw" })).toBe(
+      true,
+    );
+  });
+
+  it("admits only EO/EP megaminx starter cases", () => {
+    expect(isAlgorithmOfDayEligible({ puzzleId: "megaminx", slug: "megaminx-ll-eo-1" })).toBe(true);
+    expect(isAlgorithmOfDayEligible({ puzzleId: "megaminx", slug: "megaminx-ll-ep-4" })).toBe(true);
+    expect(isAlgorithmOfDayEligible({ puzzleId: "megaminx", slug: "megaminx-ll-co-13" })).toBe(
+      false,
+    );
+    expect(isAlgorithmOfDayEligible({ puzzleId: "megaminx", slug: "megaminx-ll-cp-8" })).toBe(
+      false,
+    );
   });
 });

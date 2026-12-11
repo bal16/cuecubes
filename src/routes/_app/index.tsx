@@ -2,12 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { localAlgorithmRepository } from "@/features/algorithm-catalog/api/algorithm-repository";
 import { HomeScreen } from "@/features/home/screens/HomeScreen";
-import { pickAlgorithmOfDay } from "@/features/home/utils/algorithm-of-the-day";
+import {
+  isAlgorithmOfDayEligible,
+  pickAlgorithmOfDay,
+} from "@/features/home/utils/algorithm-of-the-day";
 
 export const Route = createFileRoute("/_app/")({
   loader: async () => {
     const algorithms = await localAlgorithmRepository.list();
-    return pickAlgorithmOfDay(algorithms, new Date());
+    const pool = algorithms.filter(isAlgorithmOfDayEligible);
+    return pickAlgorithmOfDay(pool.length > 0 ? pool : algorithms, new Date());
   },
   component: HomeRoute,
 });
