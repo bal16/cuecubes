@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { CaretRight, SquaresFour } from "@phosphor-icons/react";
+import { CaretRightIcon, SquaresFourIcon } from "@phosphor-icons/react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "cn";
 
@@ -105,7 +105,7 @@ export function AlgorithmLocalNav() {
           render={<Link to="/algorithms" search={{ puzzle: activePuzzle, category: undefined }} />}
           isActive={pathname === "/algorithms" && !activeCategory}
         >
-          <SquaresFour />
+          <SquaresFourIcon />
           <span>All algorithms</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
@@ -116,7 +116,7 @@ export function AlgorithmLocalNav() {
             onOpenChange={(open) => handleOpenChange(category, open)}
           >
             <CollapsibleTrigger render={<SidebarMenuButton tooltip={category} />}>
-              <CaretRight
+              <CaretRightIcon
                 className={cn(
                   "transition-transform motion-reduce:transition-none",
                   isOpen(category) && "rotate-90",

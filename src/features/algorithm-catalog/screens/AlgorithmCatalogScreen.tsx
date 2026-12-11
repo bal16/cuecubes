@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { MagnifyingGlass } from "@phosphor-icons/react";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
 import { FavoriteButton } from "@/components/favorites/FavoriteButton";
@@ -74,7 +74,7 @@ export function AlgorithmCatalogScreen({
           ))}
         </div>
         <div className="relative min-w-52 flex-1 sm:max-w-xs">
-          <MagnifyingGlass className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
