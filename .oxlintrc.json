@@ -5,6 +5,7 @@
     "correctness": "error"
   },
   "rules": {},
+  "ignorePatterns": [".agents/skills/**"],
   "env": {
     "builtin": true
   }
