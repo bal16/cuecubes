@@ -6,11 +6,9 @@ import type {
   ExperimentalStickering,
   PuzzleID,
   TwistyPlayer,
+  TwistyPlayerConfig,
   VisualizationFormat,
 } from "cubing/twisty";
-
-/** Route-head module script; declarative SSR upgrade during load is required for Firefox rendering. */
-export const CUBING_TWISTY_SCRIPT_URL = "https://cdn.cubing.net/v0/js/cubing/twisty";
 
 export type CubeStickering = ExperimentalStickering;
 export type CubeVisualization = VisualizationFormat | "auto";
@@ -37,8 +35,8 @@ export interface CubeViewerProps {
   className?: string;
 }
 
-// Declarative SSR element upgraded by the route-head module script: players
-// created after page load do not render in Firefox (verified against Twizzle).
+// Sole cubing/twisty importer; lazy client-only import keeps SSR/list pages 3D-free.
+// Never set display:block on twisty-player: it blanks Firefox rendering.
 export function CubeViewer({
   puzzle = "3x3x3",
   alg,
@@ -53,9 +51,9 @@ export function CubeViewer({
   seekRequest,
   className,
 }: CubeViewerProps) {
-  const playerElementRef = useRef<TwistyPlayer | null>(null);
-  const playerRef = useRef<TwistyPlayer | null>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const playerRef = useRef<TwistyPlayer | null>(null);
   const currentMoveRef = useRef<string | null>(null);
   const onCurrentMoveRef = useRef(onCurrentMove);
 
@@ -75,7 +73,17 @@ export function CubeViewer({
     }
   }, [autoplay]);
 
+  // Mount once; alg/speed updates run through the effects below.
   useEffect(() => {
+    const host = hostRef.current;
+    if (!host) {
+      return;
+    }
+
+    let cancelled = false;
+    let player: TwistyPlayer | undefined;
+    let listener: CurrentMoveInfoListener | undefined;
+
     if (
       visualization !== "2D" &&
       visualization !== "experimental-2D-LL" &&
@@ -87,27 +95,36 @@ export function CubeViewer({
       return;
     }
 
-    let cancelled = false;
-    let listener: CurrentMoveInfoListener | undefined;
-
-    const upgraded = customElements.whenDefined("twisty-player");
-    const timedOut = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error("definition timeout")), 10_000),
-    );
-    void Promise.race([upgraded, timedOut])
-      .then(() => {
+    void import("cubing/twisty")
+      .then(({ TwistyPlayer: TwistyPlayerCtor }) => {
         if (cancelled) {
           return;
         }
-        const player = playerElementRef.current;
-        if (!player) {
-          return;
+        const config: TwistyPlayerConfig = {
+          puzzle,
+          alg,
+          controlPanel: showControls ? "bottom-row" : "none",
+          background: "none",
+          // Ghost facelets clutter the view; use backView for the back face.
+          hintFacelets: "none",
+        };
+        if (setupAlg !== undefined) config.experimentalSetupAlg = setupAlg;
+        if (setupAnchor !== undefined) {
+          config.experimentalSetupAnchor = setupAnchor;
         }
-        // (element is the SSR node; hydration must not replace it)
+        if (stickering !== undefined) {
+          config.experimentalStickering = stickering;
+        }
+        if (visualization !== undefined) config.visualization = visualization;
+        if (backView !== undefined) config.backView = backView;
+        if (speed !== undefined) config.tempoScale = speed;
+
+        player = new TwistyPlayerCtor(config);
         playerRef.current = player;
-        if (speed !== undefined) {
-          player.tempoScale = speed;
-        }
+        player.style.width = "100%";
+        player.style.height = "100%";
+        host.replaceChildren(player);
+
         const initialAutoplay = useSettingsStore.getState().autoplay;
         player.experimentalModel.playingInfo.set({
           direction: 1,
@@ -139,7 +156,7 @@ export function CubeViewer({
         player.experimentalModel.currentMoveInfo.addFreshListener(listener);
       })
       .catch((error: unknown) => {
-        console.error("[CubeViewer] twisty-player failed to initialize", error);
+        console.error("[CubeViewer] failed to load cubing/twisty", error);
         if (!cancelled) {
           setLoadError("3D cube failed to load in this browser.");
         }
@@ -147,13 +164,13 @@ export function CubeViewer({
 
     return () => {
       cancelled = true;
-      const player = playerRef.current;
       if (player && listener) {
         player.experimentalModel.currentMoveInfo.removeFreshListener(listener);
       }
       playerRef.current = null;
+      host.replaceChildren();
     };
-  }, [visualization]);
+  }, []);
 
   useEffect(() => {
     const player = playerRef.current;
@@ -191,43 +208,9 @@ export function CubeViewer({
     };
   }, [seekRequest]);
 
-  const elementProps: Record<string, string> = {
-    alg,
-    puzzle,
-    background: "none",
-    "hint-facelets": "none",
-  };
-  if (!showControls) elementProps["control-panel"] = "none";
-  if (setupAlg !== undefined) elementProps["experimental-setup-alg"] = setupAlg;
-  if (setupAnchor !== undefined) {
-    elementProps["experimental-setup-anchor"] = setupAnchor;
-  }
-  if (stickering !== undefined) elementProps["experimental-stickering"] = stickering;
-  if (visualization !== undefined) elementProps.visualization = visualization;
-  if (backView !== undefined) elementProps["back-view"] = backView;
-
-  // Frozen initial markup: hydration must keep the SSR node (replacement
-  // after load does not render in Firefox). Later alg changes use setters.
-  const initialMarkupRef = useRef<string | null>(null);
-  if (initialMarkupRef.current === null) {
-    const attrs = Object.entries(elementProps)
-      .map(([k, v]) => `${k}="${v.replaceAll('"', "&quot;")}"`)
-      .join(" ");
-    // Never set display:block on twisty-player: it blanks Firefox rendering.
-    initialMarkupRef.current = `<twisty-player ${attrs} style="width:100%;height:100%"></twisty-player>`;
-  }
-
   return (
     <>
-      <div
-        ref={(node) => {
-          playerElementRef.current = node?.querySelector(
-            "twisty-player",
-          ) as unknown as TwistyPlayer | null;
-        }}
-        className={className}
-        dangerouslySetInnerHTML={{ __html: initialMarkupRef.current }}
-      />
+      <div ref={hostRef} className={className} />
       {loadError ? (
         <p role="alert" className="text-sm text-destructive">
           {loadError}
