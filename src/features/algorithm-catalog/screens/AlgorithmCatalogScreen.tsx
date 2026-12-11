@@ -23,7 +23,12 @@ export interface AlgorithmCatalogScreenProps {
 const CATEGORY_TABS_BY_PUZZLE: Partial<
   Record<PuzzleId, { label: string; value?: AlgorithmCategory }[]>
 > = {
-  "3x3x3": [{ label: "All" }, { label: "OLL", value: "OLL" }, { label: "PLL", value: "PLL" }],
+  "3x3x3": [
+    { label: "All" },
+    { label: "F2L", value: "F2L" },
+    { label: "OLL", value: "OLL" },
+    { label: "PLL", value: "PLL" },
+  ],
   "2x2x2": [{ label: "All" }, { label: "OLL", value: "OLL" }, { label: "PBL", value: "PBL" }],
   pyraminx: [{ label: "All" }, { label: "LL", value: "LL" }],
   megaminx: [

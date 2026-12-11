@@ -20,7 +20,7 @@ import { localAlgorithmRepository } from "../api/algorithm-repository";
 import type { Algorithm, AlgorithmCategory } from "../types/algorithm";
 
 const NAV_CATEGORIES_BY_PUZZLE: Partial<Record<PuzzleId, AlgorithmCategory[]>> = {
-  "3x3x3": ["OLL", "PLL"],
+  "3x3x3": ["F2L", "OLL", "PLL"],
   "2x2x2": ["OLL", "PBL"],
   pyraminx: ["LL"],
   megaminx: ["LL", "OLL", "PLL"],
