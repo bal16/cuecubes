@@ -137,6 +137,104 @@ async function loadCardFonts() {
   ]);
 }
 
+interface HatchPanelArgs {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  radius: number;
+  offset: number;
+  foreground: string;
+  alpha: number;
+  unit: number;
+}
+
+// hatch-behind: 45° lines on a panel shifted right/down behind the card.
+function drawHatchPanel(ctx: CanvasRenderingContext2D, args: HatchPanelArgs) {
+  const { x, y, width, height, radius, offset, foreground, alpha, unit } = args;
+  ctx.save();
+  roundedRectPath(ctx, x, y, width + offset, height + offset, radius);
+  ctx.clip();
+  ctx.strokeStyle = foreground;
+  ctx.globalAlpha = alpha;
+  ctx.lineWidth = Math.max(2, 3 * unit);
+  const hatchGap = 11 * unit;
+  ctx.beginPath();
+  for (let lineX = x - height; lineX < x + width + offset; lineX += hatchGap) {
+    ctx.moveTo(lineX, y + height + offset);
+    ctx.lineTo(lineX + height + offset, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+  ctx.globalAlpha = 1;
+}
+
+interface PuzzleChipArgs {
+  text: string;
+  rightX: number;
+  y: number;
+  radius: number;
+  brandAccent: string;
+  foreground: string;
+  inkOnAccent: string;
+  unit: number;
+}
+
+function drawPuzzleChip(ctx: CanvasRenderingContext2D, args: PuzzleChipArgs) {
+  const { text, rightX, y, radius, brandAccent, foreground, inkOnAccent, unit } = args;
+  ctx.font = `700 ${Math.round(26 * unit)}px ${MONO_FONT}`;
+  const padX = 22 * unit;
+  const chipH = 52 * unit;
+  const chipW = ctx.measureText(text).width + padX * 2;
+  const chipX = rightX - chipW;
+  roundedRectPath(ctx, chipX, y, chipW, chipH, radius * 0.7);
+  ctx.fillStyle = brandAccent;
+  ctx.fill();
+  ctx.lineWidth = Math.max(3, 6 * unit);
+  ctx.strokeStyle = foreground;
+  ctx.stroke();
+  ctx.fillStyle = inkOnAccent;
+  ctx.textAlign = "left";
+  ctx.fillText(text, chipX + padX, y + chipH * 0.68);
+}
+
+interface ScrambleBlockArgs {
+  x: number;
+  labelY: number;
+  width: number;
+  scramble: string;
+  maxLines: number;
+  foreground: string;
+  unit: number;
+}
+
+// Label + wrapped mono lines, shrunk to fit maxLines.
+function drawScrambleBlock(ctx: CanvasRenderingContext2D, args: ScrambleBlockArgs) {
+  const { x, labelY, width, scramble, maxLines, foreground, unit } = args;
+  ctx.font = `700 ${Math.round(24 * unit)}px ${MONO_FONT}`;
+  ctx.fillStyle = foreground;
+  ctx.globalAlpha = 0.72;
+  ctx.fillText("SCRAMBLE", x, labelY);
+  ctx.globalAlpha = 1;
+
+  let scrambleSize = 32 * unit;
+  let lines: string[] = [];
+  for (;;) {
+    const maxChars = Math.max(6, Math.floor(width / (0.62 * scrambleSize)));
+    lines = wrapScrambleLines(scramble, maxChars);
+    if (lines.length <= maxLines || scrambleSize <= 14 * unit) {
+      break;
+    }
+    scrambleSize *= 0.9;
+  }
+  ctx.font = `400 ${scrambleSize}px ${MONO_FONT}`;
+  ctx.fillStyle = foreground;
+  const lineHeight = scrambleSize * 1.45;
+  lines.forEach((line, index) => {
+    ctx.fillText(line, x, labelY + 52 * unit + lineHeight * (index + 1));
+  });
+}
+
 export async function renderShareCard(
   entry: TimerEntry,
   aspect: ShareAspect,
@@ -173,22 +271,17 @@ export async function renderShareCard(
   const hatchOffset = 14 * u;
 
   if (options.hatch) {
-    // hatch-behind: 45° lines on a panel shifted right/down behind the card.
-    ctx.save();
-    roundedRectPath(ctx, cardX, cardY, cardW + hatchOffset, cardH + hatchOffset, radius);
-    ctx.clip();
-    ctx.strokeStyle = tokens.foreground;
-    ctx.globalAlpha = options.background === "transparent" ? 0.55 : 0.35;
-    ctx.lineWidth = Math.max(2, 3 * u);
-    const hatchGap = 11 * u;
-    ctx.beginPath();
-    for (let x = cardX - cardH; x < cardX + cardW + hatchOffset; x += hatchGap) {
-      ctx.moveTo(x, cardY + cardH + hatchOffset);
-      ctx.lineTo(x + cardH + hatchOffset, cardY);
-    }
-    ctx.stroke();
-    ctx.restore();
-    ctx.globalAlpha = 1;
+    drawHatchPanel(ctx, {
+      x: cardX,
+      y: cardY,
+      width: cardW,
+      height: cardH,
+      radius,
+      offset: hatchOffset,
+      foreground: tokens.foreground,
+      alpha: options.background === "transparent" ? 0.55 : 0.35,
+      unit: u,
+    });
   }
 
   // Card panel.
@@ -214,24 +307,16 @@ export async function renderShareCard(
   ctx.textAlign = "left";
   ctx.fillText("CueCubes", innerX, cardY + padding + 20 * u);
 
-  // Puzzle chip.
-  const chipText = entry.puzzleId.toUpperCase();
-  ctx.font = `700 ${Math.round(26 * u)}px ${MONO_FONT}`;
-  const chipTextW = ctx.measureText(chipText).width;
-  const chipPadX = 22 * u;
-  const chipH = 52 * u;
-  const chipW = chipTextW + chipPadX * 2;
-  const chipX = cardX + cardW - padding * 0.7 - chipW;
-  const chipY = cardY + padding - 14 * u;
-  roundedRectPath(ctx, chipX, chipY, chipW, chipH, radius * 0.7);
-  ctx.fillStyle = tokens.brandAccent;
-  ctx.fill();
-  ctx.lineWidth = Math.max(3, 6 * u);
-  ctx.strokeStyle = tokens.foreground;
-  ctx.stroke();
-  ctx.fillStyle = inkOnAccent;
-  ctx.textAlign = "left";
-  ctx.fillText(chipText, chipX + chipPadX, chipY + chipH * 0.68);
+  drawPuzzleChip(ctx, {
+    text: entry.puzzleId.toUpperCase(),
+    rightX: cardX + cardW - padding * 0.7,
+    y: cardY + padding - 14 * u,
+    radius,
+    brandAccent: tokens.brandAccent,
+    foreground: tokens.foreground,
+    inkOnAccent,
+    unit: u,
+  });
   ctx.textAlign = "left";
 
   // Time.
@@ -275,35 +360,18 @@ export async function renderShareCard(
     ctx.fillText(badgeText, badgeX + 16 * u, statsY - badgeH * 0.24);
   }
 
-  // Scramble block: label + wrapped mono lines, shrunk to fit.
-  const scrambleX = isLandscape ? rightX : innerX;
-  const scrambleW = isLandscape ? rightW : innerW;
   let scrambleLabelY = isLandscape ? cardY + padding + 90 * u : statsY + 110 * u;
   if (aspect === "story") {
     scrambleLabelY = cardY + cardH * 0.62;
   }
-  ctx.font = `700 ${Math.round(24 * u)}px ${MONO_FONT}`;
-  ctx.fillStyle = tokens.foreground;
-  ctx.globalAlpha = 0.72;
-  ctx.fillText("SCRAMBLE", scrambleX, scrambleLabelY);
-  ctx.globalAlpha = 1;
-
-  const maxLines = isLandscape ? 10 : 8;
-  let scrambleSize = 32 * u;
-  let lines: string[] = [];
-  for (;;) {
-    const maxChars = Math.max(6, Math.floor(scrambleW / (0.62 * scrambleSize)));
-    lines = wrapScrambleLines(entry.scramble, maxChars);
-    if (lines.length <= maxLines || scrambleSize <= 14 * u) {
-      break;
-    }
-    scrambleSize *= 0.9;
-  }
-  ctx.font = `400 ${scrambleSize}px ${MONO_FONT}`;
-  ctx.fillStyle = tokens.foreground;
-  const lineHeight = scrambleSize * 1.45;
-  lines.forEach((line, index) => {
-    ctx.fillText(line, scrambleX, scrambleLabelY + 52 * u + lineHeight * (index + 1));
+  drawScrambleBlock(ctx, {
+    x: isLandscape ? rightX : innerX,
+    labelY: scrambleLabelY,
+    width: isLandscape ? rightW : innerW,
+    scramble: entry.scramble,
+    maxLines: isLandscape ? 10 : 8,
+    foreground: tokens.foreground,
+    unit: u,
   });
 
   // Date.
