@@ -131,7 +131,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
             <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
               Recognition
             </h2>
-            <p className="mt-2">{algorithm.recognition}</p>
+            <p className="mt-2 leading-7">{algorithm.recognition}</p>
           </div>
 
           {algorithm.fingertricks ? (
@@ -139,7 +139,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
               <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Fingertricks
               </h2>
-              <p className="mt-2">{algorithm.fingertricks}</p>
+              <p className="mt-2 leading-7">{algorithm.fingertricks}</p>
             </div>
           ) : null}
 

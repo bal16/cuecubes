@@ -43,7 +43,7 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-10">
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold">Learn algorithms with 3D playback</h1>
-        <p className="max-w-2xl text-muted-foreground">
+        <p className="max-w-2xl leading-relaxed text-muted-foreground">
           Watch every move from any angle, step through notation one turn at a time, and drill the
           cases until they stick.
         </p>
