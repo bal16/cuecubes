@@ -6,8 +6,16 @@ import { AppShell } from "@/components/layout/AppShell";
 import { t } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { AlgorithmLocalNav } from "@/features/algorithm-catalog/components/AlgorithmLocalNav";
-import { NotationLocalNav } from "@/features/notation/components/NotationLocalNav";
+const AlgorithmLocalNav = lazy(() =>
+  import("@/features/algorithm-catalog/components/AlgorithmLocalNav").then((module) => ({
+    default: module.AlgorithmLocalNav,
+  })),
+);
+const NotationLocalNav = lazy(() =>
+  import("@/features/notation/components/NotationLocalNav").then((module) => ({
+    default: module.NotationLocalNav,
+  })),
+);
 
 // Palette code (cmdk + search index wiring) loads only on first open, not on
 // every page in the shell.
@@ -46,9 +54,13 @@ function AppLayout() {
   const inNotation = pathname.startsWith("/notation");
   const inAlgorithms = pathname.startsWith("/algorithms");
   const localNav = inNotation ? (
-    <NotationLocalNav />
+    <Suspense fallback={null}>
+      <NotationLocalNav />
+    </Suspense>
   ) : inAlgorithms ? (
-    <AlgorithmLocalNav />
+    <Suspense fallback={null}>
+      <AlgorithmLocalNav />
+    </Suspense>
   ) : undefined;
   const localNavTitle = inNotation
     ? t(language, "notation.title")
