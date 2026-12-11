@@ -51,7 +51,7 @@ const en = {
     "Favorites and mastered tracking, search from the command palette (Cmd/Ctrl+K), dark mode, and three interface languages. All preferences stay in your browser.",
   "about.learningHeading": "How to learn with CueCubes",
   "about.learningDescription":
-    "On 3x3x3, follow CFOP in order: notation first, then F2L, OLL, and PLL. The other puzzles have their own paths: Ortega for 2x2x2, layer-by-layer for Pyraminx, a staged last layer for Megaminx, and reduction plus parity for 4x4x4. Start from the puzzle switcher in the sidebar.",
+    "On 3x3x3, follow CFOP in order: notation first, then F2L, OLL, and PLL. The other puzzles have their own paths. Ortega is the path for 2x2x2 and layer-by-layer is the path for Pyraminx. Megaminx uses a staged last layer, and 4x4x4 uses reduction plus parity. Start from the puzzle switcher in the sidebar.",
   "about.sourcesHeading": "Data sources and credits",
   "about.sourcesDescription":
     "Algorithms are curated from the Speedsolving Wiki and SpeedCubeDB (first-listed algorithm per case, verified against the cubing.js puzzle model); all recognition text is original writing. 3D playback and scrambles are powered by cubing.js, used under the MPL-2.0 license.",
@@ -169,7 +169,7 @@ const id: Record<MessageKey, string> = {
     "Pelacakan favorit dan mastered, pencarian lewat palet perintah (Cmd/Ctrl+K), mode gelap, dan tiga bahasa antarmuka. Semua preferensi tetap di browsermu.",
   "about.learningHeading": "Cara belajar dengan CueCubes",
   "about.learningDescription":
-    "Di 3x3x3, ikuti CFOP secara berurutan: notasi dulu, lalu F2L, OLL, dan PLL. Puzzle lain punya jalurnya sendiri: Ortega untuk 2x2x2, layer-by-layer untuk Pyraminx, last layer bertahap untuk Megaminx, dan reduksi plus parity untuk 4x4x4. Mulai dari pengalih puzzle di sidebar.",
+    "Di 3x3x3, ikuti CFOP secara berurutan: notasi dulu, lalu F2L, OLL, dan PLL. Puzzle lain punya jalurnya sendiri. Ortega untuk 2x2x2 dan layer-by-layer untuk Pyraminx. Megaminx memakai last layer bertahap, sedangkan 4x4x4 memakai reduksi plus parity. Mulai dari pengalih puzzle di sidebar.",
   "about.sourcesHeading": "Sumber data dan kredit",
   "about.sourcesDescription":
     "Algoritma dikurasi dari Speedsolving Wiki dan SpeedCubeDB (algoritma pertama per kasus, terverifikasi melawan model puzzle cubing.js); semua teks recognition adalah tulisan asli. Playback 3D dan scramble didukung oleh cubing.js dengan lisensi MPL-2.0.",
@@ -279,7 +279,7 @@ const jv: Record<MessageKey, string> = {
     "Pelacakan favorit lan mastered, panelusuran liwat palet prentah (Cmd/Ctrl+K), mode peteng, lan telung basa antarmuka. Kabeh pilihan tetep ing browsermu.",
   "about.learningHeading": "Carane sinau nganggo CueCubes",
   "about.learningDescription":
-    "Ing 3x3x3, melu CFOP kanthi urutan: notasi dhisik, banjur F2L, OLL, lan PLL. Puzzle liyane nduweni dalane dhewe: Ortega kanggo 2x2x2, layer-by-layer kanggo Pyraminx, last layer bertahap kanggo Megaminx, lan reduksi plus parity kanggo 4x4x4. Awitna saka pangalih puzzle ing sidebar.",
+    "Ing 3x3x3, melu CFOP kanthi urutan: notasi dhisik, banjur F2L, OLL, lan PLL. Puzzle liyane nduweni dalane dhewe. Ortega kanggo 2x2x2 lan layer-by-layer kanggo Pyraminx. Megaminx nganggo last layer bertahap, dene 4x4x4 nganggo reduksi plus parity. Awitna saka pangalih puzzle ing sidebar.",
   "about.sourcesHeading": "Sumber data lan kredit",
   "about.sourcesDescription":
     "Algoritma dikurasi saka Speedsolving Wiki lan SpeedCubeDB (algoritma pisanan saben kasus, diverifikasi nglawan model puzzle cubing.js); kabeh teks recognition iku tulisan asli. Playback 3D lan scramble didhukung cubing.js kanthi lisensi MPL-2.0.",
