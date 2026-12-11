@@ -227,6 +227,36 @@
   }
 }
 
+@utility hatch-frame {
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background-image: repeating-linear-gradient(
+      45deg,
+      color-mix(in oklch, var(--foreground) 35%, transparent) 0 2px,
+      transparent 2px 7px
+    );
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 6px;
+    background-image: repeating-linear-gradient(
+      45deg,
+      color-mix(in oklch, var(--foreground) 35%, transparent) 0 2px,
+      transparent 2px 7px
+    );
+  }
+}
+
 @layer components {
   [data-slot="sidebar-menu-item"],
   [data-slot="sidebar-menu-sub-item"] {
