@@ -1,0 +1,33 @@
+import { Link } from "@tanstack/react-router";
+
+import type { NotationMove } from "../types/notation-move";
+
+export interface NotationListScreenProps {
+  moves: NotationMove[];
+}
+
+export function NotationListScreen({ moves }: NotationListScreenProps) {
+  return (
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-10">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-3xl font-semibold">Notation</h1>
+        <p className="text-muted-foreground">Move tokens and what each one turns.</p>
+      </div>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {moves.map((move) => (
+          <li key={move.id}>
+            <Link
+              to="/notation/$move"
+              params={{ move: move.token }}
+              className="block rounded-xl border p-4 transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              <span className="block font-mono text-3xl">{move.token}</span>
+              <span className="mt-2 block font-medium">{move.name}</span>
+              <span className="mt-1 block text-sm text-muted-foreground">{move.description}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}

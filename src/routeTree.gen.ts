@@ -9,50 +9,110 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppNotationIndexRouteImport } from './routes/_app/notation/index'
+import { Route as AppNotationMoveRouteImport } from './routes/_app/notation/$move'
 
-const IndexRoute = IndexRouteImport.update({
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNotationIndexRoute = AppNotationIndexRouteImport.update({
+  id: '/notation/',
+  path: '/notation/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNotationMoveRoute = AppNotationMoveRouteImport.update({
+  id: '/notation/$move',
+  path: '/notation/$move',
+  getParentRoute: () => AppRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof AppIndexRoute
+  '/notation/$move': typeof AppNotationMoveRoute
+  '/notation/': typeof AppNotationIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof AppIndexRoute
+  '/notation/$move': typeof AppNotationMoveRoute
+  '/notation': typeof AppNotationIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_app/': typeof AppIndexRoute
+  '/_app/notation/$move': typeof AppNotationMoveRoute
+  '/_app/notation/': typeof AppNotationIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/notation/$move' | '/notation/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/notation/$move' | '/notation'
+  id:
+    '__root__' | '/_app' | '/_app/' | '/_app/notation/$move' | '/_app/notation/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/notation/': {
+      id: '/_app/notation/'
+      path: '/notation'
+      fullPath: '/notation/'
+      preLoaderRoute: typeof AppNotationIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/notation/$move': {
+      id: '/_app/notation/$move'
+      path: '/notation/$move'
+      fullPath: '/notation/$move'
+      preLoaderRoute: typeof AppNotationMoveRouteImport
+      parentRoute: typeof AppRoute
     }
   }
 }
 
+interface AppRouteChildren {
+  AppIndexRoute: typeof AppIndexRoute
+  AppNotationMoveRoute: typeof AppNotationMoveRoute
+  AppNotationIndexRoute: typeof AppNotationIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppIndexRoute: AppIndexRoute,
+  AppNotationMoveRoute: AppNotationMoveRoute,
+  AppNotationIndexRoute: AppNotationIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
