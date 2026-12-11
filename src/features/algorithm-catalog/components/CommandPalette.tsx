@@ -29,6 +29,9 @@ import { useFavoritesStore } from "@/stores/favorites-store";
 import { useSettingsStore } from "@/stores/settings-store";
 import { CONTENT_PUZZLE_IDS, type ContentPuzzleId } from "@/types/puzzle-id";
 
+import { localNotationRepository } from "@/features/notation/api/notation-repository";
+import type { NotationMove } from "@/features/notation/types/notation-move";
+
 import { localAlgorithmRepository } from "../api/algorithm-repository";
 import type { Algorithm } from "../types/algorithm";
 import { searchAlgorithms } from "../utils/search-algorithms";
@@ -68,6 +71,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const favoriteIds = useFavoritesStore((s) => s.favoriteIds);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState<Algorithm[] | null>(null);
+  const [notationIndex, setNotationIndex] = useState<NotationMove[] | null>(null);
   const loadedRef = useRef(false);
 
   useEffect(() => {
@@ -75,12 +79,16 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       return;
     }
     let cancelled = false;
-    void Promise.all(
-      CONTENT_PUZZLE_IDS.map((puzzleId) => localAlgorithmRepository.list({ puzzleId })),
-    ).then((lists) => {
+    void Promise.all([
+      Promise.all(
+        CONTENT_PUZZLE_IDS.map((puzzleId) => localAlgorithmRepository.list({ puzzleId })),
+      ),
+      localNotationRepository.list(),
+    ]).then(([lists, notations]) => {
       if (!cancelled) {
         loadedRef.current = true;
         setIndex(lists.flat());
+        setNotationIndex(notations);
       }
     });
     return () => {
@@ -102,12 +110,13 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
 
   const trimmedQuery = query.trim();
 
-  // Prefix shortcuts: ">" site settings, "#" pages, "@" algorithms only.
-  type PaletteMode = "all" | "algorithms" | "pages" | "settings";
+  // Prefix shortcuts: ">" site settings, "#" pages, "@" algorithms, "/" notation only.
+  type PaletteMode = "all" | "algorithms" | "pages" | "settings" | "notation";
   const PREFIX_MODES: Record<string, PaletteMode> = {
     ">": "settings",
     "#": "pages",
     "@": "algorithms",
+    "/": "notation",
   };
   const mode: PaletteMode = PREFIX_MODES[trimmedQuery[0] ?? ""] ?? "all";
   const effectiveQuery = mode === "all" ? trimmedQuery : trimmedQuery.slice(1).trim();
@@ -180,8 +189,41 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       .split(" ")
       .some((token) => token.includes(effectiveQuery.toLowerCase().split(" ")[0] as string));
 
+  const notationResults = useMemo(() => {
+    if (mode !== "notation" || !notationIndex) {
+      return [];
+    }
+    const needle = effectiveQuery.toLowerCase();
+    return notationIndex
+      .filter(
+        (move) =>
+          !needle ||
+          move.token.toLowerCase().includes(needle) ||
+          move.name.toLowerCase().includes(needle) ||
+          move.puzzleId.includes(needle),
+      )
+      .sort((a, b) => {
+        const rank = (move: NotationMove) => {
+          const token = move.token.toLowerCase();
+          if (token === needle) return 0;
+          if (needle && token.startsWith(needle)) return 1;
+          return 2;
+        };
+        return rank(a) - rank(b) || a.order - b.order;
+      });
+  }, [mode, notationIndex, effectiveQuery]);
+
+  const notationGroups = useMemo(
+    () =>
+      CONTENT_PUZZLE_IDS.map((puzzleId) => ({
+        puzzleId,
+        items: notationResults.filter((move) => move.puzzleId === puzzleId),
+      })).filter((group) => group.items.length > 0),
+    [notationResults],
+  );
+
   const visiblePages =
-    mode === "settings" || mode === "algorithms"
+    mode === "settings" || mode === "algorithms" || mode === "notation"
       ? []
       : effectiveQuery
         ? pages.filter((page) => matchesFirstToken(`${page.title} ${page.keywords}`))
@@ -248,7 +290,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   ];
 
   const visibleSettings =
-    mode === "pages" || mode === "algorithms"
+    mode === "pages" || mode === "algorithms" || mode === "notation"
       ? []
       : effectiveQuery
         ? settingsItems.filter((item) => matchesFirstToken(`${item.title} ${item.keywords}`))
@@ -266,6 +308,28 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         <Icon className="shrink-0" />
         <span>{item.title}</span>
         {item.checked ? <CheckIcon className="ml-auto shrink-0" /> : null}
+      </CommandItem>
+    );
+  }
+
+  function renderNotationItem(move: NotationMove) {
+    return (
+      <CommandItem
+        key={`${move.puzzleId}-${move.token}`}
+        value={`notation-${move.puzzleId}-${move.token}`}
+        onSelect={() =>
+          closeAndNavigate(
+            () =>
+              void navigate({
+                to: "/notation/$move",
+                params: { move: move.token },
+                search: { puzzle: move.puzzleId },
+              }),
+          )
+        }
+      >
+        <span className="shrink-0 font-mono font-medium">{move.token}</span>
+        <span className="truncate text-xs text-muted-foreground">{move.name}</span>
       </CommandItem>
     );
   }
@@ -321,6 +385,9 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           <span>
             <span className="font-mono font-medium text-foreground">#</span> pages
           </span>
+          <span>
+            <span className="font-mono font-medium text-foreground">/</span> notation
+          </span>
         </div>
         <CommandList className="max-h-80">
           <CommandEmpty>{t(language, "search.empty")}</CommandEmpty>
@@ -332,6 +399,11 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
             </CommandGroup>
           ) : trimmedQuery ? (
             <>
+              {notationGroups.map((group) => (
+                <CommandGroup key={group.puzzleId} heading={group.puzzleId}>
+                  {group.items.map(renderNotationItem)}
+                </CommandGroup>
+              ))}
               {algorithmGroups.map((group) => (
                 <CommandGroup key={group.puzzleId} heading={group.puzzleId}>
                   {group.items.map(renderAlgorithmItem)}
