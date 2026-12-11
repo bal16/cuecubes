@@ -77,6 +77,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var language=JSON.parse(localStorage.getItem("cuecubes:settings:v1")||"null")?.state?.language;if(language==="en"||language==="id"||language==="jv"){document.documentElement.lang=language;}}catch{}})();',
+          }}
+        />
         <HeadContent />
       </head>
       <body>
