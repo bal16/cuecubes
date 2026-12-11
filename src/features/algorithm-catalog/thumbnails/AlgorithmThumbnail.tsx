@@ -58,8 +58,10 @@ function ThreeByThreeThumbnail({ algorithm }: { algorithm: Algorithm }) {
       }
       const animator = new TwistyAnimatedSVG(kpuzzle, llSVG, mask);
       animator.drawPattern(pattern);
-      animator.svgElement.setAttribute("width", "100%");
-      animator.svgElement.setAttribute("height", "100%");
+      animator.wrapperElement.style.width = "100%";
+      animator.wrapperElement.style.height = "100%";
+      animator.svgElement.style.width = "100%";
+      animator.svgElement.style.height = "100%";
       animator.svgElement.style.display = "block";
       host.replaceChildren(animator.wrapperElement);
     })();
