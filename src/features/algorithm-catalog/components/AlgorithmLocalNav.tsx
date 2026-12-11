@@ -13,9 +13,11 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
+import { useSettingsStore } from "@/stores/settings-store";
+import { isContentPuzzleId, type PuzzleId } from "@/types/puzzle-id";
+
 import { localAlgorithmRepository } from "../api/algorithm-repository";
 import type { Algorithm, AlgorithmCategory } from "../types/algorithm";
-import type { PuzzleId } from "@/types/puzzle-id";
 
 const NAV_CATEGORIES_BY_PUZZLE: Partial<Record<PuzzleId, AlgorithmCategory[]>> = {
   "3x3x3": ["OLL", "PLL"],
@@ -25,8 +27,10 @@ const NAV_CATEGORIES_BY_PUZZLE: Partial<Record<PuzzleId, AlgorithmCategory[]>> =
 export function AlgorithmLocalNav() {
   const search = useRouterState({ select: (s) => s.location.search });
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const storedPuzzle = useSettingsStore((s) => s.activePuzzle);
   const params = new URLSearchParams(search);
-  const puzzle = (params.get("puzzle") ?? "3x3x3") as PuzzleId;
+  const puzzleParam = params.get("puzzle");
+  const puzzle: PuzzleId = isContentPuzzleId(puzzleParam) ? puzzleParam : storedPuzzle;
   const activeCategory = params.get("category") as AlgorithmCategory | null;
   const currentSlug = pathname.startsWith("/algorithms/") ? pathname.split("/")[2] : undefined;
 

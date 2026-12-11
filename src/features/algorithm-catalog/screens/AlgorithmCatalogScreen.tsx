@@ -18,11 +18,6 @@ export interface AlgorithmCatalogScreenProps {
   puzzleId: PuzzleId;
 }
 
-const PUZZLE_TABS: { label: string; value: PuzzleId }[] = [
-  { label: "3x3x3", value: "3x3x3" },
-  { label: "2x2x2", value: "2x2x2" },
-];
-
 const CATEGORY_TABS_BY_PUZZLE: Partial<
   Record<PuzzleId, { label: string; value?: AlgorithmCategory }[]>
 > = {
@@ -63,19 +58,6 @@ export function AlgorithmCatalogScreen({
         <p className="text-muted-foreground">
           {algorithms.length} algorithms for {puzzleId}.
         </p>
-      </div>
-
-      <div className="flex gap-1" role="group" aria-label="Puzzle">
-        {PUZZLE_TABS.map((tab) => (
-          <Link
-            key={tab.value}
-            to="/algorithms"
-            search={{ puzzle: tab.value, category: undefined }}
-            className={catalogTabClassName(puzzleId === tab.value)}
-          >
-            {tab.label}
-          </Link>
-        ))}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
