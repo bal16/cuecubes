@@ -141,9 +141,9 @@ the framework-mandated route files below.
   `catalog.filters.searchPlaceholder`, `viewer.controls.play`.
 - **localStorage keys**: `cuecubes:<kebab-feature>:v<n>` —
   `cuecubes:favorites:v1`, `cuecubes:mastered:v1`.
-- **Algorithm IDs**: `` `${puzzleId}-${slug}` `` — `3x3x3-oll-21`,
-  `3x3x3-pll-aa`, `2x2x2-oll-4`. **Notation IDs**: the move token itself —
-  `r`, `rw`, `m`.
+- **Entity IDs**: UUIDv7 strings (database primary keys). **Slugs**:
+  `` `${puzzleId}-${slug}` `` — `3x3x3-oll-21`, `3x3x3-pll-aa`,
+  `2x2x2-oll-4`. **Notation tokens**: the move itself — `r`, `rw`, `m`.
 - **Acronyms are treated as one word** in camel/PascalCase:
   `algorithmId` (not `algorithmID`), `CubeViewer`, `apiUrl`.
   All-caps acronyms survive only inside `UPPER_SNAKE_CASE` constants
@@ -162,10 +162,12 @@ the framework-mandated route files below.
 
 `cubing` is pre-1.0 and its `experimental*` surface may break on upgrade.
 
-- All `cubing/*` imports and all `experimental*` attribute/model access
+- All `cubing/twisty` imports and all `experimental*` attribute/model access
   (`experimental-setup-alg`, `experimental-stickering`,
   `experimentalModel.currentMoveInfo`, `timestampRequest`, …) live in **one**
   wrapper component: `src/components/cube/CubeViewer.tsx`. Nowhere else.
+  The one exception is the stable `cubing/alg` parser (`Alg`), which data
+  validation code and tests may import to parse/validate notation strings.
 - `CubeViewer` exposes a small typed prop surface (`puzzle`, `alg`,
   `setupAlg`, `stickering`, `visualization`, `backView`, `speed`,
   `onCurrentMove`, …). `puzzle` accepts any cubing.js `PuzzleID`
@@ -216,14 +218,14 @@ through the feature's data layer (`api/` hooks over a repository).
 ## Data conventions (CMS/database-ready datasets)
 
 - Algorithms live in `src/features/algorithm-catalog/data/algorithms.ts`
-  (or per-category JSON modules in the same folder): `puzzleId`, `id`,
-  `name`, `category`, `alg`, `setupAlg?`, `stickering?`, `recognition`,
-  `fingertricks?`, `mirrorOf?`, `order`.
+  (or per-category JSON modules in the same folder): `id` (UUIDv7),
+  `slug`, `puzzleId`, `name`, `category`, `alg`, `setupAlg?`,
+  `stickering?`, `recognition`, `fingertricks?`, `mirrorOf?`, `order`.
   Notation entries live in `src/features/notation/data/notation.ts` and
   also carry a `puzzleId` (MVP content is 3x3x3; the field exists from
   day one so a second puzzle never needs a schema migration).
 - **Puzzle-aware from day one**: every dataset entity carries `puzzleId`
-  (a cubing.js `PuzzleID` such as `"3x3x3"`). Entity `id`s are globally
+  (a cubing.js `PuzzleID` such as `"3x3x3"`). Entity `slug`s are globally
   unique and derived as `` `${puzzleId}-${slug}` `` (e.g. `3x3x3-oll-21`,
   `2x2x2-oll-4`), so detail URLs and cross-references (`mirrorOf`,
   `prerequisites`) never collide across puzzles. `stickering` is optional
@@ -252,8 +254,12 @@ only the repository implementation, never components or types:
   `Date`, `Map`/`Set`, React components, or icon references in domain
   types. Timestamps are ISO strings; absent values are `null`/omitted
   optional fields, never `undefined` sentinels.
-- **Stable identity**: every entity has an `id` slug that never changes
-  (never an array index). Relations reference ids (`mirrorOf`,
+- **Stable identity**: every entity has an `id` that is a UUIDv7
+  (RFC 9562, time-ordered) generated once at curation time and stored
+  literally in the dataset — it becomes the CMS/database primary key
+  unchanged. It never changes and is never an array index. A separate
+  human-readable `slug` (`` `${puzzleId}-${slug}` ``, e.g. `3x3x3-oll-21`)
+  is unique and used for URLs. Relations reference **slugs** (`mirrorOf`,
   `prerequisites: string[]`), never nested copies of other entities.
 - **Explicit ordering**: list order comes from the `order` field, never
   from file/array position.

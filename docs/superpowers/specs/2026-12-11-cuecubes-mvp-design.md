@@ -166,13 +166,17 @@ shuffled `setupAlg` + stickering as questions.)
 - `src/features/algorithm-catalog/data/algorithms.ts` (or per-category
   JSON modules in the same folder): 57 OLL + 21 PLL (all `3x3x3` for the
   MVP) with fields
-  `puzzleId,id,name,category,alg,setupAlg?,stickering?,recognition,fingertricks?,mirrorOf?,order`.
+  `id` (UUIDv7 primary key), `slug`, `puzzleId`, `name`, `category`,
+  `alg`, `setupAlg?`, `stickering?`, `recognition`, `fingertricks?`,
+  `mirrorOf?`, `order`.
   `setupAlg` is optional; when empty the detail uses `setup-anchor=end` only.
 - `src/features/notation/data/notation.ts`: basic + wide/slice/rotation
   moves: English name, meaning, single-move alg, combined examples.
 - **Puzzle-aware from day one** (user decision, 2026-12-11): MVP content
-  is 3x3x3, but every entity carries `puzzleId`, ids are
-  `` `${puzzleId}-${slug}` `` (e.g. `3x3x3-oll-21`), the catalog route
+  is 3x3x3, but every entity carries `puzzleId` and a UUIDv7 `id`
+  (database/CMS primary key) plus a human `slug`
+  `` `${puzzleId}-${slug}` `` (e.g. `3x3x3-oll-21`) used for URLs and
+  cross-references, the catalog route
   filters with `?puzzle=3x3x3` (default), `CubeViewer` accepts any
   cubing.js `PuzzleID`, and list thumbnails come from a per-puzzle
   strategy registry (`features/algorithm-catalog/thumbnails/`) — the
