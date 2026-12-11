@@ -1,5 +1,7 @@
 # CueCubes
 
+**English** | [Bahasa Indonesia](README.id.md)
+
 **Learn Rubik's-cube algorithms with interactive 3D playback.**
 
 [![License: Noncommercial](https://img.shields.io/badge/License-Noncommercial-blueviolet?style=flat-square)](LICENSE)
