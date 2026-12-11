@@ -18,8 +18,10 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { PuzzleSwitcher } from "@/components/layout/PuzzleSwitcher";
 import { useFavoritesStore } from "@/stores/favorites-store";
 import { useSettingsStore } from "@/stores/settings-store";
+import { isContentPuzzleId } from "@/types/puzzle-id";
 
 const NAV_ITEMS = [
   { label: "Home", to: "/", icon: House },
@@ -41,14 +43,31 @@ export function AppShell({
   localNavTitle?: string;
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const search = useRouterState({ select: (s) => s.location.search });
   const [showGlobal, setShowGlobal] = useState(false);
   const autoplay = useSettingsStore((s) => s.autoplay);
   const setAutoplay = useSettingsStore((s) => s.setAutoplay);
+  const activePuzzle = useSettingsStore((s) => s.activePuzzle);
+  const setActivePuzzle = useSettingsStore((s) => s.setActivePuzzle);
 
   useEffect(() => {
     void useSettingsStore.persist.rehydrate();
     void useFavoritesStore.persist.rehydrate();
   }, []);
+
+  useEffect(() => {
+    const puzzleParam = new URLSearchParams(search).get("puzzle");
+    if (isContentPuzzleId(puzzleParam)) {
+      setActivePuzzle(puzzleParam);
+      return;
+    }
+    if (pathname.startsWith("/algorithms/")) {
+      const slugPuzzle = pathname.split("/")[2]?.split("-")[0];
+      if (isContentPuzzleId(slugPuzzle)) {
+        setActivePuzzle(slugPuzzle);
+      }
+    }
+  }, [pathname, search, setActivePuzzle]);
 
   useEffect(() => {
     setShowGlobal(false);
@@ -63,6 +82,7 @@ export function AppShell({
           <span className="truncate px-2 py-1 text-base font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
             CueCubes
           </span>
+          <PuzzleSwitcher />
         </SidebarHeader>
         <SidebarContent>
           {showingLocal ? (
@@ -89,7 +109,13 @@ export function AppShell({
                       <SidebarMenuItem key={item.to}>
                         <SidebarMenuButton
                           tooltip={item.label}
-                          render={<Link to={item.to} />}
+                          render={
+                            item.to === "/notation" ? (
+                              <Link to="/notation" search={{ puzzle: activePuzzle }} />
+                            ) : (
+                              <Link to={item.to} />
+                            )
+                          }
                           onClick={() => setShowGlobal(false)}
                         >
                           <Icon />
