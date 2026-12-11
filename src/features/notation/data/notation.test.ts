@@ -15,6 +15,7 @@ describe("notation dataset", () => {
     expect(count("2x2x2")).toBe(9);
     expect(count("pyraminx")).toBe(11);
     expect(count("megaminx")).toBe(11);
+    expect(count("4x4x4")).toBe(21);
   });
 
   it("parses every base token and its prime/double variants", () => {

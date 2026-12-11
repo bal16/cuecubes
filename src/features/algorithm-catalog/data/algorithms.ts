@@ -3,7 +3,7 @@ import type { Algorithm } from "../types/algorithm";
 /** Bump on shape change. */
 export const DATASET_VERSION = 1;
 
-// Source: Speedsolving wiki OLL/PLL and Pyraminx algorithms (accessed 2026-12-11) and OLL/PBL (2x2x2), first-listed alg per case, pre-AUF stripped, repeats expanded; Megaminx last-layer sets (EO/CO/EP/CP) from SpeedCubeDB. Every 2x2x2, Pyraminx and Megaminx alg was verified on the cubing.js kpuzzle to produce its named case effect. (Megaminx CP 8 includes a whole-cube rotation setup; a few Megaminx LL algs rotate uniform pentagon centers, which is invisible.; Megaminx recognition text is derived from each case's orientation/permutation pattern around the last face on the cubing.js kpuzzle.)
+// Source: Speedsolving wiki OLL/PLL and Pyraminx algorithms (accessed 2026-12-11) and OLL/PBL (2x2x2), first-listed alg per case, pre-AUF stripped, repeats expanded; Megaminx last-layer sets (EO/CO/EP/CP) from SpeedCubeDB. Every 2x2x2, Pyraminx and Megaminx alg was verified on the cubing.js kpuzzle to produce its named case effect. (Megaminx CP 8 includes a whole-cube rotation setup; a few Megaminx LL algs rotate uniform pentagon centers, which is invisible.; Megaminx recognition text is derived from each case's orientation/permutation pattern around the last face on the cubing.js kpuzzle. 4x4x4 reduction core algs verified on the cubing.js kpuzzle for their primary edge effect; centers are same-color pieces, so center permutation alone is not a visible effect.)
 export const ALGORITHMS: Algorithm[] = [
   {
     id: "01a2626d-4c5f-76b6-a2a5-69f36c0262f6",
@@ -1526,5 +1526,43 @@ export const ALGORITHMS: Algorithm[] = [
     recognition:
       "Corner permutation case: this routine also rotates the whole puzzle mid-algorithm, so match the case by the thumbnail pattern rather than by fixed corners.",
     order: 32,
+  },
+  {
+    id: "01a263dd-3e17-7000-ac3b-9b1f434c5732",
+    slug: "4x4x4-edges-pairing-trigger",
+    puzzleId: "4x4x4",
+    name: "Pairing Trigger",
+    aliases: ["Slice Trigger"],
+    category: "EDGES",
+    alg: "Rw U Rw'",
+    recognition:
+      "Slice trigger for pairing edges: stage both pieces of a dedge in the right slice, then this cycles the inner piece up beside its partner. Mirror with Rw' U' Rw on the left slice.",
+    order: 1,
+  },
+  {
+    id: "01a263dd-3e17-7100-b316-82028f8da4c0",
+    slug: "4x4x4-edges-flip-inner",
+    puzzleId: "4x4x4",
+    name: "Flip Inner Edge",
+    aliases: ["OLL Parity", "Slice Flip"],
+    category: "EDGES",
+    alg: "2R' U2 2L F2 2L' F2 2R2 U2 2R U2 2R' U2 F2 2R2 F2",
+    stickering: "OLL",
+    recognition:
+      "Flips the inner edge of a dedge without disturbing the corners. Held on the UF dedge in the 3x3 stage, the same flip is the OLL parity algorithm.",
+    order: 2,
+  },
+  {
+    id: "01a263dd-3e17-7200-bad5-32cc1fc977bc",
+    slug: "4x4x4-parity-pll",
+    puzzleId: "4x4x4",
+    name: "PLL Parity",
+    aliases: ["Parity Alg"],
+    category: "PARITY",
+    alg: "Rw2 U2 Rw2 Uw2 Rw2 Uw2",
+    stickering: "LL",
+    recognition:
+      "Swaps the two inner edges of the top dedges: the parity case where a 3x3 PLL looks impossible. Rotate the top layer first so the swapped dedges sit on the edge slots your PLL expects.",
+    order: 1,
   },
 ];

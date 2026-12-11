@@ -1,6 +1,16 @@
 import type { PuzzleId } from "@/types/puzzle-id";
 
-export type AlgorithmCategory = "OLL" | "PLL" | "PBL" | "LL" | "COLL" | "ZBLL" | "CMLL" | "F2L";
+export type AlgorithmCategory =
+  | "OLL"
+  | "PLL"
+  | "PBL"
+  | "LL"
+  | "EDGES"
+  | "PARITY"
+  | "COLL"
+  | "ZBLL"
+  | "CMLL"
+  | "F2L";
 
 export interface Algorithm {
   /** UUIDv7; generated once, stored literally. */
