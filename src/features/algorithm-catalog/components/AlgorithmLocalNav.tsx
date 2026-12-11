@@ -1,36 +1,114 @@
-import { useRouterState, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
 
+import { CaretRight } from "@phosphor-icons/react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { cn } from "cn";
+
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+} from "@/components/ui/sidebar";
+import { localAlgorithmRepository } from "../api/algorithm-repository";
+import type { Algorithm, AlgorithmCategory } from "../types/algorithm";
 import type { PuzzleId } from "@/types/puzzle-id";
 
-const LINK_CLASS_NAME =
-  "flex h-9 items-center gap-2.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 aria-[current=page]:bg-muted aria-[current=page]:text-foreground";
-
-const CATEGORY_LINKS = [
-  { label: "All algorithms", category: undefined },
-  { label: "OLL", category: "OLL" },
-  { label: "PLL", category: "PLL" },
-] as const;
+const NAV_CATEGORIES: AlgorithmCategory[] = ["OLL", "PLL"];
 
 export function AlgorithmLocalNav() {
   const search = useRouterState({ select: (s) => s.location.search });
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const params = new URLSearchParams(search);
-  const activeCategory = params.get("category") ?? undefined;
   const puzzle = (params.get("puzzle") ?? "3x3x3") as PuzzleId;
+  const activeCategory = params.get("category") as AlgorithmCategory | null;
+  const currentSlug = pathname.startsWith("/algorithms/") ? pathname.split("/")[2] : undefined;
+
+  const [algorithms, setAlgorithms] = useState<Algorithm[]>([]);
+  const [openOverrides, setOpenOverrides] = useState<Partial<Record<AlgorithmCategory, boolean>>>(
+    {},
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    void localAlgorithmRepository.list({ puzzleId: puzzle }).then((list) => {
+      if (!cancelled) {
+        setAlgorithms(list);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [puzzle]);
+
+  const grouped = useMemo(() => {
+    const groups = new Map<AlgorithmCategory, Algorithm[]>(
+      NAV_CATEGORIES.map((category) => [category, []]),
+    );
+    for (const algorithm of algorithms) {
+      groups.get(algorithm.category)?.push(algorithm);
+    }
+    return NAV_CATEGORIES.map((category) => ({
+      category,
+      algorithms: groups.get(category) ?? [],
+    }));
+  }, [algorithms]);
+
+  const autoOpenCategory =
+    activeCategory && NAV_CATEGORIES.includes(activeCategory)
+      ? activeCategory
+      : algorithms.find((algorithm) => algorithm.slug === currentSlug)?.category;
+
+  function isOpen(category: AlgorithmCategory): boolean {
+    return openOverrides[category] ?? autoOpenCategory === category;
+  }
+
+  function handleOpenChange(category: AlgorithmCategory, open: boolean) {
+    setOpenOverrides((previous) => ({ ...previous, [category]: open }));
+  }
 
   return (
-    <ul className="space-y-1 px-2">
-      {CATEGORY_LINKS.map((item) => (
-        <li key={item.label}>
-          <Link
-            to="/algorithms"
-            search={{ puzzle, category: item.category }}
-            aria-current={activeCategory === item.category ? "page" : undefined}
-            className={`${LINK_CLASS_NAME} w-full`}
+    <SidebarMenu className="px-2">
+      {grouped.map(({ category, algorithms: categoryAlgorithms }) => (
+        <SidebarMenuItem key={category}>
+          <Collapsible
+            open={isOpen(category)}
+            onOpenChange={(open) => handleOpenChange(category, open)}
           >
-            {item.label}
-          </Link>
-        </li>
+            <CollapsibleTrigger render={<SidebarMenuButton tooltip={category} />}>
+              <CaretRight
+                className={cn(
+                  "transition-transform motion-reduce:transition-none",
+                  isOpen(category) && "rotate-90",
+                )}
+              />
+              <span>{category}</span>
+              {categoryAlgorithms.length > 0 ? (
+                <span className="ml-auto text-xs text-muted-foreground tabular-nums">
+                  {categoryAlgorithms.length}
+                </span>
+              ) : null}
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <SidebarMenuSub>
+                {categoryAlgorithms.map((algorithm) => (
+                  <SidebarMenuSubItem key={algorithm.id}>
+                    <SidebarMenuSubButton
+                      render={<Link to="/algorithms/$id" params={{ id: algorithm.slug }} />}
+                      isActive={algorithm.slug === currentSlug}
+                    >
+                      <span>{algorithm.name}</span>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                ))}
+              </SidebarMenuSub>
+            </CollapsibleContent>
+          </Collapsible>
+        </SidebarMenuItem>
       ))}
-    </ul>
+    </SidebarMenu>
   );
 }
