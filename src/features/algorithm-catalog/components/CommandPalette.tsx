@@ -1,13 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
+  CheckIcon,
+  CubeIcon,
   HeartIcon,
   HouseIcon,
+  MoonIcon,
+  PlayIcon,
   SquaresFourIcon,
+  SunIcon,
   TextAaIcon,
   TimerIcon,
+  TranslateIcon,
 } from "@phosphor-icons/react";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 
 import {
   Command,
@@ -21,7 +27,7 @@ import {
 import { t } from "@/i18n/messages";
 import { useFavoritesStore } from "@/stores/favorites-store";
 import { useSettingsStore } from "@/stores/settings-store";
-import { CONTENT_PUZZLE_IDS } from "@/types/puzzle-id";
+import { CONTENT_PUZZLE_IDS, type ContentPuzzleId } from "@/types/puzzle-id";
 
 import { localAlgorithmRepository } from "../api/algorithm-repository";
 import type { Algorithm } from "../types/algorithm";
@@ -32,10 +38,33 @@ export interface CommandPaletteProps {
   onOpenChange: (open: boolean) => void;
 }
 
+interface SettingsItem {
+  id: string;
+  title: string;
+  icon: typeof CubeIcon;
+  keywords: string;
+  checked: boolean;
+  keepOpen: boolean;
+  run: () => void;
+}
+
+const LANGUAGE_ITEMS: { code: "en" | "id" | "jv"; label: string }[] = [
+  { code: "en", label: "English" },
+  { code: "id", label: "Bahasa Indonesia" },
+  { code: "jv", label: "Basa Jawa" },
+];
+
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const navigate = useNavigate();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const language = useSettingsStore((s) => s.language);
+  const setLanguage = useSettingsStore((s) => s.setLanguage);
   const activePuzzle = useSettingsStore((s) => s.activePuzzle);
+  const setActivePuzzle = useSettingsStore((s) => s.setActivePuzzle);
+  const theme = useSettingsStore((s) => s.theme);
+  const setTheme = useSettingsStore((s) => s.setTheme);
+  const autoplay = useSettingsStore((s) => s.autoplay);
+  const setAutoplay = useSettingsStore((s) => s.setAutoplay);
   const favoriteIds = useFavoritesStore((s) => s.favoriteIds);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState<Algorithm[] | null>(null);
@@ -144,6 +173,91 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       )
     : pages;
 
+  function selectPuzzle(puzzleId: ContentPuzzleId) {
+    setActivePuzzle(puzzleId);
+    if (pathname.startsWith("/algorithms")) {
+      void navigate({
+        to: "/algorithms",
+        search: { puzzle: puzzleId, category: undefined },
+      });
+    } else if (pathname.startsWith("/notation")) {
+      void navigate({ to: "/notation", search: { puzzle: puzzleId } });
+    }
+  }
+
+  const settingsItems: SettingsItem[] = [
+    ...CONTENT_PUZZLE_IDS.map((puzzleId) => ({
+      id: `puzzle-${puzzleId}`,
+      title: `Puzzle: ${puzzleId}`,
+      icon: CubeIcon,
+      keywords: `puzzle switch switcher ${puzzleId}`,
+      checked: puzzleId === activePuzzle,
+      keepOpen: false,
+      run: () => selectPuzzle(puzzleId),
+    })),
+    {
+      id: "theme-dark",
+      title: "Dark mode",
+      icon: MoonIcon,
+      keywords: "theme dark mode gelap",
+      checked: theme === "dark",
+      keepOpen: true,
+      run: () => setTheme("dark"),
+    },
+    {
+      id: "theme-light",
+      title: "Light mode",
+      icon: SunIcon,
+      keywords: "theme light mode terang",
+      checked: theme === "light",
+      keepOpen: true,
+      run: () => setTheme("light"),
+    },
+    {
+      id: "autoplay",
+      title: "Autoplay",
+      icon: PlayIcon,
+      keywords: "autoplay animation playback",
+      checked: autoplay,
+      keepOpen: true,
+      run: () => setAutoplay(!autoplay),
+    },
+    ...LANGUAGE_ITEMS.map((item) => ({
+      id: `language-${item.code}`,
+      title: item.label,
+      icon: TranslateIcon,
+      keywords: `language ${item.label}`,
+      checked: language === item.code,
+      keepOpen: true,
+      run: () => setLanguage(item.code),
+    })),
+  ];
+
+  const visibleSettings = trimmedQuery
+    ? settingsItems.filter((item) =>
+        `${item.title} ${item.keywords}`
+          .toLowerCase()
+          .split(" ")
+          .some((token) => token.includes(trimmedQuery.toLowerCase().split(" ")[0] as string)),
+      )
+    : settingsItems;
+
+  function renderSettingsItem(item: SettingsItem) {
+    const Icon = item.icon;
+    return (
+      <CommandItem
+        key={item.id}
+        value={`setting-${item.id}`}
+        keywords={[item.keywords]}
+        onSelect={() => (item.keepOpen ? item.run() : closeAndNavigate(item.run))}
+      >
+        <Icon className="shrink-0" />
+        <span>{item.title}</span>
+        {item.checked ? <CheckIcon className="ml-auto shrink-0" /> : null}
+      </CommandItem>
+    );
+  }
+
   function renderAlgorithmItem(algorithm: Algorithm) {
     return (
       <CommandItem
@@ -217,6 +331,11 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   })}
                 </CommandGroup>
               ) : null}
+              {visibleSettings.length > 0 ? (
+                <CommandGroup heading="Site settings">
+                  {visibleSettings.map(renderSettingsItem)}
+                </CommandGroup>
+              ) : null}
             </>
           ) : (
             <>
@@ -239,6 +358,9 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                     </CommandItem>
                   );
                 })}
+              </CommandGroup>
+              <CommandGroup heading="Site settings">
+                {visibleSettings.map(renderSettingsItem)}
               </CommandGroup>
             </>
           )}
