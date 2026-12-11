@@ -47,7 +47,7 @@ export function AlgorithmCatalogScreen({
         <p className="text-muted-foreground">{algorithms.length} algorithms for 3x3x3.</p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-1" role="group" aria-label="Category">
           {CATEGORY_TABS.map((tab) => (
             <Link
