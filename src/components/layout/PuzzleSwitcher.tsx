@@ -59,7 +59,7 @@ export function PuzzleSwitcher() {
             type="button"
             variant="ghost"
             size="sm"
-            className="w-full justify-start gap-2 px-2"
+            className="hatch-behind-hover w-full justify-start gap-2 border-2 border-foreground/60 px-2"
             aria-label={`Puzzle: ${displayedPuzzle}. Switch puzzle`}
           />
         }
