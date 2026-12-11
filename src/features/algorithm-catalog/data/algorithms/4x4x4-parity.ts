@@ -12,6 +12,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Swaps the two inner edges of the top dedges: the parity case where a 3x3 PLL looks impossible. Rotate the top layer first so the swapped dedges sit on the edge slots your PLL expects.",
+      id: "Menukar dua inner edge dedge atas: kasus parity di mana PLL 3x3 terlihat mustahil. Putar layer atas dulu agar dedge yang tertukar berada di slot edge yang diharapkan PLL-mu.",
+      jv: "Ijolan loro inner edge dedge ndhuwur: kasus parity ing ngendi PLL 3x3 katon mokal. Putera lapisan ndhuwur dhisik supaya dedge sing ijolan manggon ing slot edge sing dikarepake PLL-mu.",
     },
     order: 1,
   },
@@ -25,6 +27,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "OPP Parity parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "OPP Parity kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "OPP Parity kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 2,
   },
@@ -38,6 +42,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Adj Parity parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "Adj Parity kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "Adj Parity kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 3,
   },
@@ -51,6 +57,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "CwO parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "CwO kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "CwO kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 4,
   },
@@ -64,6 +72,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "W parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "W kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "W kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 5,
   },
@@ -77,6 +87,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Pj parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "Pj kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "Pj kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 6,
   },
@@ -90,6 +102,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Ba parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "Ba kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "Ba kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 7,
   },
@@ -103,6 +117,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Db parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "Db kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "Db kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 8,
   },
@@ -116,6 +132,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Pa parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "Pa kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "Pa kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 9,
   },
@@ -129,6 +147,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Pb parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "Pb kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "Pb kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 10,
   },
@@ -142,6 +162,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Diag C parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "Diag C kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "Diag C kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 11,
   },
@@ -155,6 +177,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Sa parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "Sa kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "Sa kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 12,
   },
@@ -168,6 +192,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Sb parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "Sb kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "Sb kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 13,
   },
@@ -181,6 +207,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "X parity case: with its setup, the core parity algorithm swaps the inner edges so the PLL pattern becomes solvable.",
+      id: "X kasus parity: dengan setupnya, algoritma parity inti menukar inner edge sehingga pola PLL bisa diselesaikan.",
+      jv: "X kasus parity: kanthi setup-e, algoritma parity inti ijolan inner edge supaya pola PLL bisa dirampungna.",
     },
     order: 14,
   },

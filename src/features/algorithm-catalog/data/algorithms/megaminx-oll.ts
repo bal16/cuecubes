@@ -10,7 +10,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "L R U R' U' R' F R F' L'",
     stickering: "OLL",
-    recognition: { en: "Last-face orientation: two edges flipped." },
+    recognition: {
+      en: "Last-face orientation: two edges flipped.",
+      id: "Orientasi face terakhir: dua edge terbalik.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik.",
+    },
     order: 1,
   },
   {
@@ -23,6 +27,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 2,
   },
@@ -34,7 +40,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R' U' R U' R' U2 R",
     stickering: "OLL",
-    recognition: { en: "Last-face orientation: three corners twisted counter-clockwise." },
+    recognition: {
+      en: "Last-face orientation: three corners twisted counter-clockwise.",
+      id: "Orientasi face terakhir: tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Orientasi face pungkasan: telu corner kapluntir nglawan arah puteran jam.",
+    },
     order: 3,
   },
   {
@@ -47,6 +57,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: four corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Orientasi face terakhir: empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 4,
   },
@@ -60,6 +72,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: five corners twisted (1 clockwise, 4 counter-clockwise).",
+      id: "Orientasi face terakhir: lima corner terpelintir (1 searah jarum jam, 4 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: lima corner kapluntir (1 searah jarum jam, 4 nglawan arah puteran jam).",
     },
     order: 5,
   },
@@ -74,6 +88,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 6,
   },
@@ -88,6 +104,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 7,
   },
@@ -102,6 +120,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 8,
   },
@@ -116,6 +136,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 9,
   },
@@ -130,6 +152,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 10,
   },
@@ -144,6 +168,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 11,
   },
@@ -158,6 +184,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted counter-clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 12,
   },
@@ -172,6 +200,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir searah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir searah jarum jam.",
     },
     order: 13,
   },
@@ -186,6 +216,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir searah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir searah jarum jam.",
     },
     order: 14,
   },
@@ -200,6 +232,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir searah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir searah jarum jam.",
     },
     order: 15,
   },
@@ -214,6 +248,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted counter-clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 16,
   },
@@ -228,6 +264,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir searah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir searah jarum jam.",
     },
     order: 17,
   },
@@ -242,6 +280,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; four corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 18,
   },
@@ -256,6 +296,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; four corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 19,
   },
@@ -270,6 +312,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; four corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 20,
   },
@@ -284,6 +328,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; five corners twisted (1 clockwise, 4 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; lima corner terpelintir (1 searah jarum jam, 4 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; lima corner kapluntir (1 searah jarum jam, 4 nglawan arah puteran jam).",
     },
     order: 21,
   },
@@ -298,6 +344,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 22,
   },
@@ -312,6 +360,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 23,
   },
@@ -326,6 +376,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 24,
   },
@@ -340,6 +392,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 25,
   },
@@ -354,6 +408,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 26,
   },
@@ -368,6 +424,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; two corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 27,
   },
@@ -382,6 +440,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted counter-clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 28,
   },
@@ -396,6 +456,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted counter-clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 29,
   },
@@ -410,6 +472,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted counter-clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 30,
   },
@@ -424,6 +488,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir searah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir searah jarum jam.",
     },
     order: 31,
   },
@@ -438,6 +504,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; three corners twisted counter-clockwise.",
+      id: "Orientasi face terakhir: dua edge terbalik; tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 32,
   },
@@ -452,6 +520,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; four corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 33,
   },
@@ -466,6 +536,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; four corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 34,
   },
@@ -480,6 +552,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; four corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 35,
   },
@@ -494,6 +568,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Last-face orientation: two edges flipped; five corners twisted (1 clockwise, 4 counter-clockwise).",
+      id: "Orientasi face terakhir: dua edge terbalik; lima corner terpelintir (1 searah jarum jam, 4 berlawanan arah jarum jam).",
+      jv: "Orientasi face pungkasan: loro edge kuwalik; lima corner kapluntir (1 searah jarum jam, 4 nglawan arah puteran jam).",
     },
     order: 36,
   },

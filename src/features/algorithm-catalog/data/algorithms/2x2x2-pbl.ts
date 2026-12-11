@@ -11,6 +11,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Permutes both layers at once: the top layer swaps one adjacent pair, the bottom is already solved.",
+      id: "Mempermutasi kedua layer sekaligus: layer atas menukar sepasang berdekatan, layer bawah sudah solved.",
+      jv: "Muter loro lapisan bebarengan: lapisan ndhuwur ijolan sepasang jejer, lapisan ngisor wis rampung.",
     },
     order: 1,
   },
@@ -22,7 +24,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PBL",
     alg: "R U' R' U' F2 U' R U R' U F2",
     stickering: "PLL",
-    recognition: { en: "Top layer swaps opposite corners; the bottom layer is already solved." },
+    recognition: {
+      en: "Top layer swaps opposite corners; the bottom layer is already solved.",
+      id: "Layer atas menukar corner berlawanan; layer bawah sudah solved.",
+      jv: "Lapisan ndhuwur ijolan corner adoh-adhoan; lapisan ngisor wis rampung.",
+    },
     order: 2,
   },
   {
@@ -33,7 +39,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PBL",
     alg: "R2 U' B2 U2 R2 U' R2",
     stickering: "PLL",
-    recognition: { en: "One adjacent pair is swapped on the top layer and one on the bottom." },
+    recognition: {
+      en: "One adjacent pair is swapped on the top layer and one on the bottom.",
+      id: "Sepasang berdekatan tertukar di layer atas dan sepasang di layer bawah.",
+      jv: "Sepasang jejer ijolan ing lapisan ndhuwur lan sepasang ing lapisan ngisor.",
+    },
     order: 3,
   },
   {
@@ -44,7 +54,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PBL",
     alg: "R2 F2 R2",
     stickering: "PLL",
-    recognition: { en: "Opposite corners are swapped on both layers." },
+    recognition: {
+      en: "Opposite corners are swapped on both layers.",
+      id: "Corner berlawanan tertukar di kedua layer.",
+      jv: "Corner adoh-adhoan ijolan ing loro lapisan.",
+    },
     order: 4,
   },
   {
@@ -57,6 +71,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Top layer swaps an adjacent pair while the bottom swaps an opposite pair.",
+      id: "Layer atas menukar sepasang berdekatan sementara layer bawah menukar sepasang berlawanan.",
+      jv: "Lapisan ndhuwur ijolan sepasang jejer, dene lapisan ngisor ijolan sepasang adoh-adhoan.",
     },
     order: 5,
   },
@@ -70,6 +86,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Top layer swaps an opposite pair while the bottom swaps an adjacent pair.",
+      id: "Layer atas menukar sepasang berlawanan sementara layer bawah menukar sepasang berdekatan.",
+      jv: "Lapisan ndhuwur ijolan sepasang adoh-adhoan, dene lapisan ngisor ijolan sepasang jejer.",
     },
     order: 6,
   },
@@ -83,6 +101,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Only the bottom layer needs work: one adjacent pair is swapped, the top is already solved.",
+      id: "Hanya layer bawah yang perlu dibenahi: sepasang berdekatan tertukar, layer atas sudah solved.",
+      jv: "Mung lapisan ngisor sing kudu didandani: sepasang jejer ijolan, lapisan ndhuwur wis rampung.",
     },
     order: 7,
   },
@@ -96,6 +116,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Only the bottom layer needs work: opposite corners are swapped, the top is already solved.",
+      id: "Hanya layer bawah yang perlu dibenahi: corner berlawanan tertukar, layer atas sudah solved.",
+      jv: "Mung lapisan ngisor sing kudu didandani: corner adoh-adhoan ijolan, lapisan ndhuwur wis rampung.",
     },
     order: 8,
   },

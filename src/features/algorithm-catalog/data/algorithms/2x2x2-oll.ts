@@ -10,7 +10,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U R U2' R'",
     stickering: "OLL",
-    recognition: { en: "Sune case: three top corners show the U color, the fourth is twisted." },
+    recognition: {
+      en: "Sune case: three top corners show the U color, the fourth is twisted.",
+      id: "Kasus Sune: tiga corner atas menunjukkan warna U, yang keempat terpelintir.",
+      jv: "Kasus Sune: telu corner ndhuwur nuduhake warna U, sing kapapat kapluntir.",
+    },
     order: 1,
   },
   {
@@ -22,7 +26,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U2 R' U' R U' R'",
     stickering: "OLL",
-    recognition: { en: "Anti-Sune case: the mirror of Sune, one corner twisted the other way." },
+    recognition: {
+      en: "Anti-Sune case: the mirror of Sune, one corner twisted the other way.",
+      id: "Kasus Anti-Sune: cerminan dari Sune, satu corner terpelintir ke arah sebaliknya.",
+      jv: "Kasus Anti-Sune: pangilon saka Sune, siji corner kapluntir arah kosok baline.",
+    },
     order: 2,
   },
   {
@@ -35,6 +43,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "L case: two diagonal corners are already oriented, the other two are twisted.",
+      id: "Kasus L: dua corner diagonal sudah terorientasi, dua lainnya terpelintir.",
+      jv: "Kasus L: loro corner diagonal wis terorientasi, loro liyane kapluntir.",
     },
     order: 3,
   },
@@ -48,6 +58,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "U case: two adjacent corners are oriented, the other two are twisted in opposite directions.",
+      id: "Kasus U: dua corner berdekatan terorientasi, dua lainnya terpelintir ke arah berlawanan.",
+      jv: "Kasus U: loro corner jejer terorientasi, loro liyane kapluntir arah kosok baline.",
     },
     order: 4,
   },
@@ -60,7 +72,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R2 U2' R' U2 R2",
     stickering: "OLL",
-    recognition: { en: "H case: all four corners are twisted, cousins of the 3x3 H pattern." },
+    recognition: {
+      en: "H case: all four corners are twisted, cousins of the 3x3 H pattern.",
+      id: "Kasus H: keempat corner terpelintir, kerabat pola H 3x3.",
+      jv: "Kasus H: patang corner kabeh kapluntir, sedulure pola H 3x3.",
+    },
     order: 5,
   },
   {
@@ -72,7 +88,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "R U R' U' R' F R F'",
     stickering: "OLL",
-    recognition: { en: "T case: two corners oriented, two twisted, in the Sune family of shapes." },
+    recognition: {
+      en: "T case: two corners oriented, two twisted, in the Sune family of shapes.",
+      id: "Kasus T: dua corner terorientasi, dua terpelintir, dari keluarga bentuk Sune.",
+      jv: "Kasus T: loro corner terorientasi, loro kapluntir, saka kulawarga wangun Sune.",
+    },
     order: 6,
   },
   {
@@ -86,6 +106,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Pi case: every corner is twisted; the algorithm flips all four into place.",
+      id: "Kasus Pi: setiap corner terpelintir; algoritmanya membalik keempatnya ke tempat.",
+      jv: "Kasus Pi: saben corner kapluntir; algoritmane mbalik patang-corner ing panggonane.",
     },
     order: 7,
   },

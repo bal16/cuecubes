@@ -11,6 +11,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Edge orientation case: two edges are flipped; they sit separated by solved pieces.",
+      id: "Kasus orientasi edge: dua edge terbalik; keduanya terpisah oleh piece yang sudah solved.",
+      jv: "Kasus orientasi edge: loro edge kuwalik; loro-lorone kapisah piece sing wis rampung.",
     },
     order: 1,
   },
@@ -22,7 +24,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "LL",
     alg: "F U R U' R' F'",
     stickering: "LL",
-    recognition: { en: "Edge orientation case: two edges are flipped; they sit side by side." },
+    recognition: {
+      en: "Edge orientation case: two edges are flipped; they sit side by side.",
+      id: "Kasus orientasi edge: dua edge terbalik; keduanya berdampingan.",
+      jv: "Kasus orientasi edge: loro edge kuwalik; loro-lorone jejer.",
+    },
     order: 2,
   },
   {
@@ -33,7 +39,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "LL",
     alg: "F R U2 R2' F R F' U2' F'",
     stickering: "LL",
-    recognition: { en: "Edge orientation case: four of the five edges are flipped (all but one)." },
+    recognition: {
+      en: "Edge orientation case: four of the five edges are flipped (all but one).",
+      id: "Kasus orientasi edge: empat dari lima edge terbalik (semua kecuali satu).",
+      jv: "Kasus orientasi edge: patang saka lima edge kuwalik (kabeh kajaba siji).",
+    },
     order: 3,
   },
   {
@@ -46,6 +56,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: two corners are twisted (1 clockwise, 1 counter-clockwise; in ring order starting at the first twisted corner: counter-clockwise, then clockwise); the twisted corners sit side by side.",
+      id: "Kasus orientasi corner: dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: berlawanan arah jarum jam, lalu searah jarum jam); corner yang terpelintir posisinya berdampingan.",
+      jv: "Kasus orientasi corner-e: loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: nglawan arah puteran jam, banjur searah jarum jam); corner sing kapuntir posisine jejer.",
     },
     order: 4,
   },
@@ -59,6 +71,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: two corners are twisted (1 clockwise, 1 counter-clockwise; in ring order starting at the first twisted corner: counter-clockwise, then clockwise); the twisted corners sit side by side.",
+      id: "Kasus orientasi corner: dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: berlawanan arah jarum jam, lalu searah jarum jam); corner yang terpelintir posisinya berdampingan.",
+      jv: "Kasus orientasi corner-e: loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: nglawan arah puteran jam, banjur searah jarum jam); corner sing kapuntir posisine jejer.",
     },
     order: 5,
   },
@@ -72,6 +86,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: two corners are twisted (1 clockwise, 1 counter-clockwise; in ring order starting at the first twisted corner: counter-clockwise, then clockwise); the twisted corners sit separated by solved pieces.",
+      id: "Kasus orientasi corner: dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: berlawanan arah jarum jam, lalu searah jarum jam); corner yang terpelintir posisinya terpisah oleh piece yang sudah solved.",
+      jv: "Kasus orientasi corner-e: loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: nglawan arah puteran jam, banjur searah jarum jam); corner sing kapuntir posisine kapisah piece sing wis rampung.",
     },
     order: 6,
   },
@@ -85,6 +101,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: two corners are twisted (1 clockwise, 1 counter-clockwise; in ring order starting at the first twisted corner: clockwise, then counter-clockwise); the twisted corners sit separated by solved pieces.",
+      id: "Kasus orientasi corner: dua corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: searah jarum jam, lalu berlawanan arah jarum jam); corner yang terpelintir posisinya terpisah oleh piece yang sudah solved.",
+      jv: "Kasus orientasi corner-e: loro corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: searah jarum jam, banjur nglawan arah puteran jam); corner sing kapuntir posisine kapisah piece sing wis rampung.",
     },
     order: 7,
   },
@@ -98,6 +116,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: three corners are twisted clockwise; the twisted corners sit in a row of three.",
+      id: "Kasus orientasi corner: tiga corner terpelintir searah jarum jam; corner yang terpelintir posisinya tiga berturutan.",
+      jv: "Kasus orientasi corner-e: telu corner kapluntir searah jarum jam; corner sing kapuntir posisine telu jejer.",
     },
     order: 8,
   },
@@ -111,6 +131,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: three corners are twisted counter-clockwise; the twisted corners sit in a row of three.",
+      id: "Kasus orientasi corner: tiga corner terpelintir berlawanan arah jarum jam; corner yang terpelintir posisinya tiga berturutan.",
+      jv: "Kasus orientasi corner-e: telu corner kapluntir nglawan arah puteran jam; corner sing kapuntir posisine telu jejer.",
     },
     order: 9,
   },
@@ -124,6 +146,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: three corners are twisted counter-clockwise; the twisted corners sit as a pair plus one apart.",
+      id: "Kasus orientasi corner: tiga corner terpelintir berlawanan arah jarum jam; corner yang terpelintir posisinya sepasang plus satu terpisah.",
+      jv: "Kasus orientasi corner-e: telu corner kapluntir nglawan arah puteran jam; corner sing kapuntir posisine sepasang plus siji adoh.",
     },
     order: 10,
   },
@@ -137,6 +161,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: three corners are twisted clockwise; the twisted corners sit as a pair plus one apart.",
+      id: "Kasus orientasi corner: tiga corner terpelintir searah jarum jam; corner yang terpelintir posisinya sepasang plus satu terpisah.",
+      jv: "Kasus orientasi corner-e: telu corner kapluntir searah jarum jam; corner sing kapuntir posisine sepasang plus siji adoh.",
     },
     order: 11,
   },
@@ -150,6 +176,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: four corners are twisted (2 clockwise, 2 counter-clockwise; in ring order starting at the first twisted corner: counter-clockwise, then clockwise, then counter-clockwise, then clockwise).",
+      id: "Kasus orientasi corner: empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: berlawanan arah jarum jam, lalu searah jarum jam, lalu berlawanan arah jarum jam, lalu searah jarum jam).",
+      jv: "Kasus orientasi corner-e: papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: nglawan arah puteran jam, banjur searah jarum jam, banjur nglawan arah puteran jam, banjur searah jarum jam).",
     },
     order: 12,
   },
@@ -163,6 +191,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: four corners are twisted (2 clockwise, 2 counter-clockwise; in ring order starting at the first twisted corner: clockwise, then counter-clockwise, then clockwise, then counter-clockwise).",
+      id: "Kasus orientasi corner: empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: searah jarum jam, lalu berlawanan arah jarum jam, lalu searah jarum jam, lalu berlawanan arah jarum jam).",
+      jv: "Kasus orientasi corner-e: papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: searah jarum jam, banjur nglawan arah puteran jam, banjur searah jarum jam, banjur nglawan arah puteran jam).",
     },
     order: 13,
   },
@@ -176,6 +206,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: four corners are twisted (2 clockwise, 2 counter-clockwise; in ring order starting at the first twisted corner: counter-clockwise, then clockwise, then clockwise, then counter-clockwise).",
+      id: "Kasus orientasi corner: empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: berlawanan arah jarum jam, lalu searah jarum jam, lalu searah jarum jam, lalu berlawanan arah jarum jam).",
+      jv: "Kasus orientasi corner-e: papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: nglawan arah puteran jam, banjur searah jarum jam, banjur searah jarum jam, banjur nglawan arah puteran jam).",
     },
     order: 14,
   },
@@ -189,6 +221,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: four corners are twisted (2 clockwise, 2 counter-clockwise; in ring order starting at the first twisted corner: counter-clockwise, then clockwise, then clockwise, then counter-clockwise).",
+      id: "Kasus orientasi corner: empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: berlawanan arah jarum jam, lalu searah jarum jam, lalu searah jarum jam, lalu berlawanan arah jarum jam).",
+      jv: "Kasus orientasi corner-e: papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: nglawan arah puteran jam, banjur searah jarum jam, banjur searah jarum jam, banjur nglawan arah puteran jam).",
     },
     order: 15,
   },
@@ -202,6 +236,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: four corners are twisted (2 clockwise, 2 counter-clockwise; in ring order starting at the first twisted corner: clockwise, then counter-clockwise, then counter-clockwise, then clockwise).",
+      id: "Kasus orientasi corner: empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: searah jarum jam, lalu berlawanan arah jarum jam, lalu berlawanan arah jarum jam, lalu searah jarum jam).",
+      jv: "Kasus orientasi corner-e: papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: searah jarum jam, banjur nglawan arah puteran jam, banjur nglawan arah puteran jam, banjur searah jarum jam).",
     },
     order: 16,
   },
@@ -215,6 +251,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: four corners are twisted (2 clockwise, 2 counter-clockwise; in ring order starting at the first twisted corner: clockwise, then counter-clockwise, then counter-clockwise, then clockwise).",
+      id: "Kasus orientasi corner: empat corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: searah jarum jam, lalu berlawanan arah jarum jam, lalu berlawanan arah jarum jam, lalu searah jarum jam).",
+      jv: "Kasus orientasi corner-e: papat corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: searah jarum jam, banjur nglawan arah puteran jam, banjur nglawan arah puteran jam, banjur searah jarum jam).",
     },
     order: 17,
   },
@@ -228,6 +266,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: five corners are twisted (4 clockwise, 1 counter-clockwise; in ring order starting at the first twisted corner: clockwise, then clockwise, then counter-clockwise, then clockwise, then clockwise).",
+      id: "Kasus orientasi corner: lima corner terpelintir (4 searah jarum jam, 1 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: searah jarum jam, lalu searah jarum jam, lalu berlawanan arah jarum jam, lalu searah jarum jam, lalu searah jarum jam).",
+      jv: "Kasus orientasi corner-e: lima corner kapluntir (4 searah jarum jam, 1 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: searah jarum jam, banjur searah jarum jam, banjur nglawan arah puteran jam, banjur searah jarum jam, banjur searah jarum jam).",
     },
     order: 18,
   },
@@ -241,6 +281,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner orientation case: five corners are twisted (1 clockwise, 4 counter-clockwise; in ring order starting at the first twisted corner: counter-clockwise, then counter-clockwise, then clockwise, then counter-clockwise, then counter-clockwise).",
+      id: "Kasus orientasi corner: lima corner terpelintir (1 searah jarum jam, 4 berlawanan arah jarum jam; dalam urutan ring mulai dari corner terpelintir pertama: berlawanan arah jarum jam, lalu berlawanan arah jarum jam, lalu searah jarum jam, lalu berlawanan arah jarum jam, lalu berlawanan arah jarum jam).",
+      jv: "Kasus orientasi corner-e: lima corner kapluntir (1 searah jarum jam, 4 nglawan arah puteran jam; ing urutan ring miwiti saka corner kapluntir pisanan: nglawan arah puteran jam, banjur nglawan arah puteran jam, banjur searah jarum jam, banjur nglawan arah puteran jam, banjur nglawan arah puteran jam).",
     },
     order: 19,
   },
@@ -254,6 +296,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Edge permutation case: three edges are displaced (a counter-clockwise three-cycle); the displaced edges sit as a pair plus one apart; two edges are solved.",
+      id: "Kasus permutasi edge: three edges edge tergeser (siklus-tiga berlawanan arah jarum jam); yang tergeser posisinya sepasang plus satu terpisah; dua edge sudah solved.",
+      jv: "Kasus permutasi edge: three edges edge kegeser (siklus-telu nglawan arah puteran jam); sing kegeser posisine sepasang plus siji adoh; loro edge wis rampung.",
     },
     order: 20,
   },
@@ -267,6 +311,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Edge permutation case: three edges are displaced (a clockwise three-cycle); the displaced edges sit as a pair plus one apart; two edges are solved.",
+      id: "Kasus permutasi edge: three edges edge tergeser (siklus-tiga searah jarum jam); yang tergeser posisinya sepasang plus satu terpisah; dua edge sudah solved.",
+      jv: "Kasus permutasi edge: three edges edge kegeser (siklus-telu searah jarum jam); sing kegeser posisine sepasang plus siji adoh; loro edge wis rampung.",
     },
     order: 21,
   },
@@ -280,6 +326,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Edge permutation case: three edges are displaced (a counter-clockwise three-cycle); the displaced edges sit in a row of three; two edges are solved.",
+      id: "Kasus permutasi edge: three edges edge tergeser (siklus-tiga berlawanan arah jarum jam); yang tergeser posisinya tiga berturutan; dua edge sudah solved.",
+      jv: "Kasus permutasi edge: three edges edge kegeser (siklus-telu nglawan arah puteran jam); sing kegeser posisine telu jejer; loro edge wis rampung.",
     },
     order: 22,
   },
@@ -293,6 +341,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Edge permutation case: three edges are displaced (a clockwise three-cycle); the displaced edges sit in a row of three; two edges are solved.",
+      id: "Kasus permutasi edge: three edges edge tergeser (siklus-tiga searah jarum jam); yang tergeser posisinya tiga berturutan; dua edge sudah solved.",
+      jv: "Kasus permutasi edge: three edges edge kegeser (siklus-telu searah jarum jam); sing kegeser posisine telu jejer; loro edge wis rampung.",
     },
     order: 23,
   },
@@ -306,6 +356,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Edge permutation case: four edges are displaced (a swapped adjacent pair and a swapped far-apart pair); only one edge is solved.",
+      id: "Kasus permutasi edge: four edges edge tergeser (sepasang berdekatan yang tertukar dan sepasang berjauhan yang tertukar); hanya satu edge yang solved.",
+      jv: "Kasus permutasi edge: four edges edge kegeser (sepasang jejer sing ijolan lan sepasang adoh sing ijolan); mung siji edge sing wis rampung.",
     },
     order: 24,
   },
@@ -319,6 +371,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner permutation case: three corners are displaced (a counter-clockwise three-cycle); the displaced corners sit in a row of three; two corners are solved.",
+      id: "Kasus permutasi corner: three corners corner tergeser (siklus-tiga berlawanan arah jarum jam); yang tergeser posisinya tiga berturutan; dua corner sudah solved.",
+      jv: "Kasus permutasi corner: three corners corner kegeser (siklus-telu nglawan arah puteran jam); sing kegeser posisine telu jejer; loro corner wis rampung.",
     },
     order: 25,
   },
@@ -332,6 +386,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner permutation case: three corners are displaced (a clockwise three-cycle); the displaced corners sit in a row of three; two corners are solved.",
+      id: "Kasus permutasi corner: three corners corner tergeser (siklus-tiga searah jarum jam); yang tergeser posisinya tiga berturutan; dua corner sudah solved.",
+      jv: "Kasus permutasi corner: three corners corner kegeser (siklus-telu searah jarum jam); sing kegeser posisine telu jejer; loro corner wis rampung.",
     },
     order: 26,
   },
@@ -345,6 +401,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner permutation case: three corners are displaced (a counter-clockwise three-cycle); the displaced corners sit as a pair plus one apart; two corners are solved.",
+      id: "Kasus permutasi corner: three corners corner tergeser (siklus-tiga berlawanan arah jarum jam); yang tergeser posisinya sepasang plus satu terpisah; dua corner sudah solved.",
+      jv: "Kasus permutasi corner: three corners corner kegeser (siklus-telu nglawan arah puteran jam); sing kegeser posisine sepasang plus siji adoh; loro corner wis rampung.",
     },
     order: 27,
   },
@@ -358,6 +416,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner permutation case: three corners are displaced (a clockwise three-cycle); the displaced corners sit as a pair plus one apart; two corners are solved.",
+      id: "Kasus permutasi corner: three corners corner tergeser (siklus-tiga searah jarum jam); yang tergeser posisinya sepasang plus satu terpisah; dua corner sudah solved.",
+      jv: "Kasus permutasi corner: three corners corner kegeser (siklus-telu searah jarum jam); sing kegeser posisine sepasang plus siji adoh; loro corner wis rampung.",
     },
     order: 28,
   },
@@ -371,6 +431,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner permutation case: four corners are displaced (a swapped far-apart pair and a swapped far-apart pair); only one corner is solved.",
+      id: "Kasus permutasi corner: four corners corner tergeser (sepasang berjauhan yang tertukar dan sepasang berjauhan yang tertukar); hanya satu corner yang solved.",
+      jv: "Kasus permutasi corner: four corners corner kegeser (sepasang adoh sing ijolan lan sepasang adoh sing ijolan); mung siji corner sing wis rampung.",
     },
     order: 29,
   },
@@ -384,6 +446,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner permutation case: four corners are displaced (a swapped adjacent pair and a swapped adjacent pair); only one corner is solved.",
+      id: "Kasus permutasi corner: four corners corner tergeser (sepasang berdekatan yang tertukar dan sepasang berdekatan yang tertukar); hanya satu corner yang solved.",
+      jv: "Kasus permutasi corner: four corners corner kegeser (sepasang jejer sing ijolan lan sepasang jejer sing ijolan); mung siji corner sing wis rampung.",
     },
     order: 30,
   },
@@ -397,6 +461,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner permutation case: four corners are displaced (a swapped far-apart pair and a swapped adjacent pair); only one corner is solved.",
+      id: "Kasus permutasi corner: four corners corner tergeser (sepasang berjauhan yang tertukar dan sepasang berdekatan yang tertukar); hanya satu corner yang solved.",
+      jv: "Kasus permutasi corner: four corners corner kegeser (sepasang adoh sing ijolan lan sepasang jejer sing ijolan); mung siji corner sing wis rampung.",
     },
     order: 31,
   },
@@ -410,6 +476,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "LL",
     recognition: {
       en: "Corner permutation case: this routine also rotates the whole puzzle mid-algorithm, so match the case by the thumbnail pattern rather than by fixed corners.",
+      id: "Kasus permutasi corner: rutin ini juga memutar seluruh puzzle di tengah algoritma, jadi cocokkan kasusnya dari pola thumbnail, bukan dari corner yang tetap.",
+      jv: "Kasus permutasi corner: rutinitas iki uga muter kabeh puzzle ing tengah algoritma, dadi padhanna kasus saka pola thumbnail, dudu saka corner sing tetep.",
     },
     order: 32,
   },

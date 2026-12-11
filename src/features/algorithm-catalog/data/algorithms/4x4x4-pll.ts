@@ -11,6 +11,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Corners: already solved; edges: an opposite swapped pair and an opposite swapped pair.",
+      id: "Corner: sudah solved; edge: sepasang berlawanan yang tertukar dan sepasang berlawanan yang tertukar.",
+      jv: "Corner: wis rampung; edge: sepasang adoh-adhoan sing ijolan lan sepasang adoh-adhoan sing ijolan.",
     },
     order: 9,
   },
@@ -24,6 +26,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Corners: an opposite swapped pair and an opposite swapped pair; edges: a counter-clockwise three-cycle.",
+      id: "Corner: sepasang berlawanan yang tertukar dan sepasang berlawanan yang tertukar; edge: siklus-tiga berlawanan arah jarum jam.",
+      jv: "Corner: sepasang adoh-adhoan sing ijolan lan sepasang adoh-adhoan sing ijolan; edge: siklus-telu nglawan arah puteran jam.",
     },
     order: 17,
   },
@@ -35,7 +39,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "Rw' Uw Rw' Uw' Rw3 Uw' Rw' Uw Rw Uw Rw2",
     stickering: "PLL",
-    recognition: { en: "Corners: already solved; edges: a counter-clockwise three-cycle." },
+    recognition: {
+      en: "Corners: already solved; edges: a counter-clockwise three-cycle.",
+      id: "Corner: sudah solved; edge: siklus-tiga berlawanan arah jarum jam.",
+      jv: "Corner: wis rampung; edge: siklus-telu nglawan arah puteran jam.",
+    },
     order: 18,
   },
   {
@@ -48,6 +56,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Corners: a counter-clockwise four-cycle; edges: an opposite swapped pair.",
+      id: "Corner: siklus-empat berlawanan arah jarum jam; edge: sepasang berlawanan yang tertukar.",
+      jv: "Corner: siklus-patang nglawan arah puteran jam; edge: sepasang adoh-adhoan sing ijolan.",
     },
     order: 21,
   },
@@ -59,7 +69,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "x Rw' Uw Rw' Dw2 Rw Uw' Rw' Dw2 Rw2 x'",
     stickering: "PLL",
-    recognition: { en: "Corners: a counter-clockwise three-cycle; edges: already solved." },
+    recognition: {
+      en: "Corners: a counter-clockwise three-cycle; edges: already solved.",
+      id: "Corner: siklus-tiga berlawanan arah jarum jam; edge: sudah solved.",
+      jv: "Corner: siklus-telu nglawan arah puteran jam; edge: wis rampung.",
+    },
     order: 1,
   },
   {
@@ -70,7 +84,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "x Rw2' Dw2 Rw Uw Rw' Dw2 Rw Uw' Rw x'",
     stickering: "PLL",
-    recognition: { en: "Corners: a clockwise three-cycle; edges: already solved." },
+    recognition: {
+      en: "Corners: a clockwise three-cycle; edges: already solved.",
+      id: "Corner: siklus-tiga searah jarum jam; edge: sudah solved.",
+      jv: "Corner: siklus-telu searah jarum jam; edge: wis rampung.",
+    },
     order: 2,
   },
   {
@@ -83,6 +101,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Corners: an adjacent swapped pair and an adjacent swapped pair; edges: already solved.",
+      id: "Corner: sepasang berdekatan yang tertukar dan sepasang berdekatan yang tertukar; edge: sudah solved.",
+      jv: "Corner: sepasang jejer sing ijolan lan sepasang jejer sing ijolan; edge: wis rampung.",
     },
     order: 3,
   },
@@ -96,6 +116,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Corners: a counter-clockwise four-cycle; edges: an opposite swapped pair.",
+      id: "Corner: siklus-empat berlawanan arah jarum jam; edge: sepasang berlawanan yang tertukar.",
+      jv: "Corner: siklus-patang nglawan arah puteran jam; edge: sepasang adoh-adhoan sing ijolan.",
     },
     order: 4,
   },
@@ -109,6 +131,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Corners: an adjacent swapped pair; edges: a counter-clockwise four-cycle.",
+      id: "Corner: sepasang berdekatan yang tertukar; edge: siklus-empat berlawanan arah jarum jam.",
+      jv: "Corner: sepasang jejer sing ijolan; edge: siklus-patang nglawan arah puteran jam.",
     },
     order: 5,
   },
@@ -122,6 +146,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Corners: an adjacent swapped pair; edges: a counter-clockwise four-cycle.",
+      id: "Corner: sepasang berdekatan yang tertukar; edge: siklus-empat berlawanan arah jarum jam.",
+      jv: "Corner: sepasang jejer sing ijolan; edge: siklus-patang nglawan arah puteran jam.",
     },
     order: 6,
   },
@@ -133,7 +159,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "Rw2 Uw' Rw Uw' Rw Uw Rw' Uw Rw2 Dw' Uw Rw Uw' Rw' Dw",
     stickering: "PLL",
-    recognition: { en: "Corners: an adjacent swapped pair; edges: a clockwise four-cycle." },
+    recognition: {
+      en: "Corners: an adjacent swapped pair; edges: a clockwise four-cycle.",
+      id: "Corner: sepasang berdekatan yang tertukar; edge: siklus-empat searah jarum jam.",
+      jv: "Corner: sepasang jejer sing ijolan; edge: siklus-patang searah jarum jam.",
+    },
     order: 7,
   },
   {
@@ -144,7 +174,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "Rw Uw Rw' Uw' Dw Rw2 Uw' Rw Uw' Rw' Uw Rw' Uw Rw2 Dw'",
     stickering: "PLL",
-    recognition: { en: "Corners: an adjacent swapped pair; edges: a clockwise four-cycle." },
+    recognition: {
+      en: "Corners: an adjacent swapped pair; edges: a clockwise four-cycle.",
+      id: "Corner: sepasang berdekatan yang tertukar; edge: siklus-empat searah jarum jam.",
+      jv: "Corner: sepasang jejer sing ijolan; edge: siklus-patang searah jarum jam.",
+    },
     order: 8,
   },
   {
@@ -155,7 +189,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "x Rw2' Fw Rw Fw' Rw Uw2 Rw' Uw Rw Uw2 x'",
     stickering: "PLL",
-    recognition: { en: "Corners: an adjacent swapped pair; edges: an adjacent swapped pair." },
+    recognition: {
+      en: "Corners: an adjacent swapped pair; edges: an adjacent swapped pair.",
+      id: "Corner: sepasang berdekatan yang tertukar; edge: sepasang berdekatan yang tertukar.",
+      jv: "Corner: sepasang jejer sing ijolan; edge: sepasang jejer sing ijolan.",
+    },
     order: 10,
   },
   {
@@ -166,7 +204,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "Rw' Uw Lw Uw' Rw Uw2' Lw' Uw Lw Uw2 Lw'",
     stickering: "PLL",
-    recognition: { en: "Corners: an adjacent swapped pair; edges: an adjacent swapped pair." },
+    recognition: {
+      en: "Corners: an adjacent swapped pair; edges: an adjacent swapped pair.",
+      id: "Corner: sepasang berdekatan yang tertukar; edge: sepasang berdekatan yang tertukar.",
+      jv: "Corner: sepasang jejer sing ijolan; edge: sepasang jejer sing ijolan.",
+    },
     order: 11,
   },
   {
@@ -177,7 +219,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "Rw' Dw Rw Uw2 Rw' Dw Rw Uw2 Rw' Dw Rw Uw2 Rw' Dw Rw Uw2 Rw' Dw Rw Uw2",
     stickering: "PLL",
-    recognition: { en: "Corners: an opposite swapped pair; edges: an opposite swapped pair." },
+    recognition: {
+      en: "Corners: an opposite swapped pair; edges: an opposite swapped pair.",
+      id: "Corner: sepasang berlawanan yang tertukar; edge: sepasang berlawanan yang tertukar.",
+      jv: "Corner: sepasang adoh-adhoan sing ijolan; edge: sepasang adoh-adhoan sing ijolan.",
+    },
     order: 12,
   },
   {
@@ -188,7 +234,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "Rw Dw Rw' Uw2 Rw Dw Rw' Uw2 Rw Dw Rw' Uw2 Rw Dw Rw' Uw2 Rw Dw Rw' Uw2",
     stickering: "PLL",
-    recognition: { en: "Corners: an opposite swapped pair; edges: an opposite swapped pair." },
+    recognition: {
+      en: "Corners: an opposite swapped pair; edges: an opposite swapped pair.",
+      id: "Corner: sepasang berlawanan yang tertukar; edge: sepasang berlawanan yang tertukar.",
+      jv: "Corner: sepasang adoh-adhoan sing ijolan; edge: sepasang adoh-adhoan sing ijolan.",
+    },
     order: 13,
   },
   {
@@ -201,6 +251,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Corners: a counter-clockwise three-cycle; edges: a counter-clockwise three-cycle.",
+      id: "Corner: siklus-tiga berlawanan arah jarum jam; edge: siklus-tiga berlawanan arah jarum jam.",
+      jv: "Corner: siklus-telu nglawan arah puteran jam; edge: siklus-telu nglawan arah puteran jam.",
     },
     order: 14,
   },
@@ -212,7 +264,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "Rw' Uw2 Rw Uw2 Rw' Fw Rw Uw Rw' Uw' Rw' Fw' Rw2' Uw'",
     stickering: "PLL",
-    recognition: { en: "Corners: an adjacent swapped pair; edges: an adjacent swapped pair." },
+    recognition: {
+      en: "Corners: an adjacent swapped pair; edges: an adjacent swapped pair.",
+      id: "Corner: sepasang berdekatan yang tertukar; edge: sepasang berdekatan yang tertukar.",
+      jv: "Corner: sepasang jejer sing ijolan; edge: sepasang jejer sing ijolan.",
+    },
     order: 15,
   },
   {
@@ -223,7 +279,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "Rw Uw Rw' Uw' Rw' Fw Rw2 Uw' Rw' Uw' Rw Uw Rw' Fw'",
     stickering: "PLL",
-    recognition: { en: "Corners: an adjacent swapped pair; edges: an opposite swapped pair." },
+    recognition: {
+      en: "Corners: an adjacent swapped pair; edges: an opposite swapped pair.",
+      id: "Corner: sepasang berdekatan yang tertukar; edge: sepasang berlawanan yang tertukar.",
+      jv: "Corner: sepasang jejer sing ijolan; edge: sepasang adoh-adhoan sing ijolan.",
+    },
     order: 16,
   },
   {
@@ -234,7 +294,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "Rw Uw' Rw Uw Rw' Dw Rw Dw' Rw Uw' Dw Rw2 Uw Rw2 Dw' Rw2",
     stickering: "PLL",
-    recognition: { en: "Corners: an opposite swapped pair; edges: an adjacent swapped pair." },
+    recognition: {
+      en: "Corners: an opposite swapped pair; edges: an adjacent swapped pair.",
+      id: "Corner: sepasang berlawanan yang tertukar; edge: sepasang berdekatan yang tertukar.",
+      jv: "Corner: sepasang adoh-adhoan sing ijolan; edge: sepasang jejer sing ijolan.",
+    },
     order: 19,
   },
   {
@@ -245,7 +309,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "Rw' Uw' Rw Uw' Lw Rw Uw2 Rw' Uw' Rw Uw2 Lw' Uw Rw2 Uw Rw",
     stickering: "PLL",
-    recognition: { en: "Corners: an opposite swapped pair; edges: an adjacent swapped pair." },
+    recognition: {
+      en: "Corners: an opposite swapped pair; edges: an adjacent swapped pair.",
+      id: "Corner: sepasang berlawanan yang tertukar; edge: sepasang berdekatan yang tertukar.",
+      jv: "Corner: sepasang adoh-adhoan sing ijolan; edge: sepasang jejer sing ijolan.",
+    },
     order: 20,
   },
 ];

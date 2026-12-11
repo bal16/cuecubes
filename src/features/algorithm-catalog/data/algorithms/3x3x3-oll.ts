@@ -12,6 +12,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: cross (all four edges oriented); corners: three corners twisted clockwise.",
+      id: "Edge: cross (keempat edge terorientasi); corner: tiga corner terpelintir searah jarum jam.",
+      jv: "Edge: cross (kabeh patang edge terorientasi); corner: telu corner kapluntir searah jarum jam.",
     },
     order: 27,
   },
@@ -26,6 +28,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: cross (all four edges oriented); corners: three corners twisted counter-clockwise.",
+      id: "Edge: cross (keempat edge terorientasi); corner: tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Edge: cross (kabeh patang edge terorientasi); corner: telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 26,
   },
@@ -40,6 +44,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: cross (all four edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: cross (keempat edge terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: cross (kabeh patang edge terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 21,
   },
@@ -54,6 +60,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: cross (all four edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: cross (keempat edge terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: cross (kabeh patang edge terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 22,
   },
@@ -68,6 +76,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: cross (all four edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: cross (keempat edge terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: cross (kabeh patang edge terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 23,
   },
@@ -82,6 +92,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: cross (all four edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: cross (keempat edge terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: cross (kabeh patang edge terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 24,
   },
@@ -96,6 +108,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: cross (all four edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: cross (keempat edge terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: cross (kabeh patang edge terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 25,
   },
@@ -110,6 +124,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: dot (no edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: dot (tidak ada edge yang terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: dot (ora ana edge sing terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 1,
   },
@@ -124,6 +140,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: dot (no edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: dot (tidak ada edge yang terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: dot (ora ana edge sing terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 2,
   },
@@ -138,6 +156,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: dot (no edges oriented); corners: three corners twisted clockwise.",
+      id: "Edge: dot (tidak ada edge yang terorientasi); corner: tiga corner terpelintir searah jarum jam.",
+      jv: "Edge: dot (ora ana edge sing terorientasi); corner: telu corner kapluntir searah jarum jam.",
     },
     order: 3,
   },
@@ -152,6 +172,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: dot (no edges oriented); corners: three corners twisted counter-clockwise.",
+      id: "Edge: dot (tidak ada edge yang terorientasi); corner: tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Edge: dot (ora ana edge sing terorientasi); corner: telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 4,
   },
@@ -166,6 +188,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: dot (no edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: dot (tidak ada edge yang terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: dot (ora ana edge sing terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 17,
   },
@@ -180,6 +204,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: dot (no edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: dot (tidak ada edge yang terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: dot (ora ana edge sing terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 18,
   },
@@ -194,6 +220,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: dot (no edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: dot (tidak ada edge yang terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: dot (ora ana edge sing terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 19,
   },
@@ -206,7 +234,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "OLL",
     alg: "r' R U R U R' U' r R' M' U R U' r'",
     stickering: "OLL",
-    recognition: { en: "Edges: dot (no edges oriented); corners: all corners oriented." },
+    recognition: {
+      en: "Edges: dot (no edges oriented); corners: all corners oriented.",
+      id: "Edge: dot (tidak ada edge yang terorientasi); corner: semua corner terorientasi.",
+      jv: "Edge: dot (ora ana edge sing terorientasi); corner: kabeh corner terorientasi.",
+    },
     order: 20,
   },
   {
@@ -220,6 +252,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 31,
   },
@@ -234,6 +268,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 32,
   },
@@ -248,6 +284,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 43,
   },
@@ -262,6 +300,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 44,
   },
@@ -276,6 +316,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 36,
   },
@@ -290,6 +332,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 38,
   },
@@ -304,6 +348,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 48,
   },
@@ -318,6 +364,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 47,
   },
@@ -332,6 +380,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 53,
   },
@@ -346,6 +396,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 54,
   },
@@ -360,6 +412,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 49,
   },
@@ -374,6 +428,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 50,
   },
@@ -388,6 +444,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 34,
   },
@@ -402,6 +460,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 46,
   },
@@ -416,6 +476,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 33,
   },
@@ -430,6 +492,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 45,
   },
@@ -444,6 +508,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 55,
   },
@@ -458,6 +524,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 56,
   },
@@ -472,6 +540,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 51,
   },
@@ -486,6 +556,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: 4 corners twisted (2 clockwise, 2 counter-clockwise).",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: 4 corner terpelintir (2 searah jarum jam, 2 berlawanan arah jarum jam).",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: 4 corner kapluntir (2 searah jarum jam, 2 nglawan arah puteran jam).",
     },
     order: 52,
   },
@@ -500,6 +572,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: three corners twisted clockwise.",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: tiga corner terpelintir searah jarum jam.",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: telu corner kapluntir searah jarum jam.",
     },
     order: 5,
   },
@@ -514,6 +588,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: three corners twisted counter-clockwise.",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 6,
   },
@@ -528,6 +604,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 39,
   },
@@ -542,6 +620,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 40,
   },
@@ -556,6 +636,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: three corners twisted clockwise.",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: tiga corner terpelintir searah jarum jam.",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: telu corner kapluntir searah jarum jam.",
     },
     order: 7,
   },
@@ -570,6 +652,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: three corners twisted counter-clockwise.",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 8,
   },
@@ -584,6 +668,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: three corners twisted clockwise.",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: tiga corner terpelintir searah jarum jam.",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: telu corner kapluntir searah jarum jam.",
     },
     order: 11,
   },
@@ -598,6 +684,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: three corners twisted counter-clockwise.",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 12,
   },
@@ -612,6 +700,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: three corners twisted counter-clockwise.",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 9,
   },
@@ -626,6 +716,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: three corners twisted clockwise.",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: tiga corner terpelintir searah jarum jam.",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: telu corner kapluntir searah jarum jam.",
     },
     order: 10,
   },
@@ -640,6 +732,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 35,
   },
@@ -654,6 +748,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 37,
   },
@@ -668,6 +764,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: three corners twisted clockwise.",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: tiga corner terpelintir searah jarum jam.",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: telu corner kapluntir searah jarum jam.",
     },
     order: 13,
   },
@@ -682,6 +780,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: three corners twisted counter-clockwise.",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 14,
   },
@@ -696,6 +796,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: three corners twisted clockwise.",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: tiga corner terpelintir searah jarum jam.",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: telu corner kapluntir searah jarum jam.",
     },
     order: 15,
   },
@@ -710,6 +812,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: three corners twisted counter-clockwise.",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: tiga corner terpelintir berlawanan arah jarum jam.",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: telu corner kapluntir nglawan arah puteran jam.",
     },
     order: 16,
   },
@@ -724,6 +828,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 29,
   },
@@ -738,6 +844,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 30,
   },
@@ -752,6 +860,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 41,
   },
@@ -766,6 +876,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: 2 corners twisted (1 clockwise, 1 counter-clockwise).",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: 2 corner terpelintir (1 searah jarum jam, 1 berlawanan arah jarum jam).",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: 2 corner kapluntir (1 searah jarum jam, 1 nglawan arah puteran jam).",
     },
     order: 42,
   },
@@ -780,6 +892,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: L shape (two adjacent edges oriented); corners: all corners oriented.",
+      id: "Edge: bentuk L (dua edge berdekatan terorientasi); corner: semua corner terorientasi.",
+      jv: "Edge: wentuk L (loro edge jejer terorientasi); corner: kabeh corner terorientasi.",
     },
     order: 28,
   },
@@ -794,6 +908,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "OLL",
     recognition: {
       en: "Edges: line (two opposite edges oriented); corners: all corners oriented.",
+      id: "Edge: line (dua edge berlawanan terorientasi); corner: semua corner terorientasi.",
+      jv: "Edge: line (loro edge adoh-adhoan terorientasi); corner: kabeh corner terorientasi.",
     },
     order: 57,
   },

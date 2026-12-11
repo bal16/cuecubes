@@ -10,7 +10,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R' F' R U R U' R2' F R U R' F' R F U'",
     stickering: "PLL",
-    recognition: { en: "Last-face permutation: corners: a clockwise three-cycle." },
+    recognition: {
+      en: "Last-face permutation: corners: a clockwise three-cycle.",
+      id: "Permutasi face terakhir: corner: siklus-tiga searah jarum jam.",
+      jv: "Permutasi face pungkasan: corner: siklus-telu searah jarum jam.",
+    },
     order: 1,
   },
   {
@@ -24,6 +28,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a counter-clockwise three-cycle; corners: a counter-clockwise three-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-tiga berlawanan arah jarum jam; corner: siklus-tiga berlawanan arah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu nglawan arah puteran jam; corner: siklus-telu nglawan arah puteran jam.",
     },
     order: 2,
   },
@@ -38,6 +44,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a swapped adjacent pair and a swapped adjacent pair; corners: a swapped adjacent pair and a swapped adjacent pair.",
+      id: "Permutasi face terakhir: edge: sepasang berdekatan yang tertukar dan sepasang berdekatan yang tertukar; corner: sepasang berdekatan yang tertukar dan sepasang berdekatan yang tertukar.",
+      jv: "Permutasi face pungkasan: edge: sepasang jejer sing ijolan lan sepasang jejer sing ijolan; corner: sepasang jejer sing ijolan lan sepasang jejer sing ijolan.",
     },
     order: 3,
   },
@@ -52,6 +60,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a counter-clockwise three-cycle; corners: a clockwise five-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-tiga berlawanan arah jarum jam; corner: siklus-lima searah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu nglawan arah puteran jam; corner: siklus-lima searah jarum jam.",
     },
     order: 4,
   },
@@ -66,6 +76,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a counter-clockwise five-cycle; corners: a counter-clockwise three-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-lima berlawanan arah jarum jam; corner: siklus-tiga berlawanan arah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-lima nglawan arah puteran jam; corner: siklus-telu nglawan arah puteran jam.",
     },
     order: 5,
   },
@@ -80,6 +92,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a counter-clockwise three-cycle; corners: a clockwise five-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-tiga berlawanan arah jarum jam; corner: siklus-lima searah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu nglawan arah puteran jam; corner: siklus-lima searah jarum jam.",
     },
     order: 6,
   },
@@ -94,6 +108,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a swapped adjacent pair and a swapped adjacent pair; corners: a swapped far-apart pair and a swapped far-apart pair.",
+      id: "Permutasi face terakhir: edge: sepasang berdekatan yang tertukar dan sepasang berdekatan yang tertukar; corner: sepasang berjauhan yang tertukar dan sepasang berjauhan yang tertukar.",
+      jv: "Permutasi face pungkasan: edge: sepasang jejer sing ijolan lan sepasang jejer sing ijolan; corner: sepasang adoh sing ijolan lan sepasang adoh sing ijolan.",
     },
     order: 7,
   },
@@ -106,7 +122,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R U R' U R' U' R2 U' R' U R' U R U R U R' U R' U' R2 U' R' U R' U R",
     stickering: "PLL",
-    recognition: { en: "Last-face permutation: edges: a clockwise five-cycle." },
+    recognition: {
+      en: "Last-face permutation: edges: a clockwise five-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-lima searah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-lima searah jarum jam.",
+    },
     order: 8,
   },
   {
@@ -120,6 +140,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a clockwise three-cycle; corners: a counter-clockwise three-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-tiga searah jarum jam; corner: siklus-tiga berlawanan arah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu searah jarum jam; corner: siklus-telu nglawan arah puteran jam.",
     },
     order: 9,
   },
@@ -134,6 +156,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a clockwise three-cycle; corners: a clockwise three-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-tiga searah jarum jam; corner: siklus-tiga searah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu searah jarum jam; corner: siklus-telu searah jarum jam.",
     },
     order: 10,
   },
@@ -146,7 +170,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "PLL",
     alg: "R2 U2' R2' U' R2 U R2' U' R2 U R2' U' R2 U2' R2'",
     stickering: "PLL",
-    recognition: { en: "Last-face permutation: corners: a clockwise five-cycle." },
+    recognition: {
+      en: "Last-face permutation: corners: a clockwise five-cycle.",
+      id: "Permutasi face terakhir: corner: siklus-lima searah jarum jam.",
+      jv: "Permutasi face pungkasan: corner: siklus-lima searah jarum jam.",
+    },
     order: 11,
   },
   {
@@ -160,6 +188,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a counter-clockwise three-cycle; corners: a clockwise five-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-tiga berlawanan arah jarum jam; corner: siklus-lima searah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu nglawan arah puteran jam; corner: siklus-lima searah jarum jam.",
     },
     order: 12,
   },
@@ -174,6 +204,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a swapped adjacent pair and a swapped far-apart pair; corners: a counter-clockwise three-cycle.",
+      id: "Permutasi face terakhir: edge: sepasang berdekatan yang tertukar dan sepasang berjauhan yang tertukar; corner: siklus-tiga berlawanan arah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: sepasang jejer sing ijolan lan sepasang adoh sing ijolan; corner: siklus-telu nglawan arah puteran jam.",
     },
     order: 13,
   },
@@ -188,6 +220,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a swapped adjacent pair and a swapped adjacent pair; corners: a swapped adjacent pair and a swapped adjacent pair.",
+      id: "Permutasi face terakhir: edge: sepasang berdekatan yang tertukar dan sepasang berdekatan yang tertukar; corner: sepasang berdekatan yang tertukar dan sepasang berdekatan yang tertukar.",
+      jv: "Permutasi face pungkasan: edge: sepasang jejer sing ijolan lan sepasang jejer sing ijolan; corner: sepasang jejer sing ijolan lan sepasang jejer sing ijolan.",
     },
     order: 14,
   },
@@ -202,6 +236,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a clockwise three-cycle; corners: a counter-clockwise three-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-tiga searah jarum jam; corner: siklus-tiga berlawanan arah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu searah jarum jam; corner: siklus-telu nglawan arah puteran jam.",
     },
     order: 15,
   },
@@ -216,6 +252,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a swapped far-apart pair and a swapped far-apart pair; corners: a clockwise five-cycle.",
+      id: "Permutasi face terakhir: edge: sepasang berjauhan yang tertukar dan sepasang berjauhan yang tertukar; corner: siklus-lima searah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: sepasang adoh sing ijolan lan sepasang adoh sing ijolan; corner: siklus-lima searah jarum jam.",
     },
     order: 16,
   },
@@ -230,6 +268,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a counter-clockwise three-cycle; corners: a clockwise three-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-tiga berlawanan arah jarum jam; corner: siklus-tiga searah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu nglawan arah puteran jam; corner: siklus-telu searah jarum jam.",
     },
     order: 17,
   },
@@ -244,6 +284,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a swapped far-apart pair and a swapped far-apart pair; corners: a swapped far-apart pair and a swapped adjacent pair.",
+      id: "Permutasi face terakhir: edge: sepasang berjauhan yang tertukar dan sepasang berjauhan yang tertukar; corner: sepasang berjauhan yang tertukar dan sepasang berdekatan yang tertukar.",
+      jv: "Permutasi face pungkasan: edge: sepasang adoh sing ijolan lan sepasang adoh sing ijolan; corner: sepasang adoh sing ijolan lan sepasang jejer sing ijolan.",
     },
     order: 18,
   },
@@ -258,6 +300,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a clockwise three-cycle; corners: a clockwise three-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-tiga searah jarum jam; corner: siklus-tiga searah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu searah jarum jam; corner: siklus-telu searah jarum jam.",
     },
     order: 19,
   },
@@ -272,6 +316,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a counter-clockwise five-cycle; corners: a counter-clockwise five-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-lima berlawanan arah jarum jam; corner: siklus-lima berlawanan arah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-lima nglawan arah puteran jam; corner: siklus-lima nglawan arah puteran jam.",
     },
     order: 20,
   },
@@ -286,6 +332,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a counter-clockwise three-cycle; corners: a swapped adjacent pair and a swapped adjacent pair.",
+      id: "Permutasi face terakhir: edge: siklus-tiga berlawanan arah jarum jam; corner: sepasang berdekatan yang tertukar dan sepasang berdekatan yang tertukar.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu nglawan arah puteran jam; corner: sepasang jejer sing ijolan lan sepasang jejer sing ijolan.",
     },
     order: 21,
   },
@@ -300,6 +348,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a clockwise five-cycle; corners: a swapped far-apart pair and a swapped adjacent pair.",
+      id: "Permutasi face terakhir: edge: siklus-lima searah jarum jam; corner: sepasang berjauhan yang tertukar dan sepasang berdekatan yang tertukar.",
+      jv: "Permutasi face pungkasan: edge: siklus-lima searah jarum jam; corner: sepasang adoh sing ijolan lan sepasang jejer sing ijolan.",
     },
     order: 22,
   },
@@ -314,6 +364,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a swapped far-apart pair and a swapped adjacent pair; corners: a swapped adjacent pair and a swapped far-apart pair.",
+      id: "Permutasi face terakhir: edge: sepasang berjauhan yang tertukar dan sepasang berdekatan yang tertukar; corner: sepasang berdekatan yang tertukar dan sepasang berjauhan yang tertukar.",
+      jv: "Permutasi face pungkasan: edge: sepasang adoh sing ijolan lan sepasang jejer sing ijolan; corner: sepasang jejer sing ijolan lan sepasang adoh sing ijolan.",
     },
     order: 23,
   },
@@ -328,6 +380,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a counter-clockwise three-cycle; corners: a counter-clockwise three-cycle.",
+      id: "Permutasi face terakhir: edge: siklus-tiga berlawanan arah jarum jam; corner: siklus-tiga berlawanan arah jarum jam.",
+      jv: "Permutasi face pungkasan: edge: siklus-telu nglawan arah puteran jam; corner: siklus-telu nglawan arah puteran jam.",
     },
     order: 24,
   },
@@ -342,6 +396,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "PLL",
     recognition: {
       en: "Last-face permutation: edges: a swapped adjacent pair and a swapped adjacent pair.",
+      id: "Permutasi face terakhir: edge: sepasang berdekatan yang tertukar dan sepasang berdekatan yang tertukar.",
+      jv: "Permutasi face pungkasan: edge: sepasang jejer sing ijolan lan sepasang jejer sing ijolan.",
     },
     order: 25,
   },

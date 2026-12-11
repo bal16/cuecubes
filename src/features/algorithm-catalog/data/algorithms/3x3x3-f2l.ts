@@ -12,6 +12,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted clockwise; edge in the U layer above the corner, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir searah jarum jam; edge di layer U di atas corner, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir searah jarum jam; edge ing lapisan U ing ndhuwur cornere, terorientasi.",
     },
     order: 1,
   },
@@ -26,6 +28,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted counter-clockwise; edge in the U layer above the corner, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir berlawanan arah jarum jam; edge di layer U di atas corner, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir nglawan arah puteran jam; edge ing lapisan U ing ndhuwur cornere, kuwalik.",
     },
     order: 2,
   },
@@ -40,6 +44,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted clockwise; edge in the U layer elsewhere, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir searah jarum jam; edge di layer U di tempat lain, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir searah jarum jam; edge ing lapisan U ing panggonan liya, kuwalik.",
     },
     order: 3,
   },
@@ -54,6 +60,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted counter-clockwise; edge in the U layer elsewhere, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir berlawanan arah jarum jam; edge di layer U di tempat lain, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir nglawan arah puteran jam; edge ing lapisan U ing panggonan liya, terorientasi.",
     },
     order: 4,
   },
@@ -68,6 +76,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted clockwise; edge in the U layer elsewhere, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir searah jarum jam; edge di layer U di tempat lain, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir searah jarum jam; edge ing lapisan U ing panggonan liya, terorientasi.",
     },
     order: 5,
   },
@@ -82,6 +92,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted counter-clockwise; edge in the U layer elsewhere, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir berlawanan arah jarum jam; edge di layer U di tempat lain, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir nglawan arah puteran jam; edge ing lapisan U ing panggonan liya, kuwalik.",
     },
     order: 6,
   },
@@ -96,6 +108,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted clockwise; edge in the U layer elsewhere, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir searah jarum jam; edge di layer U di tempat lain, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir searah jarum jam; edge ing lapisan U ing panggonan liya, terorientasi.",
     },
     order: 7,
   },
@@ -110,6 +124,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted counter-clockwise; edge in the U layer elsewhere, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir berlawanan arah jarum jam; edge di layer U di tempat lain, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir nglawan arah puteran jam; edge ing lapisan U ing panggonan liya, kuwalik.",
     },
     order: 8,
   },
@@ -124,6 +140,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted clockwise; edge in the U layer elsewhere, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir searah jarum jam; edge di layer U di tempat lain, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir searah jarum jam; edge ing lapisan U ing panggonan liya, kuwalik.",
     },
     order: 9,
   },
@@ -138,6 +156,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted counter-clockwise; edge in the U layer elsewhere, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir berlawanan arah jarum jam; edge di layer U di tempat lain, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir nglawan arah puteran jam; edge ing lapisan U ing panggonan liya, terorientasi.",
     },
     order: 10,
   },
@@ -152,6 +172,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted clockwise; edge in the U layer above the corner, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir searah jarum jam; edge di layer U di atas corner, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir searah jarum jam; edge ing lapisan U ing ndhuwur cornere, kuwalik.",
     },
     order: 11,
   },
@@ -166,6 +188,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted counter-clockwise; edge in the U layer above the corner, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir berlawanan arah jarum jam; edge di layer U di atas corner, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir nglawan arah puteran jam; edge ing lapisan U ing ndhuwur cornere, terorientasi.",
     },
     order: 12,
   },
@@ -180,6 +204,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted clockwise; edge in the U layer above the corner, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir searah jarum jam; edge di layer U di atas corner, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir searah jarum jam; edge ing lapisan U ing ndhuwur cornere, kuwalik.",
     },
     order: 13,
   },
@@ -194,6 +220,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted counter-clockwise; edge in the U layer above the corner, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir berlawanan arah jarum jam; edge di layer U di atas corner, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir nglawan arah puteran jam; edge ing lapisan U ing ndhuwur cornere, terorientasi.",
     },
     order: 14,
   },
@@ -208,6 +236,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted clockwise; edge in the U layer above the corner, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir searah jarum jam; edge di layer U di atas corner, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir searah jarum jam; edge ing lapisan U ing ndhuwur cornere, terorientasi.",
     },
     order: 15,
   },
@@ -222,6 +252,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted counter-clockwise; edge in the U layer above the corner, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir berlawanan arah jarum jam; edge di layer U di atas corner, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir nglawan arah puteran jam; edge ing lapisan U ing ndhuwur cornere, kuwalik.",
     },
     order: 16,
   },
@@ -236,6 +268,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, oriented; edge in the U layer above the corner, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terorientasi; edge di layer U di atas corner, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, terorientasi; edge ing lapisan U ing ndhuwur cornere, terorientasi.",
     },
     order: 17,
   },
@@ -250,6 +284,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, oriented; edge in the U layer above the corner, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terorientasi; edge di layer U di atas corner, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, terorientasi; edge ing lapisan U ing ndhuwur cornere, kuwalik.",
     },
     order: 18,
   },
@@ -264,6 +300,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, oriented; edge in the U layer elsewhere, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terorientasi; edge di layer U di tempat lain, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, terorientasi; edge ing lapisan U ing panggonan liya, terorientasi.",
     },
     order: 19,
   },
@@ -278,6 +316,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, oriented; edge in the U layer elsewhere, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terorientasi; edge di layer U di tempat lain, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, terorientasi; edge ing lapisan U ing panggonan liya, kuwalik.",
     },
     order: 20,
   },
@@ -292,6 +332,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, oriented; edge in the U layer elsewhere, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terorientasi; edge di layer U di tempat lain, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, terorientasi; edge ing lapisan U ing panggonan liya, terorientasi.",
     },
     order: 21,
   },
@@ -306,6 +348,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, oriented; edge in the U layer elsewhere, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terorientasi; edge di layer U di tempat lain, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, terorientasi; edge ing lapisan U ing panggonan liya, kuwalik.",
     },
     order: 22,
   },
@@ -320,6 +364,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, oriented; edge in the U layer above the corner, oriented.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terorientasi; edge di layer U di atas corner, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, terorientasi; edge ing lapisan U ing ndhuwur cornere, terorientasi.",
     },
     order: 23,
   },
@@ -334,6 +380,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, oriented; edge in the U layer above the corner, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terorientasi; edge di layer U di atas corner, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, terorientasi; edge ing lapisan U ing ndhuwur cornere, kuwalik.",
     },
     order: 24,
   },
@@ -346,7 +394,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "F2L",
     alg: "U' R' F R F' R U R'",
     stickering: "F2L",
-    recognition: { en: "Case pattern: corner in place; edge in the U layer elsewhere, oriented." },
+    recognition: {
+      en: "Case pattern: corner in place; edge in the U layer elsewhere, oriented.",
+      id: "Pola kasus: corner di tempatnya, terorientasi; edge di layer U di tempat lain, terorientasi.",
+      jv: "Pola kasuse: corner ing panggonane, terorientasi; edge ing lapisan U ing panggonan liya, terorientasi.",
+    },
     order: 25,
   },
   {
@@ -358,7 +410,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "F2L",
     alg: "F U F U F U' F' U' F'",
     stickering: "F2L",
-    recognition: { en: "Case pattern: corner in place; edge in the U layer elsewhere, flipped." },
+    recognition: {
+      en: "Case pattern: corner in place; edge in the U layer elsewhere, flipped.",
+      id: "Pola kasus: corner di tempatnya, terorientasi; edge di layer U di tempat lain, terbalik.",
+      jv: "Pola kasuse: corner ing panggonane, terorientasi; edge ing lapisan U ing panggonan liya, kuwalik.",
+    },
     order: 26,
   },
   {
@@ -372,6 +428,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in its slot, twisted counter-clockwise; edge in the U layer above the corner, oriented.",
+      id: "Pola kasus: corner di slotnya, terpelintir berlawanan arah jarum jam; edge di layer U di atas corner, terorientasi.",
+      jv: "Pola kasuse: corner ing slot-e, kapluntir nglawan arah puteran jam; edge ing lapisan U ing ndhuwur cornere, terorientasi.",
     },
     order: 27,
   },
@@ -386,6 +444,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in its slot, twisted clockwise; edge in the U layer above the corner, flipped.",
+      id: "Pola kasus: corner di slotnya, terpelintir searah jarum jam; edge di layer U di atas corner, terbalik.",
+      jv: "Pola kasuse: corner ing slot-e, kapluntir searah jarum jam; edge ing lapisan U ing ndhuwur cornere, kuwalik.",
     },
     order: 28,
   },
@@ -400,6 +460,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in its slot, twisted counter-clockwise; edge in the U layer above the corner, flipped.",
+      id: "Pola kasus: corner di slotnya, terpelintir berlawanan arah jarum jam; edge di layer U di atas corner, terbalik.",
+      jv: "Pola kasuse: corner ing slot-e, kapluntir nglawan arah puteran jam; edge ing lapisan U ing ndhuwur cornere, kuwalik.",
     },
     order: 29,
   },
@@ -414,6 +476,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in its slot, twisted clockwise; edge in the U layer above the corner, oriented.",
+      id: "Pola kasus: corner di slotnya, terpelintir searah jarum jam; edge di layer U di atas corner, terorientasi.",
+      jv: "Pola kasuse: corner ing slot-e, kapluntir searah jarum jam; edge ing lapisan U ing ndhuwur cornere, terorientasi.",
     },
     order: 30,
   },
@@ -428,6 +492,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, oriented; edge in its slot, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terorientasi; edge di slotnya, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, terorientasi; edge ing slot-e, kuwalik.",
     },
     order: 31,
   },
@@ -442,6 +508,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, oriented; edge in its slot.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terorientasi; edge di slotnya, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, terorientasi; edge ing slot-e, terorientasi.",
     },
     order: 32,
   },
@@ -456,6 +524,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted clockwise; edge in its slot.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir searah jarum jam; edge di slotnya, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir searah jarum jam; edge ing slot-e, terorientasi.",
     },
     order: 33,
   },
@@ -470,6 +540,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted counter-clockwise; edge in its slot.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir berlawanan arah jarum jam; edge di slotnya, terorientasi.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir nglawan arah puteran jam; edge ing slot-e, terorientasi.",
     },
     order: 34,
   },
@@ -484,6 +556,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted clockwise; edge in its slot, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir searah jarum jam; edge di slotnya, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir searah jarum jam; edge ing slot-e, kuwalik.",
     },
     order: 35,
   },
@@ -498,6 +572,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in the U layer above its slot, twisted counter-clockwise; edge in its slot, flipped.",
+      id: "Pola kasus: corner di layer U di atas slotnya, terpelintir berlawanan arah jarum jam; edge di slotnya, terbalik.",
+      jv: "Pola kasuse: corner ing lapisan U ing ndhuwur slot-e, kapluntir nglawan arah puteran jam; edge ing slot-e, kuwalik.",
     },
     order: 36,
   },
@@ -510,7 +586,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "F2L",
     alg: "R' F R F' R U' R' U R U' R' U2 R U' R'",
     stickering: "F2L",
-    recognition: { en: "Case pattern: corner in place; edge in its slot, flipped." },
+    recognition: {
+      en: "Case pattern: corner in place; edge in its slot, flipped.",
+      id: "Pola kasus: corner di tempatnya, terorientasi; edge di slotnya, terbalik.",
+      jv: "Pola kasuse: corner ing panggonane, terorientasi; edge ing slot-e, kuwalik.",
+    },
     order: 37,
   },
   {
@@ -524,6 +604,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in its slot, twisted counter-clockwise; edge in its slot.",
+      id: "Pola kasus: corner di slotnya, terpelintir berlawanan arah jarum jam; edge di slotnya, terorientasi.",
+      jv: "Pola kasuse: corner ing slot-e, kapluntir nglawan arah puteran jam; edge ing slot-e, terorientasi.",
     },
     order: 38,
   },
@@ -536,7 +618,11 @@ export const ALGORITHMS: Algorithm[] = [
     category: "F2L",
     alg: "R U' R' U R U2 R' U R U' R'",
     stickering: "F2L",
-    recognition: { en: "Case pattern: corner in its slot, twisted clockwise; edge in its slot." },
+    recognition: {
+      en: "Case pattern: corner in its slot, twisted clockwise; edge in its slot.",
+      id: "Pola kasus: corner di slotnya, terpelintir searah jarum jam; edge di slotnya, terorientasi.",
+      jv: "Pola kasuse: corner ing slot-e, kapluntir searah jarum jam; edge ing slot-e, terorientasi.",
+    },
     order: 39,
   },
   {
@@ -550,6 +636,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in its slot, twisted counter-clockwise; edge in its slot, flipped.",
+      id: "Pola kasus: corner di slotnya, terpelintir berlawanan arah jarum jam; edge di slotnya, terbalik.",
+      jv: "Pola kasuse: corner ing slot-e, kapluntir nglawan arah puteran jam; edge ing slot-e, kuwalik.",
     },
     order: 40,
   },
@@ -564,6 +652,8 @@ export const ALGORITHMS: Algorithm[] = [
     stickering: "F2L",
     recognition: {
       en: "Case pattern: corner in its slot, twisted clockwise; edge in its slot, flipped.",
+      id: "Pola kasus: corner di slotnya, terpelintir searah jarum jam; edge di slotnya, terbalik.",
+      jv: "Pola kasuse: corner ing slot-e, kapluntir searah jarum jam; edge ing slot-e, kuwalik.",
     },
     order: 41,
   },

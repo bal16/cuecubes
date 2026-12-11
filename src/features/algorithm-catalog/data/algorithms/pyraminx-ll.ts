@@ -9,7 +9,11 @@ export const ALGORITHMS: Algorithm[] = [
     aliases: ["Flip 2"],
     category: "LL",
     alg: "R' L R L' U L' U' L",
-    recognition: { en: "Last-layer case: two edges are flipped, none are permuted." },
+    recognition: {
+      en: "Last-layer case: two edges are flipped, none are permuted.",
+      id: "Kasus last layer: dua edge terbalik, tidak ada yang terpermutasi.",
+      jv: "Kasus last layer: loro edge kuwalik, ora ana sing kepermute.",
+    },
     order: 1,
   },
   {
@@ -19,7 +23,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "LL Cycle CW",
     category: "LL",
     alg: "R' U' R U' R' U' R",
-    recognition: { en: "Last-layer case: the three edges cycle clockwise." },
+    recognition: {
+      en: "Last-layer case: the three edges cycle clockwise.",
+      id: "Kasus last layer: ketiga edge berputar searah jarum jam.",
+      jv: "Kasus last layer: telu edge muter searah jarum jam.",
+    },
     order: 2,
   },
   {
@@ -29,7 +37,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "LL Cycle CCW",
     category: "LL",
     alg: "R' U R U R' U R",
-    recognition: { en: "Last-layer case: the three edges cycle counter-clockwise." },
+    recognition: {
+      en: "Last-layer case: the three edges cycle counter-clockwise.",
+      id: "Kasus last layer: ketiga edge berputar berlawanan arah jarum jam.",
+      jv: "Kasus last layer: telu edge muter nglawan arah puteran jam.",
+    },
     order: 3,
   },
   {
@@ -39,7 +51,11 @@ export const ALGORITHMS: Algorithm[] = [
     name: "LL Flip + Cycle CW",
     category: "LL",
     alg: "L U R U' R' L'",
-    recognition: { en: "Last-layer case: two edges flip while the three edges cycle clockwise." },
+    recognition: {
+      en: "Last-layer case: two edges flip while the three edges cycle clockwise.",
+      id: "Kasus last layer: dua edge terbalik sementara ketiga edge berputar searah jarum jam.",
+      jv: "Kasus last layer: loro edge kuwalik dene telu edge muter searah jarum jam.",
+    },
     order: 4,
   },
   {
@@ -51,6 +67,8 @@ export const ALGORITHMS: Algorithm[] = [
     alg: "R' U' L' U L R",
     recognition: {
       en: "Last-layer case: two edges flip while the three edges cycle counter-clockwise.",
+      id: "Kasus last layer: dua edge terbalik sementara ketiga edge berputar berlawanan arah jarum jam.",
+      jv: "Kasus last layer: loro edge kuwalik dene telu edge muter nglawan arah puteran jam.",
     },
     order: 5,
   },
