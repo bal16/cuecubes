@@ -6,6 +6,7 @@ import {
   PlayIcon,
   SquaresFourIcon,
   TextAaIcon,
+  TimerIcon,
 } from "@phosphor-icons/react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
@@ -35,6 +36,7 @@ const NAV_ITEMS = [
   { label: "Home", to: "/", icon: HouseIcon },
   { label: "Notation", to: "/notation", icon: TextAaIcon },
   { label: "Algorithms", to: "/algorithms", icon: SquaresFourIcon },
+  { label: "Timer", to: "/timer", icon: TimerIcon },
   { label: "Favorites", to: "/favorites", icon: HeartIcon },
 ] as const;
 
