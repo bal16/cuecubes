@@ -1,21 +1,106 @@
 # CueCubes
 
-Learn 3x3 Rubik's-cube algorithms (OLL/PLL, notation) with interactive 3D
-visualization.
+**Learn Rubik's-cube algorithms with interactive 3D playback.**
 
-## Development
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?style=flat-square)](#)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square)](#)
+[![Powered by cubing.js](https://img.shields.io/badge/Powered%20by-cubing.js%200.66.1-orange?style=flat-square)](#technology-stack)
 
-This project uses [Bun](https://bun.sh) only (see `AGENTS.md` for all
-conventions, including the quality gate).
+CueCubes is a web app for learning speedcubing algorithms across multiple
+puzzles. Browse algorithm catalogs with instantly recognizable patterns,
+study every case on an interactive 3D cube, master the notation, and train
+with a built-in timer and fairly generated scrambles.
+
+## Highlights
+
+- **Algorithm catalogs** for 3x3x3 (OLL/PLL), 2x2x2 (Ortega/PBL), Pyraminx
+  and Megaminx (last-layer sets), and 4x4x4 (edges/parity) — each with
+  generated pattern thumbnails, search, and category filtering.
+- **Interactive 3D detail pages** (powered by cubing.js): step through an
+  algorithm move by move, click any token to jump to that move, adjust
+  playback speed, and try custom algorithms in the playground.
+- **Notation reference** in WCA/SiGN notation — every turn symbol, slice,
+  and rotation explained with a looping 3D demo.
+- **Timer with proper scrambles**: hold-to-arm start (keyboard or touch),
+  random-state scrambles where supported, per-puzzle best / Ao5 / Ao12
+  statistics, and a persistent solve history. Scrambles always follow the
+  currently selected puzzle.
+- **Favorites and mastered tracking**, persisted locally.
+- **Native-feeling interface**: Scalar-inspired documentation layout
+  (two-layer sidebar, sticky viewer rail), dark-first design with a cream
+  pastel light mode, English/Indonesian descriptions and hints, and full
+  keyboard and touch accessibility.
+- **Home learning path** from notation through PLL and OLL, plus an
+  algorithm of the day.
+
+## Technology stack
+
+| Concern                   | Choice                                                                                                                                                                                    |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime & package manager | [Bun](https://bun.sh)                                                                                                                                                                     |
+| Framework                 | [TanStack Start](https://tanstack.com/start) + TanStack Router (file-based routes, SSR for catalog/text pages, client-only 3D)                                                            |
+| UI                        | React 19, TypeScript (strict), Tailwind CSS v4, shadcn/ui on Base UI primitives, Phosphor icons                                                                                           |
+| **3D cube engine**        | **[cubing.js](https://github.com/cubing/cubing.js) 0.66.1** — TwistyPlayer visualization, `cubing/alg` parsing/validation, and worker-backed random-state scrambles via `cubing/scramble` |
+| Client state              | Zustand (preferences, favorites, timer history)                                                                                                                                           |
+| Tooling                   | Vite, Vitest, oxlint, oxfmt, Bun native typechecking                                                                                                                                      |
+
+The catalog, notation, and detail pages mount at most one lazy-loaded cube
+viewer; list pages draw lightweight generated SVG thumbnails instead, so
+browsing stays fast and WebGL-free.
+
+## Getting started
+
+Prerequisites: [Bun](https://bun.sh) (the project's only package manager).
 
 ```sh
 bun install     # install dependencies
-bun run dev     # dev server on http://localhost:3000
+bun run dev     # start the dev server on http://localhost:3000
 bun run build   # production build
+bun run preview # preview the production build
 ```
 
-## Documentation
+### Quality gate
 
-- `AGENTS.md` — agent & developer conventions (read this first)
-- `docs/research-library-and-concept.md` — library research & product concept
-- `docs/superpowers/specs/2026-12-11-cuecubes-mvp-design.md` — MVP design
+```sh
+bunx oxlint .          # lint
+bunx oxfmt --check .   # format check
+bun run typecheck      # typecheck (Bun native)
+bunx vitest run        # tests — including dataset validation
+```
+
+Every algorithm and scramble string in the datasets is parsed with
+`cubing/alg` in tests, so an invalid notation entry fails the build.
+
+## Project structure
+
+```
+src/
+  routes/        Thin TanStack route files (render feature screens)
+  features/      Feature modules (catalog, notation, timer, home, favorites)
+  components/    Shared UI: cube/ (CubeViewer), ui/ (shadcn), layout/, thumbnails
+  stores/        App-wide persisted client state
+  i18n/          Message catalogs (en source, id translations)
+  types/         Shared domain types
+docs/            Research notes and the approved design specification
+```
+
+Domain data is stored as plain, CMS-ready records (UUIDv7 ids, stable
+slugs, explicit ordering) behind repository interfaces, so the local
+datasets can later be swapped for a CMS or database without touching
+components.
+
+## Browser support
+
+Developed and verified on current Chrome/Chromium and Firefox. The 3D
+viewer is rendered through cubing.js; note that Firefox requires care with
+`<twisty-player>` display styles, which the viewer wrapper handles.
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+This project is powered by [cubing.js](https://github.com/cubing/cubing.js),
+which is dual-licensed under MPL-2.0 or GPL-3.0-or-later; CueCubes relies on
+the MPL-2.0 terms for its use of cubing.js. Layout inspiration from Scalar's
+API reference design — CueCubes is not affiliated with Scalar or the WCA.
