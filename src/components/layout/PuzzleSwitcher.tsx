@@ -1,4 +1,4 @@
-import { CaretDown, Cube } from "@phosphor-icons/react";
+import { CaretDownIcon, CubeIcon } from "@phosphor-icons/react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
@@ -64,9 +64,9 @@ export function PuzzleSwitcher() {
           />
         }
       >
-        <Cube />
+        <CubeIcon />
         <span className="group-data-[collapsible=icon]:hidden">{displayedPuzzle}</span>
-        <CaretDown className="ml-auto group-data-[collapsible=icon]:hidden" />
+        <CaretDownIcon className="ml-auto group-data-[collapsible=icon]:hidden" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-44">
         <DropdownMenuGroup>

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
 import {
-  ArrowCounterClockwise,
-  CornersOut,
-  Pause,
-  Play,
-  SkipBack,
-  SkipForward,
+  ArrowCounterClockwiseIcon,
+  CornersOutIcon,
+  PauseIcon,
+  PlayIcon,
+  SkipBackIcon,
+  SkipForwardIcon,
 } from "@phosphor-icons/react";
 
 import { Button } from "@/components/ui/button";
@@ -291,7 +291,7 @@ export function CubeViewer({
             disabled={!playerReady}
             onClick={() => seekTo(0)}
           >
-            <ArrowCounterClockwise />
+            <ArrowCounterClockwiseIcon />
           </Button>
           <Button
             type="button"
@@ -301,7 +301,7 @@ export function CubeViewer({
             disabled={!playerReady || currentIndex === null || currentIndex <= 0}
             onClick={() => seekTo(Math.max(0, (currentIndex ?? 0) - 1))}
           >
-            <SkipBack />
+            <SkipBackIcon />
           </Button>
           <Button
             type="button"
@@ -311,7 +311,7 @@ export function CubeViewer({
             disabled={!playerReady}
             onClick={() => playerRef.current?.togglePlay()}
           >
-            {isPlaying ? <Pause /> : <Play />}
+            {isPlaying ? <PauseIcon /> : <PlayIcon />}
           </Button>
           <Button
             type="button"
@@ -321,7 +321,7 @@ export function CubeViewer({
             disabled={!playerReady || currentIndex === null || currentIndex >= totalMoves - 1}
             onClick={() => seekTo(Math.min(totalMoves - 1, (currentIndex ?? 0) + 1))}
           >
-            <SkipForward />
+            <SkipForwardIcon />
           </Button>
           <Slider
             className="mx-2 flex-1"
@@ -349,7 +349,7 @@ export function CubeViewer({
             aria-label="Toggle fullscreen"
             onClick={toggleFullscreen}
           >
-            <CornersOut />
+            <CornersOutIcon />
           </Button>
         </div>
       ) : null}

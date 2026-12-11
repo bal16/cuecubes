@@ -1,4 +1,4 @@
-import { Star } from "@phosphor-icons/react";
+import { StarIcon } from "@phosphor-icons/react";
 
 import { Button } from "@/components/ui/button";
 import { useFavoritesStore } from "@/stores/favorites-store";
@@ -22,7 +22,7 @@ export function FavoriteButton({ slug, className }: { slug: string; className?: 
         toggleFavorite(slug);
       }}
     >
-      <Star weight={isFavorite ? "fill" : "regular"} />
+      <StarIcon weight={isFavorite ? "fill" : "regular"} />
     </Button>
   );
 }

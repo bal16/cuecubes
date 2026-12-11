@@ -1,4 +1,11 @@
-import { ArrowLeft, Heart, House, Moon, SquaresFour, TextAa } from "@phosphor-icons/react";
+import {
+  ArrowLeftIcon,
+  HeartIcon,
+  HouseIcon,
+  MoonIcon,
+  SquaresFourIcon,
+  TextAaIcon,
+} from "@phosphor-icons/react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -24,10 +31,10 @@ import { useSettingsStore } from "@/stores/settings-store";
 import { isContentPuzzleId } from "@/types/puzzle-id";
 
 const NAV_ITEMS = [
-  { label: "Home", to: "/", icon: House },
-  { label: "Notation", to: "/notation", icon: TextAa },
-  { label: "Algorithms", to: "/algorithms", icon: SquaresFour },
-  { label: "Favorites", to: "/favorites", icon: Heart },
+  { label: "Home", to: "/", icon: HouseIcon },
+  { label: "Notation", to: "/notation", icon: TextAaIcon },
+  { label: "Algorithms", to: "/algorithms", icon: SquaresFourIcon },
+  { label: "Favorites", to: "/favorites", icon: HeartIcon },
 ] as const;
 
 // Docs-style two-layer sidebar: a section's local nav replaces the global
@@ -96,7 +103,7 @@ export function AppShell({
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton tooltip="All sections" onClick={() => setShowGlobal(true)}>
-                    <ArrowLeft />
+                    <ArrowLeftIcon />
                     <span>All sections</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -139,7 +146,7 @@ export function AppShell({
           <div className="flex flex-col gap-1">
             <div className="flex items-center justify-between gap-2 px-2 py-1">
               <span className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Moon aria-hidden="true" />
+                <MoonIcon aria-hidden="true" />
                 <span className="group-data-[collapsible=icon]:hidden">Dark mode</span>
               </span>
               <Switch

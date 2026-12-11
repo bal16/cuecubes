@@ -1,4 +1,4 @@
-import { Check } from "@phosphor-icons/react";
+import { CheckIcon } from "@phosphor-icons/react";
 
 import { Button } from "@/components/ui/button";
 import { useFavoritesStore } from "@/stores/favorites-store";
@@ -14,7 +14,7 @@ export function MasteredToggleButton({ slug }: { slug: string }) {
       aria-pressed={isMastered}
       onClick={() => toggleMastered(slug)}
     >
-      <Check weight={isMastered ? "bold" : "regular"} />
+      <CheckIcon weight={isMastered ? "bold" : "regular"} />
       {isMastered ? "Mastered" : "Mark mastered"}
     </Button>
   );

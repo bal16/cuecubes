@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, SquaresFour, TextAa } from "@phosphor-icons/react";
+import { ArrowRightIcon, HeartIcon, SquaresFourIcon, TextAaIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
 import { AlgorithmThumbnail } from "@/components/algorithm-thumbnail/AlgorithmThumbnail";
@@ -16,21 +16,21 @@ const PATH_LINKS = [
   {
     title: "Notation",
     description: "Learn every turn symbol, from face moves to slices and rotations.",
-    icon: TextAa,
+    icon: TextAaIcon,
     to: "/notation" as const,
     search: undefined,
   },
   {
     title: "PLL",
     description: "Permute the last layer. Start with the most common cases.",
-    icon: SquaresFour,
+    icon: SquaresFourIcon,
     to: "/algorithms" as const,
     search: { puzzle: "3x3x3" as const, category: "PLL" as const },
   },
   {
     title: "OLL",
     description: "Orient the last layer. Fifty-seven cases, one pattern at a time.",
-    icon: SquaresFour,
+    icon: SquaresFourIcon,
     to: "/algorithms" as const,
     search: { puzzle: "3x3x3" as const, category: "OLL" as const },
   },
@@ -65,7 +65,7 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
                     <span className="text-lg font-medium">{item.title}</span>
                     <span className="text-sm text-muted-foreground">{item.description}</span>
                     <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium">
-                      Start <ArrowRight />
+                      Start <ArrowRightIcon />
                     </span>
                   </CardContent>
                 </Card>
@@ -108,13 +108,13 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
           className="hatch-behind-hover relative block focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           <Card className="flex min-h-11 flex-row items-center gap-3 px-4 transition-colors hover:bg-accent">
-            <Heart />
+            <HeartIcon />
             <span className="font-medium">
               {favoriteCount === 0
                 ? "Star algorithms to pin them here"
                 : `${favoriteCount} favorited algorithm${favoriteCount === 1 ? "" : "s"}`}
             </span>
-            <ArrowRight className="ml-auto" />
+            <ArrowRightIcon className="ml-auto" />
           </Card>
         </Link>
       </section>

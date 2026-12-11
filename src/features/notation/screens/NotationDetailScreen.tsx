@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ArrowLeft } from "@phosphor-icons/react";
+import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
 import { CubeViewer } from "@/components/cube/CubeViewer";
@@ -36,7 +36,7 @@ export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
         search={{ puzzle: move.puzzleId }}
         className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
       >
-        <ArrowLeft />
+        <ArrowLeftIcon />
         Notation
       </Link>
       <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">

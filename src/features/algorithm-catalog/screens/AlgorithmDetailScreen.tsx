@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 
-import { ArrowLeft, ArrowRight, CaretRight } from "@phosphor-icons/react";
+import { ArrowLeftIcon, ArrowRightIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { Link } from "@tanstack/react-router";
 
 import { CubeViewer, type CubeStickering } from "@/components/cube/CubeViewer";
@@ -70,7 +70,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
         >
           Algorithms
         </Link>
-        <CaretRight className="size-3.5" aria-hidden="true" />
+        <CaretRightIcon className="size-3.5" aria-hidden="true" />
         <Link
           to="/algorithms"
           search={{ puzzle: algorithm.puzzleId, category: algorithm.category }}
@@ -78,7 +78,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
         >
           {algorithm.category}
         </Link>
-        <CaretRight className="size-3.5" aria-hidden="true" />
+        <CaretRightIcon className="size-3.5" aria-hidden="true" />
         <span aria-current="page" className="text-foreground">
           {algorithm.name}
         </span>
@@ -207,7 +207,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
                 params={{ id: previous.slug }}
                 className="hatch-behind-hover inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-foreground/60 px-3 text-sm font-medium transition-colors hover:bg-accent"
               >
-                <ArrowLeft />
+                <ArrowLeftIcon />
                 {previous.name}
               </Link>
             ) : null}
@@ -218,7 +218,7 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
                 className="hatch-behind-hover inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-foreground/60 px-3 text-sm font-medium transition-colors hover:bg-accent"
               >
                 {next.name}
-                <ArrowRight />
+                <ArrowRightIcon />
               </Link>
             ) : null}
           </nav>
