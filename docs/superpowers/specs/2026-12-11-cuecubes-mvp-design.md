@@ -143,10 +143,15 @@ as a layout grammar — **not** the `@scalar/api-reference` package, which
 renders OpenAPI documents rather than our React pages. Every page uses the
 same shell and patterns:
 
-- **App shell**: left sidebar (logo; Notation; Algorithms with OLL/PLL
-  entries; Favorites), collapsible to a drawer/top-bar on mobile. A
-  command-palette search (Cmd+K) over algorithms is planned for a later
-  phase.
+- **App shell**: left sidebar with a docs-style **two-layer** navigation
+  (user decision, 2026-12-11): the global layer (Home; Notation;
+  Algorithms; Favorites) is replaced by a section's local layer whenever
+  the current route belongs to a section that has one (e.g. the notation
+  move list), with an "All sections" back button that restores the global
+  layer without navigating. Route changes reset the sidebar to the new
+  section's local layer. Sections without local nav always show the
+  global layer. Collapses to a top bar on mobile. A command-palette
+  search (Cmd+K) over algorithms is planned for a later phase.
 - **Detail pages (two-pane)**: content column on the left (title, chips,
   recognition, fingertricks, mirror/prev/next), sticky `CubeViewer` rail
   on the right with token bar and playback controls under it — the
