@@ -1,5 +1,4 @@
 import {
-  ArrowRightIcon,
   CubeIcon,
   GridFourIcon,
   HeartIcon,
@@ -126,9 +125,6 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
               <span className="text-sm text-muted-foreground">
                 {t(language, item.descriptionKey)}
               </span>
-              <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium">
-                Start <ArrowRightIcon />
-              </span>
             </CardContent>
           </Card>
         );
@@ -210,7 +206,6 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
           <Card className="flex min-h-11 flex-row items-center gap-3 px-4 transition-colors hover:bg-accent">
             <TimerIcon />
             <span className="font-medium">{t(language, "home.timerOpen")}</span>
-            <ArrowRightIcon className="ml-auto" />
           </Card>
         </Link>
       </section>
@@ -234,7 +229,6 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
                     { count: favoriteCount },
                   )}
             </span>
-            <ArrowRightIcon className="ml-auto" />
           </Card>
         </Link>
       </section>
