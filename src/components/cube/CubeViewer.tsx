@@ -191,10 +191,11 @@ export function CubeViewer({
     };
   }, [seekRequest]);
 
-  // No background/hint-facelets attrs: "none" for either breaks Firefox rendering.
   const elementProps: Record<string, string> = {
     alg,
     puzzle,
+    background: "none",
+    "hint-facelets": "none",
   };
   if (!showControls) elementProps["control-panel"] = "none";
   if (setupAlg !== undefined) elementProps["experimental-setup-alg"] = setupAlg;
@@ -212,7 +213,8 @@ export function CubeViewer({
     const attrs = Object.entries(elementProps)
       .map(([k, v]) => `${k}="${v.replaceAll('"', "&quot;")}"`)
       .join(" ");
-    initialMarkupRef.current = `<twisty-player ${attrs} style="display:block;width:100%;height:100%"></twisty-player>`;
+    // Never set display:block on twisty-player: it blanks Firefox rendering.
+    initialMarkupRef.current = `<twisty-player ${attrs} style="width:100%;height:100%"></twisty-player>`;
   }
 
   return (
