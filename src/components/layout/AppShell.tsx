@@ -2,6 +2,7 @@ import {
   ArrowLeftIcon,
   HeartIcon,
   HouseIcon,
+  InfoIcon,
   MagnifyingGlassIcon,
   MoonIcon,
   PlayIcon,
@@ -41,6 +42,7 @@ const NAV_ITEMS = [
   { label: "Algorithms", to: "/algorithms", icon: SquaresFourIcon },
   { label: "Timer", to: "/timer", icon: TimerIcon },
   { label: "Favorites", to: "/favorites", icon: HeartIcon },
+  { label: "About", to: "/about", icon: InfoIcon },
 ] as const;
 
 // Docs-style two-layer sidebar: a section's local nav replaces the global

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppAboutRouteImport } from './routes/_app/about'
 import { Route as AppFavoritesRouteImport } from './routes/_app/favorites'
 import { Route as AppTimerRouteImport } from './routes/_app/timer'
 import { Route as AppAlgorithmsIndexRouteImport } from './routes/_app/algorithms/index'
@@ -25,6 +26,11 @@ const AppRoute = AppRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAboutRoute = AppAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => AppRoute,
 } as any)
 const AppFavoritesRoute = AppFavoritesRouteImport.update({
@@ -60,6 +66,7 @@ const AppNotationMoveRoute = AppNotationMoveRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/about': typeof AppAboutRoute
   '/favorites': typeof AppFavoritesRoute
   '/timer': typeof AppTimerRoute
   '/algorithms/$id': typeof AppAlgorithmsIdRoute
@@ -68,6 +75,7 @@ export interface FileRoutesByFullPath {
   '/notation/': typeof AppNotationIndexRoute
 }
 export interface FileRoutesByTo {
+  '/about': typeof AppAboutRoute
   '/favorites': typeof AppFavoritesRoute
   '/timer': typeof AppTimerRoute
   '/': typeof AppIndexRoute
@@ -79,6 +87,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/_app/about': typeof AppAboutRoute
   '/_app/favorites': typeof AppFavoritesRoute
   '/_app/timer': typeof AppTimerRoute
   '/_app/': typeof AppIndexRoute
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/favorites'
     | '/timer'
     | '/algorithms/$id'
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/notation/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/about'
     | '/favorites'
     | '/timer'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_app'
+    | '/_app/about'
     | '/_app/favorites'
     | '/_app/timer'
     | '/_app/'
@@ -136,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/about': {
+      id: '/_app/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AppAboutRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/favorites': {
@@ -184,6 +203,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppAboutRoute: typeof AppAboutRoute
   AppFavoritesRoute: typeof AppFavoritesRoute
   AppTimerRoute: typeof AppTimerRoute
   AppIndexRoute: typeof AppIndexRoute
@@ -194,6 +214,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAboutRoute: AppAboutRoute,
   AppFavoritesRoute: AppFavoritesRoute,
   AppTimerRoute: AppTimerRoute,
   AppIndexRoute: AppIndexRoute,

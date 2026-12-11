@@ -34,6 +34,36 @@ const en = {
   "catalog.searchPlaceholder": "Search name or alias",
   "catalog.searchLabel": "Search algorithms",
   "catalog.empty": "No algorithms match your search.",
+  "about.title": "About CueCubes",
+  "about.heroDescription":
+    "CueCubes is a web app for learning Rubik's-cube algorithms with interactive 3D playback. Browse pattern catalogs, study every case on a 3D cube, master the notation, and time your solves — across five puzzles, in your browser.",
+  "about.featuresHeading": "What you can do here",
+  "about.featureCatalogs":
+    "326 algorithms across five puzzles — 3x3x3 (F2L, OLL, PLL), 2x2x2 (Ortega), Pyraminx, Megaminx (staged last layer plus OLL/PLL), and 4x4x4 (reduction and parity) — each with a generated pattern thumbnail.",
+  "about.featureViewer":
+    "Interactive 3D detail pages: step through an algorithm move by move, click any token to jump to that move, adjust playback speed, and try your own sequences in the playground.",
+  "about.featureNotation":
+    "Notation reference for every puzzle, from face turns and slices to wide and inner-slice moves, each explained with a 3D demo.",
+  "about.featureTimer":
+    "A built-in timer with official scrambles for the selected puzzle, hold-to-arm start, and best / Ao5 / Ao12 statistics with a persistent solve history.",
+  "about.featureFavorites":
+    "Favorites and mastered tracking, instant search (Cmd/Ctrl+K), dark mode, and three interface languages — all preferences stay in your browser.",
+  "about.learningHeading": "How to learn with CueCubes",
+  "about.learningDescription":
+    "On 3x3x3, follow CFOP in order: notation first, then F2L, OLL, and PLL. The other puzzles have their own paths — Ortega for 2x2x2, layer-by-layer for Pyraminx, a staged last layer for Megaminx, and reduction plus parity for 4x4x4. Start from the puzzle switcher in the sidebar.",
+  "about.sourcesHeading": "Data sources and credits",
+  "about.sourcesDescription":
+    "Algorithms are curated from the Speedsolving Wiki and SpeedCubeDB (first-listed algorithm per case, verified against the cubing.js puzzle model); all recognition text is original writing. 3D playback and scrambles are powered by cubing.js, used under the MPL-2.0 license.",
+  "about.licenseDescription":
+    "CueCubes is released under the PolyForm Noncommercial License 1.0.0 — free for personal and noncommercial use. Copyright © 2026 CueCubes contributors.",
+  "about.contributeHeading": "Contribute",
+  "about.contributeDescription":
+    "CueCubes is an open community project. Report a bug, suggest an algorithm or a better recognition tip, or contribute code on GitHub.",
+  "about.contributeRepo": "View the repository",
+  "about.contributeIssues": "Report an issue",
+  "about.privacyHeading": "Privacy",
+  "about.privacyDescription":
+    "No accounts, no tracking. Favorites, mastered flags, timer history, and settings are stored only in your browser's local storage and never leave your device.",
   "favorites.countOne": "{count} favorite",
   "favorites.countMany": "{count} favorites",
   "favorites.loading": "Loading favorites…",
@@ -121,6 +151,36 @@ const id: Record<MessageKey, string> = {
   "catalog.searchPlaceholder": "Cari nama atau alias",
   "catalog.searchLabel": "Cari algoritma",
   "catalog.empty": "Tidak ada algoritma yang cocok dengan pencarianmu.",
+  "about.title": "Tentang CueCubes",
+  "about.heroDescription":
+    "CueCubes adalah web app untuk belajar algoritma Rubik's-cube dengan playback 3D interaktif. Jelajahi katalog pola, pelajari setiap kasus di kubus 3D, kuasai notasinya, dan catat waktumu — di lima puzzle, langsung dari browser.",
+  "about.featuresHeading": "Yang bisa kamu lakukan di sini",
+  "about.featureCatalogs":
+    "326 algoritma di lima puzzle — 3x3x3 (F2L, OLL, PLL), 2x2x2 (Ortega), Pyraminx, Megaminx (last layer bertahap plus OLL/PLL), dan 4x4x4 (reduksi dan parity) — masing-masing dengan thumbnail pola hasil generate.",
+  "about.featureViewer":
+    "Halaman detail 3D interaktif: telusuri algoritma gerakan per gerakan, klik token apa pun untuk melompat ke gerakan itu, atur kecepatan playback, dan coba rangkaianmu sendiri di playground.",
+  "about.featureNotation":
+    "Referensi notasi untuk setiap puzzle, dari gerakan wajah dan slice sampai wide dan inner-slice, masing-masing dijelaskan dengan demo 3D.",
+  "about.featureTimer":
+    "Timer bawaan dengan scramble resmi untuk puzzle terpilih, mulai dengan tahan-untuk-arm, dan statistik best / Ao5 / Ao12 dengan riwayat solve yang tersimpan.",
+  "about.featureFavorites":
+    "Pelacakan favorit dan mastered, pencarian instan (Cmd/Ctrl+K), mode gelap, dan tiga bahasa antarmuka — semua preferensi tetap di browsermu.",
+  "about.learningHeading": "Cara belajar dengan CueCubes",
+  "about.learningDescription":
+    "Di 3x3x3, ikuti CFOP secara berurutan: notasi dulu, lalu F2L, OLL, dan PLL. Puzzle lain punya jalurnya sendiri — Ortega untuk 2x2x2, layer-by-layer untuk Pyraminx, last layer bertahap untuk Megaminx, dan reduksi plus parity untuk 4x4x4. Mulai dari pengalih puzzle di sidebar.",
+  "about.sourcesHeading": "Sumber data dan kredit",
+  "about.sourcesDescription":
+    "Algoritma dikurasi dari Speedsolving Wiki dan SpeedCubeDB (algoritma pertama per kasus, terverifikasi melawan model puzzle cubing.js); semua teks recognition adalah tulisan asli. Playback 3D dan scramble didukung oleh cubing.js dengan lisensi MPL-2.0.",
+  "about.licenseDescription":
+    "CueCubes dirilis dengan PolyForm Noncommercial License 1.0.0 — gratis untuk penggunaan pribadi dan nonkomersial. Copyright © 2026 kontributor CueCubes.",
+  "about.contributeHeading": "Berkontribusi",
+  "about.contributeDescription":
+    "CueCubes adalah proyek komunitas terbuka. Laporkan bug, usulkan algoritma atau tips recognition yang lebih baik, atau berkontribusi kode di GitHub.",
+  "about.contributeRepo": "Lihat repository",
+  "about.contributeIssues": "Laporkan masalah",
+  "about.privacyHeading": "Privasi",
+  "about.privacyDescription":
+    "Tanpa akun, tanpa pelacakan. Favorit, tanda mastered, riwayat timer, dan pengaturan hanya disimpan di local storage browsermu dan tidak pernah meninggalkan perangkatmu.",
   "favorites.countOne": "{count} favorit",
   "favorites.countMany": "{count} favorit",
   "favorites.loading": "Memuat favorit…",
@@ -200,6 +260,36 @@ const jv: Record<MessageKey, string> = {
   "catalog.searchPlaceholder": "Goleki jeneng utawa alias",
   "catalog.searchLabel": "Goleki algoritma",
   "catalog.empty": "Ora ana algoritma sing cocog karo panelusuranmu.",
+  "about.title": "Babagan CueCubes",
+  "about.heroDescription":
+    "CueCubes iku web app kanggo sinau algoritma Rubik's-cube kanthi playback 3D interaktif. Jelajahna katalog pola, sinau saben kasus ing kubus 3D, kuosonana notasine, lan cathetna wektumu — ing limang puzzle, langsung saka browser.",
+  "about.featuresHeading": "Sing bisa koklakoni ing kene",
+  "about.featureCatalogs":
+    "326 algoritma ing limang puzzle — 3x3x3 (F2L, OLL, PLL), 2x2x2 (Ortega), Pyraminx, Megaminx (last layer bertahap plus OLL/PLL), lan 4x4x4 (reduksi lan parity) — saben-saben nganggo thumbnail pola asil generate.",
+  "about.featureViewer":
+    "Kaca detail 3D interaktif: telusurana algoritma gerakan siji-siji, klik token apa wae kanggo mlumpat menyang gerakan iku, aturana kacepetan playback, lan cobana rangkaiyanmu dhewe ing playground.",
+  "about.featureNotation":
+    "Referensi notasi kanggo saben puzzle, saka gerakan wajah lan slice nganti wide lan inner-slice, saben-saben dijlentrehake nganggo demo 3D.",
+  "about.featureTimer":
+    "Timer bawaan kanthi scramble resmi kanggo puzzle sing dipilih, miwiti karo tahan-kanggo-arm, lan statistik best / Ao5 / Ao12 kanthi riwayat solve sing kesimpen.",
+  "about.featureFavorites":
+    "Pelacakan favorit lan mastered, panelusuran cepet (Cmd/Ctrl+K), mode peteng, lan telung basa antarmuka — kabeh pilihan tetep ing browsermu.",
+  "about.learningHeading": "Carane sinau nganggo CueCubes",
+  "about.learningDescription":
+    "Ing 3x3x3, melu CFOP kanthi urutan: notasi dhisik, banjur F2L, OLL, lan PLL. Puzzle liyane nduweni dalane dhewe — Ortega kanggo 2x2x2, layer-by-layer kanggo Pyraminx, last layer bertahap kanggo Megaminx, lan reduksi plus parity kanggo 4x4x4. Awitna saka pangalih puzzle ing sidebar.",
+  "about.sourcesHeading": "Sumber data lan kredit",
+  "about.sourcesDescription":
+    "Algoritma dikurasi saka Speedsolving Wiki lan SpeedCubeDB (algoritma pisanan saben kasus, diverifikasi nglawan model puzzle cubing.js); kabeh teks recognition iku tulisan asli. Playback 3D lan scramble didhukung cubing.js kanthi lisensi MPL-2.0.",
+  "about.licenseDescription":
+    "CueCubes dirilis nganggo PolyForm Noncommercial License 1.0.0 — gratis kanggo panggunaan pribadi lan nonkomersial. Copyright © 2026 kontributor CueCubes.",
+  "about.contributeHeading": "Nyumbang",
+  "about.contributeDescription":
+    "CueCubes iku proyek komunitas terbuka. Lapurana bug, usulna algoritma utawa tips recognition sing luwih apik, utawa nyumbanga kode ing GitHub.",
+  "about.contributeRepo": "Delengen repository",
+  "about.contributeIssues": "Lapurana masalah",
+  "about.privacyHeading": "Privasi",
+  "about.privacyDescription":
+    "Tanpa akun, tanpa pelacakan. Favorit, tandha mastered, riwayat timer, lan setelan mung kesimpen ing local storage browsermu lan ora tau ninggalake pirantimu.",
   "favorites.countOne": "{count} favorit",
   "favorites.countMany": "{count} favorit",
   "favorites.loading": "Lagi mbukak favorit…",
