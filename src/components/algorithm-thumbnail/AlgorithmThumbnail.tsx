@@ -8,33 +8,40 @@ type StickeringMask = Awaited<
   ReturnType<(typeof import("cubing/puzzles"))["cube3x3x3"]["stickeringMask"]>
 >;
 
-interface ThreeByThreeAssets {
+interface PuzzleThumbnailAssets {
   kpuzzle: KPuzzle;
   llSVG: string;
   stickeringMask: (stickering: string) => Promise<StickeringMask>;
   TwistyAnimatedSVG: typeof import("cubing/twisty").ExperimentalSVGAnimator;
 }
 
-let threeByThreeAssetsPromise: Promise<ThreeByThreeAssets> | null = null;
+const assetsByPuzzle = new Map<PuzzleId, Promise<PuzzleThumbnailAssets>>();
 
-function loadThreeByThreeAssets() {
-  threeByThreeAssetsPromise ??= (async () => {
-    const [{ cube3x3x3 }, { ExperimentalSVGAnimator }] = await Promise.all([
+function loadPuzzleAssets(puzzleId: PuzzleId) {
+  let promise = assetsByPuzzle.get(puzzleId);
+  promise ??= (async () => {
+    const [{ cube2x2x2, cube3x3x3 }, { ExperimentalSVGAnimator }] = await Promise.all([
       import("cubing/puzzles"),
       import("cubing/twisty"),
     ]);
-    const [kpuzzle, llSVG] = await Promise.all([cube3x3x3.kpuzzle(), cube3x3x3.llSVG()]);
+    const definition = puzzleId === "2x2x2" ? cube2x2x2 : cube3x3x3;
+    if (!definition.llSVG || !definition.stickeringMask) {
+      throw new Error(`Puzzle ${puzzleId} has no thumbnail assets`);
+    }
+    const stickeringMaskFn = definition.stickeringMask;
+    const [kpuzzle, llSVG] = await Promise.all([definition.kpuzzle(), definition.llSVG()]);
     return {
       kpuzzle,
       llSVG,
-      stickeringMask: (stickering) => cube3x3x3.stickeringMask(stickering as never),
+      stickeringMask: (stickering) => stickeringMaskFn(stickering as never),
       TwistyAnimatedSVG: ExperimentalSVGAnimator,
     };
   })();
-  return threeByThreeAssetsPromise;
+  assetsByPuzzle.set(puzzleId, promise);
+  return promise;
 }
 
-function ThreeByThreeThumbnail({ algorithm }: { algorithm: Algorithm }) {
+function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -46,7 +53,9 @@ function ThreeByThreeThumbnail({ algorithm }: { algorithm: Algorithm }) {
 
     void (async () => {
       const { Alg } = await import("cubing/alg");
-      const { kpuzzle, llSVG, stickeringMask, TwistyAnimatedSVG } = await loadThreeByThreeAssets();
+      const { kpuzzle, llSVG, stickeringMask, TwistyAnimatedSVG } = await loadPuzzleAssets(
+        algorithm.puzzleId,
+      );
       if (cancelled) {
         return;
       }
@@ -61,7 +70,6 @@ function ThreeByThreeThumbnail({ algorithm }: { algorithm: Algorithm }) {
       animator.wrapperElement.style.width = "100%";
       animator.wrapperElement.style.height = "100%";
       animator.svgElement.style.width = "100%";
-      animator.svgElement.style.height = "100%";
       animator.svgElement.style.display = "block";
       host.replaceChildren(animator.wrapperElement);
     })();
@@ -70,7 +78,7 @@ function ThreeByThreeThumbnail({ algorithm }: { algorithm: Algorithm }) {
       cancelled = true;
       host.replaceChildren();
     };
-  }, [algorithm.alg]);
+  }, [algorithm.alg, algorithm.puzzleId, algorithm.stickering]);
 
   return <div ref={hostRef} className="h-full w-full" aria-hidden="true" />;
 }
@@ -79,8 +87,8 @@ const STRATEGIES: Record<
   PuzzleId,
   (({ algorithm }: { algorithm: Algorithm }) => React.ReactNode) | undefined
 > = {
-  "3x3x3": ThreeByThreeThumbnail,
-  "2x2x2": undefined,
+  "3x3x3": CubeThumbnail,
+  "2x2x2": CubeThumbnail,
   "4x4x4": undefined,
   "5x5x5": undefined,
   "6x6x6": undefined,
