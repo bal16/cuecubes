@@ -40,7 +40,7 @@ const en = {
     "CueCubes is a web app for learning Rubik's-cube algorithms with interactive 3D playback. Browse pattern catalogs, study every case on a 3D cube, master the notation, and time your solves — across five puzzles, in your browser.",
   "about.featuresHeading": "What you can do here",
   "about.featureCatalogs":
-    "326 algorithms across five puzzles — 3x3x3 (F2L, OLL, PLL), 2x2x2 (Ortega), Pyraminx, Megaminx (staged last layer plus OLL/PLL), and 4x4x4 (reduction and parity) — each with a generated pattern thumbnail.",
+    "343 algorithms across five puzzles — 3x3x3 (F2L, OLL, PLL), 2x2x2 (Ortega), Pyraminx, Megaminx (staged last layer plus OLL/PLL), and 4x4x4 (reduction and parity) — each with a generated pattern thumbnail.",
   "about.featureViewer":
     "Interactive 3D detail pages: step through an algorithm move by move, click any token to jump to that move, adjust playback speed, and try your own sequences in the playground.",
   "about.featureNotation":
@@ -158,7 +158,7 @@ const id: Record<MessageKey, string> = {
     "CueCubes adalah web app untuk belajar algoritma Rubik's-cube dengan playback 3D interaktif. Jelajahi katalog pola, pelajari setiap kasus di kubus 3D, kuasai notasinya, dan catat waktumu — di lima puzzle, langsung dari browser.",
   "about.featuresHeading": "Yang bisa kamu lakukan di sini",
   "about.featureCatalogs":
-    "326 algoritma di lima puzzle — 3x3x3 (F2L, OLL, PLL), 2x2x2 (Ortega), Pyraminx, Megaminx (last layer bertahap plus OLL/PLL), dan 4x4x4 (reduksi dan parity) — masing-masing dengan thumbnail pola hasil generate.",
+    "343 algoritma di lima puzzle — 3x3x3 (F2L, OLL, PLL), 2x2x2 (Ortega), Pyraminx, Megaminx (last layer bertahap plus OLL/PLL), dan 4x4x4 (reduksi dan parity) — masing-masing dengan thumbnail pola hasil generate.",
   "about.featureViewer":
     "Halaman detail 3D interaktif: telusuri algoritma gerakan per gerakan, klik token apa pun untuk melompat ke gerakan itu, atur kecepatan playback, dan coba rangkaianmu sendiri di playground.",
   "about.featureNotation":
@@ -268,7 +268,7 @@ const jv: Record<MessageKey, string> = {
     "CueCubes iku web app kanggo sinau algoritma Rubik's-cube kanthi playback 3D interaktif. Jelajahna katalog pola, sinau saben kasus ing kubus 3D, kuosonana notasine, lan cathetna wektumu — ing limang puzzle, langsung saka browser.",
   "about.featuresHeading": "Sing bisa koklakoni ing kene",
   "about.featureCatalogs":
-    "326 algoritma ing limang puzzle — 3x3x3 (F2L, OLL, PLL), 2x2x2 (Ortega), Pyraminx, Megaminx (last layer bertahap plus OLL/PLL), lan 4x4x4 (reduksi lan parity) — saben-saben nganggo thumbnail pola asil generate.",
+    "343 algoritma ing limang puzzle — 3x3x3 (F2L, OLL, PLL), 2x2x2 (Ortega), Pyraminx, Megaminx (last layer bertahap plus OLL/PLL), lan 4x4x4 (reduksi lan parity) — saben-saben nganggo thumbnail pola asil generate.",
   "about.featureViewer":
     "Kaca detail 3D interaktif: telusurana algoritma gerakan siji-siji, klik token apa wae kanggo mlumpat menyang gerakan iku, aturana kacepetan playback, lan cobana rangkaiyanmu dhewe ing playground.",
   "about.featureNotation":
