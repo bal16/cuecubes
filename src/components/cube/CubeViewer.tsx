@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 import type {
+  ExperimentalLeafIndex,
   ExperimentalStickering,
   PuzzleID,
   TwistyPlayer,
@@ -28,6 +29,7 @@ export interface CubeViewerProps {
   speed?: number;
   showControls?: boolean;
   onCurrentMove?: (move: string | null) => void;
+  seekIndex?: number | null;
   className?: string;
 }
 
@@ -43,6 +45,7 @@ export function CubeViewer({
   speed,
   showControls = true,
   onCurrentMove,
+  seekIndex,
   className,
 }: CubeViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -126,6 +129,26 @@ export function CubeViewer({
       player.tempoScale = speed;
     }
   }, [speed]);
+
+  useEffect(() => {
+    const player = playerRef.current;
+    if (!player || seekIndex === null || seekIndex === undefined) {
+      return;
+    }
+    let cancelled = false;
+    player.pause();
+    void (async () => {
+      const indexer = await player.experimentalModel.indexer.get();
+      if (cancelled) {
+        return;
+      }
+      const timestamp = indexer.indexToMoveStartTimestamp(seekIndex as ExperimentalLeafIndex);
+      player.experimentalModel.timestampRequest.set(timestamp);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [seekIndex]);
 
   // Plain join, not cn(): tailwind-merge drops these as w-/h- conflicts.
   const hostClassName = "[&>twisty-player]:block [&>twisty-player]:h-full [&>twisty-player]:w-full";
