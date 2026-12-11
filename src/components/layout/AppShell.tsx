@@ -1,4 +1,4 @@
-import { ArrowLeft, Heart, House, SquaresFour, TextAa } from "@phosphor-icons/react";
+import { ArrowLeft, Heart, House, Moon, SquaresFour, TextAa } from "@phosphor-icons/react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -47,6 +47,8 @@ export function AppShell({
   const [showGlobal, setShowGlobal] = useState(false);
   const autoplay = useSettingsStore((s) => s.autoplay);
   const setAutoplay = useSettingsStore((s) => s.setAutoplay);
+  const theme = useSettingsStore((s) => s.theme);
+  const setTheme = useSettingsStore((s) => s.setTheme);
   const activePuzzle = useSettingsStore((s) => s.activePuzzle);
   const setActivePuzzle = useSettingsStore((s) => s.setActivePuzzle);
 
@@ -54,6 +56,10 @@ export function AppShell({
     void useSettingsStore.persist.rehydrate();
     void useFavoritesStore.persist.rehydrate();
   }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
   useEffect(() => {
     const puzzleParam = new URLSearchParams(search).get("puzzle");
@@ -130,15 +136,28 @@ export function AppShell({
           )}
         </SidebarContent>
         <SidebarFooter>
-          <div className="flex items-center justify-between gap-2 px-2 py-1">
-            <span className="text-sm text-muted-foreground group-data-[collapsible=icon]:hidden">
-              Autoplay
-            </span>
-            <Switch
-              checked={autoplay}
-              onCheckedChange={setAutoplay}
-              aria-label="Autoplay cube animations"
-            />
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center justify-between gap-2 px-2 py-1">
+              <span className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Moon aria-hidden="true" />
+                <span className="group-data-[collapsible=icon]:hidden">Dark mode</span>
+              </span>
+              <Switch
+                checked={theme === "dark"}
+                onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
+                aria-label="Dark mode"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-2 px-2 py-1">
+              <span className="text-sm text-muted-foreground group-data-[collapsible=icon]:hidden">
+                Autoplay
+              </span>
+              <Switch
+                checked={autoplay}
+                onCheckedChange={setAutoplay}
+                aria-label="Autoplay cube animations"
+              />
+            </div>
           </div>
         </SidebarFooter>
       </Sidebar>
