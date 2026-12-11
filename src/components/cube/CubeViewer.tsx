@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 
+import { useSettingsStore } from "@/stores/settings-store";
 import type {
   ExperimentalLeafIndex,
   ExperimentalStickering,
@@ -58,6 +59,18 @@ export function CubeViewer({
     onCurrentMoveRef.current = onCurrentMove;
   }, [onCurrentMove]);
 
+  const autoplay = useSettingsStore((s) => s.autoplay);
+  useEffect(() => {
+    const player = playerRef.current;
+    if (player) {
+      player.experimentalModel.playingInfo.set({
+        direction: 1,
+        playing: autoplay,
+        loop: autoplay,
+      });
+    }
+  }, [autoplay]);
+
   // Mount once; alg/speed updates run through the effects below.
   useEffect(() => {
     const host = hostRef.current;
@@ -95,10 +108,11 @@ export function CubeViewer({
       player = new TwistyPlayerCtor(config);
       playerRef.current = player;
       host.replaceChildren(player);
+      const autoplay = useSettingsStore.getState().autoplay;
       player.experimentalModel.playingInfo.set({
         direction: 1,
-        playing: true,
-        loop: true,
+        playing: autoplay,
+        loop: autoplay,
       });
 
       const indexerPromise = player.experimentalModel.indexer.get();

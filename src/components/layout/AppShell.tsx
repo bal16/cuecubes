@@ -2,9 +2,11 @@ import { ArrowLeft, Heart, House, SquaresFour, TextAa } from "@phosphor-icons/re
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { Switch } from "@/components/ui/switch";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -16,6 +18,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { useSettingsStore } from "@/stores/settings-store";
 
 const NAV_ITEMS = [
   { label: "Home", to: "/", icon: House },
@@ -38,6 +41,12 @@ export function AppShell({
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [showGlobal, setShowGlobal] = useState(false);
+  const autoplay = useSettingsStore((s) => s.autoplay);
+  const setAutoplay = useSettingsStore((s) => s.setAutoplay);
+
+  useEffect(() => {
+    void useSettingsStore.persist.rehydrate();
+  }, []);
 
   useEffect(() => {
     setShowGlobal(false);
@@ -95,6 +104,18 @@ export function AppShell({
             </SidebarGroup>
           )}
         </SidebarContent>
+        <SidebarFooter>
+          <div className="flex items-center justify-between gap-2 px-2 py-1">
+            <span className="text-sm text-muted-foreground group-data-[collapsible=icon]:hidden">
+              Autoplay
+            </span>
+            <Switch
+              checked={autoplay}
+              onCheckedChange={setAutoplay}
+              aria-label="Autoplay cube animations"
+            />
+          </div>
+        </SidebarFooter>
       </Sidebar>
 
       <SidebarInset>
