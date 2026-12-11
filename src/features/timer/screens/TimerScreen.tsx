@@ -252,7 +252,7 @@ export function TimerScreen() {
       <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <section className="flex min-w-0 flex-col gap-5">
           <Card>
-            <CardContent className="py-4">
+            <CardContent>
               <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Scramble
               </p>
@@ -356,7 +356,7 @@ export function TimerScreen() {
         {stats.map((stat) => (
           <li key={stat.label}>
             <Card>
-              <CardContent className="py-3">
+              <CardContent>
                 <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                   {stat.label}
                 </p>
@@ -385,7 +385,7 @@ export function TimerScreen() {
           <ul className="flex flex-col gap-2">
             {newestFirst.slice(0, 8).map((entry) => (
               <li key={entry.id}>
-                <Card className="flex flex-row items-center gap-3 px-4 py-2">
+                <Card className="flex flex-row items-center gap-3 px-4">
                   <span className="w-24 shrink-0 font-mono font-semibold">
                     {formatTime(entry.timeMs)}
                   </span>
