@@ -2,8 +2,8 @@ import { useEffect } from "react";
 
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 
-import interFontUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import spaceGroteskFontUrl from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import interFontUrl from "@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url";
+import spaceGroteskFontUrl from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-ext-wght-normal.woff2?url";
 
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/config/site";
 import { NotFoundScreen } from "@/features/home/screens/NotFoundScreen";
