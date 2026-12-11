@@ -31,10 +31,12 @@
 ### Task 1: Share payload codec
 
 **Files:**
+
 - Create: `src/features/timer/utils/share-payload.ts`
 - Test: `src/features/timer/utils/share-payload.test.ts`
 
 **Interfaces:**
+
 - Consumes: `TimerEntry`, `isContentPuzzleId` (`@/types/puzzle-id`), `ContentPuzzleId`.
 - Produces:
   - `export interface SharePayload { timeMs: number; puzzleId: ContentPuzzleId; scramble: string; createdAt: string }`
@@ -70,10 +72,12 @@ git commit -m "feat(timer): add share payload codec for result links"
 ### Task 2: Share card renderer
 
 **Files:**
+
 - Create: `src/features/timer/utils/share-card.ts`
 - Test: `src/features/timer/utils/share-card.test.ts`
 
 **Interfaces:**
+
 - Consumes: `TimerEntry`, `formatTime` (`./format-time`), `Language` (`@/i18n/messages`).
 - Produces:
   - `export const SHARE_ASPECTS = { story: { width: 1080, height: 1920 }, square: { width: 1080, height: 1080 }, landscape: { width: 1920, height: 1080 } } as const`
@@ -110,12 +114,14 @@ git commit -m "feat(timer): render neo-brutalist share card in three aspect rati
 ### Task 3: Share actions + ShareButton component
 
 **Files:**
+
 - Create: `src/features/timer/utils/share-actions.ts`
 - Create: `src/features/timer/components/ShareButton.tsx`
 - Test: `src/features/timer/utils/share-actions.test.ts`
 - Modify: `src/i18n/messages.ts` (new `timer.share*` keys in `en`, `id`, `jv`)
 
 **Interfaces:**
+
 - Consumes: Task 1 `buildShareUrl`; Task 2 `renderShareCard`, `ShareAspect`, `ShareCardStats`; `TimerEntry`; `formatTime`; dropdown-menu primitives (`@/components/ui/dropdown-menu`); `useSettingsStore` language.
 - Produces:
   - `export type ShareOutcome = "shared" | "downloaded" | "copied-link" | "copied-text" | "cancelled" | "failed"`
@@ -135,7 +141,7 @@ Expected: FAIL (module not found).
 
 - [ ] **Step 3: Implement actions + component + i18n keys**
 
-Keys (all three languages): `timer.shareLabel`, `timer.shareResult` (`Share {time}`), `timer.shareStory`, `timer.shareSquare`, `timer.shareLandscape`, `timer.copyLink`, `timer.copyText`, `timer.linkCopied`, `timer.textCopied`, `timer.shareFailed`. `shareResult` builds the link with `buildShareUrl(entry, \`${window.location.origin}/timer\`)`, catches `AbortError` → `"cancelled"`, other errors → `"failed"` (component shows `timer.shareFailed`). Clipboard writes use `navigator.clipboard.writeText` with try/catch → `"failed"`. Download path creates/revokes an object URL anchor. Component uses `DropdownMenu` with `Share2Icon`/`DownloadIcon`/`LinkIcon`/`TextAaIcon` (Phosphor), `aria-label` from catalog, ≥44px targets.
+Keys (all three languages): `timer.shareLabel`, `timer.shareResult` (`Share {time}`), `timer.shareStory`, `timer.shareSquare`, `timer.shareLandscape`, `timer.copyLink`, `timer.copyText`, `timer.linkCopied`, `timer.textCopied`, `timer.shareFailed`. `shareResult` builds the link with `buildShareUrl(entry, \`${window.location.origin}/timer\`)`, catches `AbortError`→`"cancelled"`, other errors → `"failed"`(component shows`timer.shareFailed`). Clipboard writes use `navigator.clipboard.writeText`with try/catch →`"failed"`. Download path creates/revokes an object URL anchor. Component uses `DropdownMenu`with`Share2Icon`/`DownloadIcon`/`LinkIcon`/`TextAaIcon`(Phosphor),`aria-label` from catalog, ≥44px targets.
 
 - [ ] **Step 4: Run tests + typecheck**
 
@@ -152,10 +158,12 @@ git commit -m "feat(timer): add share button with native share and download fall
 ### Task 4: TimerScreen wiring + recipient banner
 
 **Files:**
+
 - Modify: `src/features/timer/screens/TimerScreen.tsx`
 - Modify: `src/routes/_app/timer.tsx` (thin: `validateSearch` only)
 
 **Interfaces:**
+
 - Consumes: Tasks 1–3 (`decodeSharePayload`, `ShareButton`, `ShareCardStats`); existing `stats` computation and `puzzleEntries` in `TimerScreen`.
 - Produces: `TimerScreen` accepts optional prop `sharedResultParam?: string`; route passes the validated `result` search value. No other screen changes.
 
@@ -186,6 +194,7 @@ git commit -m "feat(timer): wire share buttons and shared-result banner"
 ### Task 5: Visual verification + quality gate
 
 **Files:**
+
 - No code changes expected; fixes found here go into the owning task's commit as a follow-up fix commit.
 
 - [ ] **Step 1: Render all three aspects and inspect**
