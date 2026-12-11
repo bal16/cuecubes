@@ -56,8 +56,10 @@ memorizing cases, and anyone who wants to paste an algorithm and see it in
    timers are JetBrains Mono so moves align and read as data.
 6. **Status is never color alone.** Timer phases pair color with text hints
    and ARIA labels; favorite/mastered pair icons with fill weight + label.
-7. **Everything localized.** UI copy comes from the message catalog
-   (`en` source, plus `id` and `jv`); see §9.
+7. **Localized through the catalog (hybrid policy).** UI copy comes from
+   the message catalog (`en` source, plus `id` and `jv`), with deliberate
+   English exceptions for metadata, proper nouns, acronyms/notation, and
+   community terms; see §9 and `AGENTS.md`.
 
 **Dials:** ENERGY 1 / RHYTHM 2 / MOTION 1. Calm documentation energy; a
 consistent system with page-type breaks (card grids, two-pane detail,
