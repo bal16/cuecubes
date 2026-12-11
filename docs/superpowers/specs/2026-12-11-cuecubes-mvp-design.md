@@ -1,7 +1,7 @@
 # CueCubes MVP — Design Doc
 
 Date: 2026-12-11 · Status: APPROVED by the user on 2026-12-11; Phase 0
-spike in progress. Last updated: 2026-12-11.
+spike complete (see spike results below). Last updated: 2026-12-11.
 
 ## Intent & why
 
@@ -34,10 +34,11 @@ Done — foundation only, no MVP features yet:
   (the home route already follows this: `features/home/screens/HomeScreen.tsx`).
 
 Zustand is installed for client state (`zustand` 5.x), with no stores
-created yet. Not yet built (the MVP below): the `cubing` dependency and `CubeViewer`
-(the Phase 0 spike has not run), all datasets (OLL/PLL/notation), every
-page beyond the placeholder home, the i18n message catalog, and
-localStorage favorites.
+created yet. The Phase 0 spike has run (see spike results below):
+`cubing@0.66.1` is installed (exact pin) and the `CubeViewer` wrapper
+exists at `src/components/cube/CubeViewer.tsx`. Not yet built (the MVP
+below): all datasets (OLL/PLL/notation), every page beyond the
+placeholder home, the i18n message catalog, and localStorage favorites.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -131,8 +132,8 @@ all repository documents and code are in English.
   via ref/effect, exposes a limited prop surface (`alg`, `setupAlg`,
   `stickering`, `visualization`, `backView`, `speed`, `onCurrentMove`),
   and wraps all `experimental*` access in one file. TSX custom intrinsic
-  elements are used only inside this wrapper. Not built yet — the
-  Phase 0 spike creates it.
+  elements are used only inside this wrapper. Built and verified by the
+  Phase 0 spike (see spike results below).
 
 ### Pages & routes (MVP)
 
@@ -209,15 +210,53 @@ errors, (b) `experimental-stickering="OLL"` + `setup-anchor=end` for
 If (b)/(c) fail → fallback: detail without stickering (setup-anchor
 only) and self-generated 2D SVG thumbnails.
 
+### Phase 0 spike results (2026-12-11, verified in Brave via dev server)
+
+Environment: `cubing@0.66.1`, wrapper at `src/components/cube/CubeViewer.tsx`,
+throwaway `/spike` route (`ssr: false`), checked in a real browser.
+
+- **(a) CubeViewer in TanStack Start — PASS.** Lazy `import("cubing/twisty")`
+  inside the wrapper; route-level `ssr: false`; no hydration errors. Build
+  code-splits cubing into separate chunks (`twisty` ≈183 kB / 49.5 kB gzip,
+  `twisty-dynamic-3d` ≈504 kB / 130 kB gzip) loaded only on cube pages.
+  **Decision: detail/notation routes use `ssr: false`.**
+- **(b) Stickering + setup-anchor — PASS.** `experimentalStickering` accepts
+  `"OLL"`, `"PLL"`, `"COLL"`, `"ZBLL"`, `"F2L"`, `"Cross"`, `"CMLL"`, etc.
+  (verified in the installed package). With `setupAnchor="end"` the OLL and
+  PLL demos showed the case pattern on the last layer and finished solved.
+- **(c) 2D-LL thumbnails — PARTIAL.** `visualization="experimental-2D-LL"`
+  renders at the player's native 384×256, but renders **blank** when the
+  player is CSS-sized smaller (`w-full h-full` at 160×112). 12 simultaneous
+  players did not freeze the page. **Decision: catalog thumbnails will be
+  self-generated SVG** (from cube state via `cubing/kpuzzle`/pattern data,
+  exact renderer TBD in the MVP plan), **not** small 2D-LL players.
+- **(d) Token highlighting — PASS with caveat.** Subscribe via
+  `experimentalModel.currentMoveInfo.addFreshListener` (remove with
+  `removeFreshListener` on unmount); the executing move's string
+  (`move.toString()`) tracked playback live. Caveat: highlighting **by move
+  string** lights up every identical token (both `R`s). Index-accurate
+  highlighting can use `CurrentMoveInfo.patternIndex`; expose it from
+  `CubeViewer` only if the MVP needs per-occurrence highlighting.
+- **(e) Playback speed — PASS.** `tempoScale` in config and the
+  `player.tempoScale` setter both work (verified: reads back `2` after
+  setting 2x). The built-in control panel (play/pause, step, scrub) works
+  as-is. `player.play()`/`pause()`/`jumpToStart()`/`jumpToEnd()` also exist.
+- **Extra findings baked into `CubeViewer`:** default `hintFacelets: "none"`
+  (the floating ghost facelets clutter the cube; use `backView` instead),
+  and the host must size the player via `[&>twisty-player]:w-full/h-full`
+  using a plain string join — the `cn()`/tailwind-merge helper silently
+  drops those arbitrary-variant classes as conflicts.
+
 ## Remaining builder decisions
 
-- How 2D thumbnails are generated (reuse player visualization vs.
-  render SVG), decided by the spike.
 - Hosting strategy (fully static vs. Start server) per deployment target.
-- The detail-route SSR strategy (`ssr: false` vs. `ssr: 'data-only'`),
-  decided by the spike's hydration behavior.
+- The exact SVG thumbnail renderer (from cube pattern state), chosen in
+  the MVP implementation plan — the spike ruled out small 2D-LL players.
 - i18n catalog implementation, chosen when the first real UI strings
   land (source locale `en`; no library is installed for this yet).
+
+Decided by the spike: detail routes use `ssr: false`; playback speed via
+`tempoScale`; token highlighting via `currentMoveInfo`.
 
 Tooling is already settled and installed per `AGENTS.md` (Bun, oxlint/
 oxfmt, `bun check --no-script`, Vitest, Tailwind v4, shadcn/Base UI,
