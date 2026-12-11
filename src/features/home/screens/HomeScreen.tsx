@@ -31,6 +31,7 @@ type PathLink =
       title: string;
       descriptionKey: MessageKey;
       icon: typeof TextAaIcon;
+      step?: number;
     }
   | {
       kind: "algorithms";
@@ -39,6 +40,7 @@ type PathLink =
       icon: typeof SquaresFourIcon;
       puzzle: PuzzleId;
       category?: AlgorithmCategory;
+      step?: number;
     };
 
 const LEARNING_PATH_LINKS: PathLink[] = [
@@ -47,6 +49,7 @@ const LEARNING_PATH_LINKS: PathLink[] = [
     title: "Notation",
     descriptionKey: "home.notationDescription",
     icon: TextAaIcon,
+    step: 1,
   },
   {
     kind: "algorithms",
@@ -55,6 +58,7 @@ const LEARNING_PATH_LINKS: PathLink[] = [
     icon: StackIcon,
     puzzle: "3x3x3",
     category: "F2L",
+    step: 2,
   },
   {
     kind: "algorithms",
@@ -63,6 +67,7 @@ const LEARNING_PATH_LINKS: PathLink[] = [
     icon: SquaresFourIcon,
     puzzle: "3x3x3",
     category: "OLL",
+    step: 3,
   },
   {
     kind: "algorithms",
@@ -71,6 +76,7 @@ const LEARNING_PATH_LINKS: PathLink[] = [
     icon: SquaresFourIcon,
     puzzle: "3x3x3",
     category: "PLL",
+    step: 4,
   },
 ];
 
@@ -121,6 +127,11 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
           <Card className="h-full w-full transition-colors hover:bg-accent">
             <CardContent className="flex h-full flex-col gap-3">
               <Icon className="size-6" />
+              {item.step ? (
+                <span className="font-mono text-xs text-muted-foreground">
+                  {String(item.step).padStart(2, "0")}
+                </span>
+              ) : null}
               <span className="text-lg font-medium">{item.title}</span>
               <span className="text-sm text-muted-foreground">
                 {t(language, item.descriptionKey)}

@@ -270,8 +270,9 @@ Sections (in order): hero → **Learning path** (Notation, F2L, OLL, PLL) →
 day** (thumbnail panel `aspect-[4/3]` on `bg-muted/40`, puzzle eyebrow, name,
 aliases, mono alg, primary "Open algorithm") → **Timer** link row →
 **Your favorites** link row (count from store, empty-state copy). Cards:
-icon `size-6`, title `text-lg`, description muted `text-sm`, "Start →"
-pinned to the bottom, full height per row.
+icon `size-6`, title `text-lg`, description muted `text-sm`, full height
+per row. Learning path cards carry a mono step number (`01` to `04`) above
+the title; puzzle cards carry none.
 
 ### 7.2 Notation detail
 
