@@ -1,20 +1,23 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 
 import { localNotationRepository } from "@/features/notation/api/notation-repository";
 import { NotationDetailScreen } from "@/features/notation/screens/NotationDetailScreen";
-import { isContentPuzzleId, type ContentPuzzleId, type PuzzleId } from "@/types/puzzle-id";
-
-function parsePuzzleId(value: unknown): ContentPuzzleId {
-  return isContentPuzzleId(value) ? value : "3x3x3";
-}
+import { isContentPuzzleId, type PuzzleId } from "@/types/puzzle-id";
 
 export const Route = createFileRoute("/_app/notation/$move")({
   validateSearch: (search: Record<string, unknown>): { puzzle?: PuzzleId } => ({
-    puzzle: parsePuzzleId(search.puzzle),
+    puzzle: isContentPuzzleId(search.puzzle) ? search.puzzle : undefined,
   }),
   loaderDeps: ({ search }) => ({ puzzle: search.puzzle }),
   loader: async ({ params, deps }) => {
-    const move = await localNotationRepository.getByToken(params.move, deps.puzzle ?? "3x3x3");
+    if (!deps.puzzle) {
+      throw redirect({
+        to: "/notation/$move",
+        params,
+        search: { puzzle: "3x3x3" },
+      });
+    }
+    const move = await localNotationRepository.getByToken(params.move, deps.puzzle);
     if (!move) {
       throw notFound();
     }

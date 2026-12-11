@@ -1,19 +1,20 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { localNotationRepository } from "@/features/notation/api/notation-repository";
 import { NotationListScreen } from "@/features/notation/screens/NotationListScreen";
-import { isContentPuzzleId, type ContentPuzzleId, type PuzzleId } from "@/types/puzzle-id";
-
-function parsePuzzleId(value: unknown): ContentPuzzleId {
-  return isContentPuzzleId(value) ? value : "3x3x3";
-}
+import { isContentPuzzleId, type PuzzleId } from "@/types/puzzle-id";
 
 export const Route = createFileRoute("/_app/notation/")({
   validateSearch: (search: Record<string, unknown>): { puzzle?: PuzzleId } => ({
-    puzzle: parsePuzzleId(search.puzzle),
+    puzzle: isContentPuzzleId(search.puzzle) ? search.puzzle : undefined,
   }),
   loaderDeps: ({ search }) => ({ puzzle: search.puzzle }),
-  loader: async ({ deps }) => localNotationRepository.list(deps.puzzle ?? "3x3x3"),
+  loader: async ({ deps }) => {
+    if (!deps.puzzle) {
+      throw redirect({ to: "/notation", search: { puzzle: "3x3x3" } });
+    }
+    return localNotationRepository.list(deps.puzzle);
+  },
   component: NotationListRoute,
 });
 
