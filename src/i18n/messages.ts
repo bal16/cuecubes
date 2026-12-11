@@ -55,9 +55,26 @@ const en = {
   "timer.ariaHoldToStart": "Hold to start timer",
   "timer.ariaReleaseToStart": "Release to start timer",
   "timer.ariaStop": "Stop timer",
+  "timer.shareLabel": "Share",
+  "timer.shareResult": "Share {time}",
+  "timer.shareStory": "Story 9:16",
+  "timer.shareSquare": "Square 1:1",
+  "timer.shareLandscape": "Landscape 16:9",
+  "timer.copyLink": "Copy link",
+  "timer.copyText": "Copy text",
+  "timer.linkCopied": "Link copied",
+  "timer.textCopied": "Text copied",
+  "timer.shareFailed": "Sharing failed",
 } as const;
 
 export type MessageKey = keyof typeof en;
+
+/** Dataset copy in every language it has been translated into; `en` is the source text and always present. */
+export type LocalizedText = Partial<Record<Language, string>> & { en: string };
+
+export function resolveLocalizedText(language: Language, text: LocalizedText): string {
+  return text[language] ?? text.en;
+}
 
 const id: Record<MessageKey, string> = {
   "home.heroDescription":
@@ -110,6 +127,16 @@ const id: Record<MessageKey, string> = {
   "timer.ariaHoldToStart": "Tahan untuk memulai timer",
   "timer.ariaReleaseToStart": "Lepas untuk memulai timer",
   "timer.ariaStop": "Hentikan timer",
+  "timer.shareLabel": "Bagikan",
+  "timer.shareResult": "Bagikan {time}",
+  "timer.shareStory": "Story 9:16",
+  "timer.shareSquare": "Kotak 1:1",
+  "timer.shareLandscape": "Landscape 16:9",
+  "timer.copyLink": "Salin tautan",
+  "timer.copyText": "Salin teks",
+  "timer.linkCopied": "Tautan disalin",
+  "timer.textCopied": "Teks disalin",
+  "timer.shareFailed": "Berbagi gagal",
 };
 
 const jv: Record<MessageKey, string> = {
@@ -162,6 +189,16 @@ const jv: Record<MessageKey, string> = {
   "timer.ariaHoldToStart": "Tahana kanggo miwiti timer",
   "timer.ariaReleaseToStart": "Uculna kanggo miwiti timer",
   "timer.ariaStop": "Mungkasi timer",
+  "timer.shareLabel": "Bagi",
+  "timer.shareResult": "Bagi {time}",
+  "timer.shareStory": "Story 9:16",
+  "timer.shareSquare": "Kothak 1:1",
+  "timer.shareLandscape": "Landscape 16:9",
+  "timer.copyLink": "Taru pranala",
+  "timer.copyText": "Taru teks",
+  "timer.linkCopied": "Pranala wis ditiru",
+  "timer.textCopied": "Teks wis ditiru",
+  "timer.shareFailed": "Gagal mbagi",
 };
 
 export const messages: Record<Language, Record<MessageKey, string>> = { en, id, jv };
