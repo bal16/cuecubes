@@ -172,6 +172,11 @@ export function AppShell({
                           render={
                             item.to === "/notation" ? (
                               <Link to="/notation" search={{ puzzle: activePuzzle }} />
+                            ) : item.to === "/algorithms" ? (
+                              <Link
+                                to="/algorithms"
+                                search={{ puzzle: activePuzzle, category: undefined }}
+                              />
                             ) : (
                               <Link to={item.to} />
                             )
