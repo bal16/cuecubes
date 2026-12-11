@@ -1,18 +1,17 @@
+import { Suspense, lazy, useState } from "react";
+
 import { CaretDownIcon, CubeIcon } from "@phosphor-icons/react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { useSettingsStore } from "@/stores/settings-store";
-import { CONTENT_PUZZLE_IDS, isContentPuzzleId, type ContentPuzzleId } from "@/types/puzzle-id";
+import { isContentPuzzleId, type ContentPuzzleId } from "@/types/puzzle-id";
+
+// The dropdown menu chunk loads on first intent (hover/focus/press) instead
+// of on every page load; the trigger below is visually identical meanwhile.
+const PuzzleSwitcherMenu = lazy(() =>
+  import("./PuzzleSwitcherMenu").then((module) => ({ default: module.PuzzleSwitcherMenu })),
+);
 
 function slugPuzzleId(pathname: string): string | undefined {
   if (!pathname.startsWith("/algorithms/")) {
@@ -27,6 +26,7 @@ export function PuzzleSwitcher() {
   const navigate = useNavigate();
   const storedPuzzle = useSettingsStore((s) => s.activePuzzle);
   const setActivePuzzle = useSettingsStore((s) => s.setActivePuzzle);
+  const [hasRequestedMenu, setHasRequestedMenu] = useState(false);
 
   const puzzleParam = new URLSearchParams(search).get("puzzle");
   const slugPuzzle = slugPuzzleId(pathname);
@@ -51,35 +51,30 @@ export function PuzzleSwitcher() {
     }
   };
 
+  const triggerButton = (
+    <Button
+      type="button"
+      variant="ghost"
+      size="sm"
+      className="hatch-behind-hover w-full justify-start gap-2 border-2 border-foreground/60 px-2"
+      aria-label={`Puzzle: ${displayedPuzzle}. Switch puzzle`}
+      onPointerEnter={() => setHasRequestedMenu(true)}
+      onPointerDown={() => setHasRequestedMenu(true)}
+      onFocus={() => setHasRequestedMenu(true)}
+    >
+      <CubeIcon />
+      <span className="group-data-[collapsible=icon]:hidden">{displayedPuzzle}</span>
+      <CaretDownIcon className="ml-auto group-data-[collapsible=icon]:hidden" />
+    </Button>
+  );
+
+  if (!hasRequestedMenu) {
+    return triggerButton;
+  }
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="hatch-behind-hover w-full justify-start gap-2 border-2 border-foreground/60 px-2"
-            aria-label={`Puzzle: ${displayedPuzzle}. Switch puzzle`}
-          />
-        }
-      >
-        <CubeIcon />
-        <span className="group-data-[collapsible=icon]:hidden">{displayedPuzzle}</span>
-        <CaretDownIcon className="ml-auto group-data-[collapsible=icon]:hidden" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-44">
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>Puzzle</DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={displayedPuzzle} onValueChange={handleValueChange}>
-            {CONTENT_PUZZLE_IDS.map((puzzleId) => (
-              <DropdownMenuRadioItem key={puzzleId} value={puzzleId} closeOnClick>
-                {puzzleId}
-              </DropdownMenuRadioItem>
-            ))}
-          </DropdownMenuRadioGroup>
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Suspense fallback={triggerButton}>
+      <PuzzleSwitcherMenu displayedPuzzle={displayedPuzzle} onValueChange={handleValueChange} />
+    </Suspense>
   );
 }
