@@ -19,18 +19,21 @@ afterAll(() => {
 });
 
 describe("settings store", () => {
-  it("migrates v1 state, keeping autoplay and defaulting the puzzle", () => {
+  it("migrates v1 state, keeping autoplay and defaulting the puzzle and theme", () => {
     expect(store.useSettingsStore.getState().autoplay).toBe(true);
     expect(store.useSettingsStore.getState().activePuzzle).toBe("3x3x3");
+    expect(store.useSettingsStore.getState().theme).toBe("dark");
   });
 
-  it("persists the active puzzle at version 2", () => {
+  it("persists the active puzzle and theme at version 3", () => {
     store.useSettingsStore.getState().setActivePuzzle("2x2x2");
+    store.useSettingsStore.getState().setTheme("light");
     const persisted = JSON.parse(data.get("cuecubes:settings:v1") ?? "{}") as {
-      state: { activePuzzle: string };
+      state: { activePuzzle: string; theme: string };
       version: number;
     };
-    expect(persisted.version).toBe(2);
+    expect(persisted.version).toBe(3);
     expect(persisted.state.activePuzzle).toBe("2x2x2");
+    expect(persisted.state.theme).toBe("light");
   });
 });
