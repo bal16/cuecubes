@@ -69,14 +69,15 @@ export function AppShell({
   const activePuzzle = useSettingsStore((s) => s.activePuzzle);
   const setActivePuzzle = useSettingsStore((s) => s.setActivePuzzle);
 
-  useEffect(() => {
+  function rehydratePersistedStores() {
     void useSettingsStore.persist.rehydrate();
     void useFavoritesStore.persist.rehydrate();
-  }, []);
+  }
+  useEffect(rehydratePersistedStores, []);
 
   const hasAppliedThemeRef = useRef(false);
   const isThemeTransitioningRef = useRef(false);
-  useEffect(() => {
+  function applyThemePreference() {
     const rootElement = document.documentElement;
     const applyTheme = () => rootElement.classList.toggle("dark", theme === "dark");
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -101,13 +102,15 @@ export function AppShell({
         isThemeTransitioningRef.current = false;
         rootElement.classList.remove(directionClass);
       });
-  }, [theme]);
+  }
+  useEffect(applyThemePreference, [theme]);
 
-  useEffect(() => {
+  function syncDocumentLanguage() {
     document.documentElement.lang = language;
-  }, [language]);
+  }
+  useEffect(syncDocumentLanguage, [language]);
 
-  useEffect(() => {
+  function observeSidebarContentFade() {
     const element = sidebarContentEl;
     if (!element) {
       return;
@@ -141,9 +144,10 @@ export function AppShell({
       mutationObserver.disconnect();
       window.removeEventListener("resize", updateContentFade);
     };
-  }, [sidebarContentEl]);
+  }
+  useEffect(observeSidebarContentFade, [sidebarContentEl]);
 
-  useEffect(() => {
+  function syncActivePuzzleFromUrl() {
     const puzzleParam = new URLSearchParams(search).get("puzzle");
     if (isContentPuzzleId(puzzleParam)) {
       setActivePuzzle(puzzleParam);
@@ -155,11 +159,13 @@ export function AppShell({
         setActivePuzzle(slugPuzzle);
       }
     }
-  }, [pathname, search, setActivePuzzle]);
+  }
+  useEffect(syncActivePuzzleFromUrl, [pathname, search, setActivePuzzle]);
 
-  useEffect(() => {
+  function collapseLocalNavOnRouteChange() {
     setShowGlobal(false);
-  }, [pathname]);
+  }
+  useEffect(collapseLocalNavOnRouteChange, [pathname]);
 
   const showingLocal = Boolean(localNav) && !showGlobal;
 

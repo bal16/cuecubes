@@ -143,11 +143,12 @@ export function CubeViewer({
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
   const [internalSeek, setInternalSeek] = useState(seekRequest ?? null);
 
-  useEffect(() => {
+  function syncSeekRequest() {
     if (seekRequest) {
       setInternalSeek(seekRequest);
     }
-  }, [seekRequest]);
+  }
+  useEffect(syncSeekRequest, [seekRequest]);
 
   const seekTo = (index: number) => {
     setInternalSeek({ index, nonce: Date.now() });
@@ -155,12 +156,13 @@ export function CubeViewer({
   const playerRef = useRef<TwistyPlayer | null>(null);
   const onCurrentMoveRef = useRef(onCurrentMove);
 
-  useEffect(() => {
+  function updateCurrentMoveHandler() {
     onCurrentMoveRef.current = onCurrentMove;
-  }, [onCurrentMove]);
+  }
+  useEffect(updateCurrentMoveHandler, [onCurrentMove]);
 
   const autoplay = useSettingsStore((s) => s.autoplay);
-  useEffect(() => {
+  function applyAutoplaySetting() {
     const player = playerRef.current;
     if (player) {
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -171,9 +173,10 @@ export function CubeViewer({
         loop: effectiveAutoplay,
       });
     }
-  }, [autoplay]);
+  }
+  useEffect(applyAutoplaySetting, [autoplay]);
 
-  useEffect(() => {
+  function initializePlayer() {
     const host = hostRef.current;
     if (!host) {
       return;
@@ -259,23 +262,26 @@ export function CubeViewer({
       playerRef.current = null;
       host.replaceChildren();
     };
-  }, []);
+  }
+  useEffect(initializePlayer, []);
 
-  useEffect(() => {
+  function syncAlg() {
     const player = playerRef.current;
     if (player) {
       player.alg = alg;
     }
-  }, [alg]);
+  }
+  useEffect(syncAlg, [alg]);
 
-  useEffect(() => {
+  function syncSpeed() {
     const player = playerRef.current;
     if (player && speed !== undefined) {
       player.tempoScale = speed;
     }
-  }, [speed]);
+  }
+  useEffect(syncSpeed, [speed]);
 
-  useEffect(() => {
+  function applySeekRequest() {
     const player = playerRef.current;
     if (!player || !internalSeek) {
       return;
@@ -295,9 +301,10 @@ export function CubeViewer({
     return () => {
       cancelled = true;
     };
-  }, [internalSeek]);
+  }
+  useEffect(applySeekRequest, [internalSeek]);
 
-  useEffect(() => {
+  function listenForSpaceToggle() {
     if (!keyboardTogglePlay || !showControls || !playerReady) {
       return;
     }
@@ -327,7 +334,8 @@ export function CubeViewer({
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [keyboardTogglePlay, showControls, playerReady]);
+  }
+  useEffect(listenForSpaceToggle, [keyboardTogglePlay, showControls, playerReady]);
 
   const toggleFullscreen = () => {
     const host = hostRef.current;

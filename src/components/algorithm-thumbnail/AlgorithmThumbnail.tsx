@@ -52,7 +52,7 @@ function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
   // Generate the SVG only when the card approaches the viewport (with margin
   // so it is ready by the time it scrolls in); above-the-fold cards trigger
   // immediately, and this also defers downloading the cubing puzzle chunks.
-  useEffect(() => {
+  function observeViewportProximity() {
     if (isNearViewport) {
       return;
     }
@@ -75,9 +75,10 @@ function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
     );
     observer.observe(host);
     return () => observer.disconnect();
-  }, [isNearViewport]);
+  }
+  useEffect(observeViewportProximity, [isNearViewport]);
 
-  useEffect(() => {
+  function renderThumbnailWhenNearViewport() {
     if (!isNearViewport) {
       return;
     }
@@ -136,7 +137,13 @@ function CubeThumbnail({ algorithm }: { algorithm: Algorithm }) {
       cancelled = true;
       host.replaceChildren();
     };
-  }, [algorithm.alg, algorithm.puzzleId, algorithm.stickering, isNearViewport]);
+  }
+  useEffect(renderThumbnailWhenNearViewport, [
+    algorithm.alg,
+    algorithm.puzzleId,
+    algorithm.stickering,
+    isNearViewport,
+  ]);
 
   return <div ref={hostRef} className="h-full w-full" aria-hidden="true" />;
 }
