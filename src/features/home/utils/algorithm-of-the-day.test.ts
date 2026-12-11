@@ -37,4 +37,14 @@ describe("isAlgorithmOfDayEligible", () => {
       false,
     );
   });
+
+  it("excludes the 4x4x4 pairing trigger but admits its flip and parity cases", () => {
+    expect(
+      isAlgorithmOfDayEligible({ puzzleId: "4x4x4", slug: "4x4x4-edges-pairing-trigger" }),
+    ).toBe(false);
+    expect(isAlgorithmOfDayEligible({ puzzleId: "4x4x4", slug: "4x4x4-edges-flip-inner" })).toBe(
+      true,
+    );
+    expect(isAlgorithmOfDayEligible({ puzzleId: "4x4x4", slug: "4x4x4-parity-pll" })).toBe(true);
+  });
 });

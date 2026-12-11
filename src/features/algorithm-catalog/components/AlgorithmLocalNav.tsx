@@ -24,6 +24,7 @@ const NAV_CATEGORIES_BY_PUZZLE: Partial<Record<PuzzleId, AlgorithmCategory[]>> =
   "2x2x2": ["OLL", "PBL"],
   pyraminx: ["LL"],
   megaminx: ["LL"],
+  "4x4x4": ["EDGES", "PARITY"],
 };
 
 export function AlgorithmLocalNav() {

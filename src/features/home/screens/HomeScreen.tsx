@@ -1,6 +1,7 @@
 import {
   ArrowRightIcon,
   CubeIcon,
+  GridFourIcon,
   HeartIcon,
   PentagonIcon,
   SquaresFourIcon,
@@ -85,6 +86,13 @@ const PUZZLE_LINKS: PathLink[] = [
     icon: PentagonIcon,
     puzzle: "megaminx",
   },
+  {
+    kind: "algorithms",
+    title: "4x4x4",
+    description: "Reduction method: centers and paired edges shrink it to a 3x3 — plus parity.",
+    icon: GridFourIcon,
+    puzzle: "4x4x4",
+  },
 ];
 
 const SECTION_HEADING_CLASS_NAME =
@@ -94,8 +102,8 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
   const favoriteCount = useFavoritesStore((s) => s.favoriteIds.length);
   const activePuzzle = useSettingsStore((s) => s.activePuzzle);
 
-  const renderCards = (links: PathLink[]) => (
-    <ul className="grid gap-4 sm:grid-cols-3">
+  const renderCards = (links: PathLink[], gridClassName = "grid gap-4 sm:grid-cols-3") => (
+    <ul className={gridClassName}>
       {links.map((item) => {
         const Icon = item.icon;
         const card = (
@@ -151,7 +159,7 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
 
       <section aria-label="More puzzles" className="flex flex-col gap-3">
         <h2 className={SECTION_HEADING_CLASS_NAME}>More puzzles</h2>
-        {renderCards(PUZZLE_LINKS)}
+        {renderCards(PUZZLE_LINKS, "grid gap-4 sm:grid-cols-2 lg:grid-cols-4")}
       </section>
 
       <section aria-label="Algorithm of the day" className="flex flex-col gap-3">

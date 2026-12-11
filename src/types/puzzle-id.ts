@@ -19,6 +19,7 @@ export const CONTENT_PUZZLE_IDS = [
   "2x2x2",
   "pyraminx",
   "megaminx",
+  "4x4x4",
 ] as const satisfies readonly PuzzleId[];
 
 export type ContentPuzzleId = (typeof CONTENT_PUZZLE_IDS)[number];
