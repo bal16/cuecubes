@@ -342,6 +342,7 @@ export function TimerScreen() {
                 alg={scramble}
                 setupAnchor="end"
                 showControls={false}
+                keyboardTogglePlay={false}
                 speed={10}
                 className="h-80 w-full"
               />

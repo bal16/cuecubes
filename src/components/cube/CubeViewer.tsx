@@ -65,6 +65,8 @@ export interface CubeViewerProps {
   /** Speed multiplier; 1 = normal speed. */
   speed?: number;
   showControls?: boolean;
+  /** Space toggles play/pause page-wide; disable where Space means something else (timer). */
+  keyboardTogglePlay?: boolean;
   onCurrentMove?: (move: string | null, index: number | null) => void;
   /** New object identity per request; playback resumes from the move. */
   seekRequest?: { index: number; nonce: number } | null;
@@ -83,6 +85,7 @@ export function CubeViewer({
   backView,
   speed,
   showControls = true,
+  keyboardTogglePlay = true,
   onCurrentMove,
   seekRequest,
   className,
@@ -282,6 +285,38 @@ export function CubeViewer({
     };
   }, [internalSeek]);
 
+  useEffect(() => {
+    if (!keyboardTogglePlay || !showControls || !playerReady) {
+      return;
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.code !== "Space" ||
+        event.repeat ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const target = event.target;
+      // Leave Space to typing fields and focused controls, which activate natively.
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        (target instanceof HTMLElement && target.isContentEditable) ||
+        (target instanceof HTMLElement && target.closest('button, a[href], [role="slider"]'))
+      ) {
+        return;
+      }
+      event.preventDefault();
+      playerRef.current?.togglePlay();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [keyboardTogglePlay, showControls, playerReady]);
+
   const toggleFullscreen = () => {
     const host = hostRef.current;
     if (!host) {
@@ -324,6 +359,7 @@ export function CubeViewer({
             variant="ghost"
             size="icon"
             aria-label={isPlaying ? "Pause" : "Play"}
+            aria-keyshortcuts="Space"
             disabled={!playerReady}
             onClick={() => playerRef.current?.togglePlay()}
           >
