@@ -27,7 +27,11 @@ function parsePuzzleId(value: unknown): PuzzleId {
 }
 
 function parseCategory(value: unknown): AlgorithmCategory | undefined {
-  return value === "OLL" || value === "PLL" || value === "COLL" || value === "ZBLL"
+  return value === "OLL" ||
+    value === "PLL" ||
+    value === "PBL" ||
+    value === "COLL" ||
+    value === "ZBLL"
     ? value
     : undefined;
 }

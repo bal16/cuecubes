@@ -6,9 +6,13 @@ import { ALGORITHMS } from "./algorithms";
 const UUID_V7_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 describe("algorithm dataset", () => {
-  it("contains 57 OLL and 21 PLL algorithms", () => {
-    expect(ALGORITHMS.filter((a) => a.category === "OLL")).toHaveLength(57);
-    expect(ALGORITHMS.filter((a) => a.category === "PLL")).toHaveLength(21);
+  it("contains the 3x3x3 and 2x2x2 Ortega sets", () => {
+    const count = (puzzleId: string, category: string) =>
+      ALGORITHMS.filter((a) => a.puzzleId === puzzleId && a.category === category).length;
+    expect(count("3x3x3", "OLL")).toBe(57);
+    expect(count("3x3x3", "PLL")).toBe(21);
+    expect(count("2x2x2", "OLL")).toBe(7);
+    expect(count("2x2x2", "PBL")).toBe(8);
   });
 
   it("parses every alg with the cubing Alg parser", () => {
