@@ -6,12 +6,17 @@ import { CubeViewer } from "@/components/cube/CubeViewer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useSettingsStore } from "@/stores/settings-store";
+import { cn } from "cn";
 
 import { useTimerStore } from "../stores/timer-store";
 import { formatTime } from "../utils/format-time";
 import { generateScramble } from "../utils/scramble";
 
-type TimerPhase = "ready" | "running" | "result";
+type TimerPhase = "ready" | "arming" | "armed" | "running" | "result";
+
+type ArmSource = "keyboard" | "pointer";
+
+const ARM_THRESHOLD_MS = 300;
 
 function bestTime(times: number[]): number | null {
   return times.length > 0 ? Math.min(...times) : null;
@@ -26,10 +31,11 @@ function averageOf(times: number[], count: number): number | null {
   return trimmed.reduce((sum, time) => sum + time, 0) / trimmed.length;
 }
 
-const PHASE_HINTS: Record<TimerPhase, string> = {
-  ready: "Press space or tap the timer to start.",
-  running: "Press space or tap the timer to stop.",
-  result: "Solve recorded. Press space for the next scramble.",
+const PHASE_HINTS: Record<Exclude<TimerPhase, "result">, string> = {
+  ready: "Hold space or press and hold the timer, then release to start.",
+  arming: "Keep holding…",
+  armed: "Ready — release to start!",
+  running: "Running. Press space or tap to stop.",
 };
 
 export function TimerScreen() {
@@ -43,6 +49,9 @@ export function TimerScreen() {
   const [elapsedMs, setElapsedMs] = useState(0);
   const startRef = useRef(0);
   const frameRef = useRef<number | null>(null);
+  const armSourceRef = useRef<ArmSource | null>(null);
+  const armFromRef = useRef<"ready" | "result">("ready");
+  const armTimeoutRef = useRef<number | null>(null);
 
   const puzzleEntries = entries.filter((entry) => entry.puzzleId === activePuzzle);
   const newestFirst = [...puzzleEntries].reverse();
@@ -63,10 +72,26 @@ export function TimerScreen() {
       cancelAnimationFrame(frameRef.current);
       frameRef.current = null;
     }
+    if (armTimeoutRef.current !== null) {
+      window.clearTimeout(armTimeoutRef.current);
+      armTimeoutRef.current = null;
+    }
+    armSourceRef.current = null;
     setPhase("ready");
     setElapsedMs(0);
     setScramble(generateScramble(activePuzzle));
   }, [activePuzzle]);
+
+  useEffect(() => {
+    return () => {
+      if (frameRef.current !== null) {
+        cancelAnimationFrame(frameRef.current);
+      }
+      if (armTimeoutRef.current !== null) {
+        window.clearTimeout(armTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const stopTimer = useCallback(() => {
     if (frameRef.current !== null) {
@@ -83,7 +108,7 @@ export function TimerScreen() {
 
   const startTimer = useCallback(() => {
     const nextScramble =
-      phase === "result" || !scramble ? generateScramble(activePuzzle) : scramble;
+      armFromRef.current === "result" || !scramble ? generateScramble(activePuzzle) : scramble;
     if (nextScramble !== scramble) {
       setScramble(nextScramble);
     }
@@ -95,40 +120,102 @@ export function TimerScreen() {
       frameRef.current = requestAnimationFrame(step);
     };
     frameRef.current = requestAnimationFrame(step);
-  }, [activePuzzle, phase, scramble]);
+  }, [activePuzzle, scramble]);
 
-  const toggleTimer = useCallback(() => {
-    if (phase === "running") {
-      stopTimer();
-    } else {
-      startTimer();
+  const cancelArming = useCallback(() => {
+    if (armTimeoutRef.current !== null) {
+      window.clearTimeout(armTimeoutRef.current);
+      armTimeoutRef.current = null;
     }
-  }, [phase, startTimer, stopTimer]);
+    armSourceRef.current = null;
+  }, []);
 
-  useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.code !== "Space" || event.repeat) {
+  const beginArm = useCallback(
+    (source: ArmSource) => {
+      if (armSourceRef.current !== null || !scramble || phase === "running") {
         return;
       }
-      const target = event.target;
-      if (
+      armSourceRef.current = source;
+      armFromRef.current = phase === "result" ? "result" : "ready";
+      setPhase("arming");
+      armTimeoutRef.current = window.setTimeout(() => {
+        setPhase("armed");
+        armTimeoutRef.current = null;
+      }, ARM_THRESHOLD_MS);
+    },
+    [phase, scramble],
+  );
+
+  const releaseArm = useCallback(
+    (source: ArmSource) => {
+      if (armSourceRef.current !== source) {
+        return;
+      }
+      const wasArmed = phase === "armed";
+      const from = armFromRef.current;
+      cancelArming();
+      if (wasArmed) {
+        startTimer();
+      } else {
+        setPhase(from);
+      }
+    },
+    [cancelArming, phase, startTimer],
+  );
+
+  useEffect(() => {
+    function isTypingTarget(target: EventTarget | null): boolean {
+      return (
         target instanceof HTMLInputElement ||
         target instanceof HTMLTextAreaElement ||
         target instanceof HTMLSelectElement ||
-        target instanceof HTMLButtonElement ||
         (target instanceof HTMLElement && target.isContentEditable)
-      ) {
+      );
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.code !== "Space" || event.repeat || isTypingTarget(event.target)) {
+        return;
+      }
+      if (event.target instanceof HTMLButtonElement) {
         return;
       }
       event.preventDefault();
-      toggleTimer();
+      if (phase === "running") {
+        stopTimer();
+      } else {
+        beginArm("keyboard");
+      }
+    }
+    function handleKeyUp(event: KeyboardEvent) {
+      if (event.code !== "Space" || isTypingTarget(event.target)) {
+        return;
+      }
+      if (armSourceRef.current === "keyboard") {
+        event.preventDefault();
+        releaseArm("keyboard");
+      }
     }
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [toggleTimer]);
+    window.addEventListener("keyup", handleKeyUp);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keyup", handleKeyUp);
+    };
+  }, [beginArm, phase, releaseArm, stopTimer]);
+
+  function cancelPointerArm() {
+    if (armSourceRef.current !== "pointer") {
+      return;
+    }
+    cancelArming();
+    if (phase === "arming" || phase === "armed") {
+      setPhase(armFromRef.current);
+    }
+  }
 
   function handleNewScramble(event: React.MouseEvent<HTMLButtonElement>) {
     event.currentTarget.blur();
+    cancelArming();
     if (frameRef.current !== null) {
       cancelAnimationFrame(frameRef.current);
       frameRef.current = null;
@@ -162,15 +249,62 @@ export function TimerScreen() {
 
           <button
             type="button"
-            onClick={toggleTimer}
-            aria-label={phase === "running" ? "Stop timer" : "Start timer"}
+            aria-label={
+              phase === "running"
+                ? "Stop timer"
+                : phase === "arming" || phase === "armed"
+                  ? "Release to start timer"
+                  : "Hold to start timer"
+            }
             aria-pressed={phase === "running"}
-            className="hatch-behind w-full rounded-xl border-2 border-foreground/60 bg-card py-8 font-mono text-6xl font-bold tracking-tight text-foreground transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-7xl"
+            onPointerDown={(event) => {
+              event.preventDefault();
+              if (phase === "running") {
+                stopTimer();
+              } else {
+                beginArm("pointer");
+              }
+            }}
+            onPointerUp={() => releaseArm("pointer")}
+            onPointerCancel={cancelPointerArm}
+            onPointerLeave={cancelPointerArm}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.repeat) {
+                event.preventDefault();
+                armFromRef.current = phase === "result" ? "result" : "ready";
+                if (phase === "running") {
+                  stopTimer();
+                } else {
+                  startTimer();
+                }
+              } else if (event.code === "Space" && !event.repeat) {
+                event.preventDefault();
+                if (phase === "running") {
+                  stopTimer();
+                } else {
+                  beginArm("keyboard");
+                }
+              }
+            }}
+            onKeyUp={(event) => {
+              if (event.code === "Space") {
+                event.preventDefault();
+                releaseArm("keyboard");
+              }
+            }}
+            className={cn(
+              "hatch-behind w-full touch-none rounded-xl border-2 border-foreground/60 bg-card py-8 font-mono text-6xl font-bold tracking-tight text-foreground transition-colors outline-none select-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-7xl",
+              phase === "arming" && "border-destructive text-destructive",
+              phase === "armed" &&
+                "border-primary bg-primary text-primary-foreground hover:bg-primary",
+            )}
           >
             {formatTime(elapsedMs)}
           </button>
           <p aria-live="polite" className="-mt-3 text-sm text-muted-foreground">
-            {PHASE_HINTS[phase]}
+            {phase === "result"
+              ? `Recorded ${formatTime(elapsedMs)} seconds. Hold to start the next scramble.`
+              : PHASE_HINTS[phase]}
           </p>
 
           <div>
