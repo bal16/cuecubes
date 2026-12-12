@@ -42,11 +42,15 @@ export const Route = createRootRoute({
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#1C1710" },
         ...page.meta,
       ],
       // Routes own their canonical link via buildPageMetadata; root meta is the fallback set.
       links: [
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+        { rel: "manifest", href: "/site.webmanifest" },
         // Preload the two fonts used above the fold (LCP headline/body) so the
         // browser starts them alongside the stylesheet instead of after it.
         ...fontPreloadLinks,
@@ -72,6 +76,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     if (ogUrl && content && !content.startsWith("http")) {
       ogUrl.setAttribute("content", new URL(content, window.location.origin).href);
     }
+    document
+      .querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')
+      .forEach((meta) => {
+        const imageContent = meta.getAttribute("content");
+        if (imageContent && !imageContent.startsWith("http")) {
+          meta.setAttribute("content", new URL(imageContent, window.location.origin).href);
+        }
+      });
   }, []);
 
   return (

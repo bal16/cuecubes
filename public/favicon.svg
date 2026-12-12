@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#1c1710"/>
-  <g stroke="#1c1710" stroke-width="2.5" stroke-linejoin="round">
-    <polygon points="32,9 53,21 32,33 11,21" fill="#f0b429"/>
-    <polygon points="11,21 32,33 32,55 11,43" fill="#d97706"/>
-    <polygon points="32,33 53,21 53,43 32,55" fill="#92400e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>CueCubes logo</title>
+  <rect width="256" height="256" rx="52" fill="#1C1710"/>
+  <g transform="translate(128 128) scale(0.82) translate(-128 -128)">
+    <polygon points="128.00,31.00 212.00,79.50 128.00,128.00 44.00,79.50" fill="#F0B429"/>
+    <polygon points="44.00,79.50 128.00,128.00 128.00,225.00 44.00,176.50" fill="#D97706"/>
+    <polygon points="128.00,128.00 212.00,79.50 212.00,176.50 128.00,225.00" fill="#B45309"/>
   </g>
 </svg>

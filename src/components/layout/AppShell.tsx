@@ -183,8 +183,11 @@ export function AppShell({
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <SidebarHeader>
-          <span className="truncate px-2 py-1 font-brand text-base font-extrabold tracking-tight group-data-[collapsible=icon]:hidden">
-            Cue<span className="text-brand-accent">Cubes</span>
+          <span className="flex items-center gap-2 px-2 py-1">
+            <img src="/logo.svg" alt="" className="h-7 w-7 shrink-0" />
+            <span className="truncate font-brand text-base font-extrabold tracking-tight group-data-[collapsible=icon]:hidden">
+              Cue<span className="text-brand-accent">Cubes</span>
+            </span>
           </span>
           {onSearchClick ? (
             <Button
@@ -295,8 +298,11 @@ export function AppShell({
       <SidebarInset>
         <header className="flex h-14 items-center gap-2 border-b px-4 md:hidden">
           <SidebarTrigger />
-          <span className="font-brand text-base font-extrabold tracking-tight">
-            Cue<span className="text-brand-accent">Cubes</span>
+          <span className="flex items-center gap-2 font-brand text-base font-extrabold tracking-tight">
+            <img src="/logo.svg" alt="" className="h-6 w-6 shrink-0" />
+            <span>
+              Cue<span className="text-brand-accent">Cubes</span>
+            </span>
           </span>
         </header>
         {children}

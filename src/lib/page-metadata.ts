@@ -13,7 +13,8 @@ export interface PageMetadataInput {
   path: string;
 }
 
-/** og:image is intentionally omitted until the social card asset exists. */
+const OG_IMAGE_PATH = "/og-image.png";
+const OG_IMAGE_ALT = "CueCubes logo with the tagline Learn Rubik's-cube algorithms in 3D";
 export function buildPageMetadata({ title, description, path }: PageMetadataInput): {
   meta: PageMetaEntry[];
   links: { rel: string; href: string }[];
@@ -29,9 +30,15 @@ export function buildPageMetadata({ title, description, path }: PageMetadataInpu
       { property: "og:title", content: fullTitle },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:image", content: absoluteUrl(OG_IMAGE_PATH) },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: fullTitle },
       { name: "twitter:description", content: description },
+      { name: "twitter:image", content: absoluteUrl(OG_IMAGE_PATH) },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     ],
     links: [{ rel: "canonical", href: url }],
   };
