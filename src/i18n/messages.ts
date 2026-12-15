@@ -149,6 +149,13 @@ const en = {
   "timer.ariaHoldToStart": "Hold to start timer",
   "timer.ariaReleaseToStart": "Release to start timer",
   "timer.ariaStop": "Stop timer",
+  "timer.aboutHeading": "How the timer works",
+  "timer.aboutHow":
+    "Hold the spacebar (or press and hold the pad) until the timer arms, then release to start. Press space or tap again to stop. A fresh WCA-format scramble is generated for the selected puzzle after every solve, and the 3D preview shows the cube in its scrambled state.",
+  "timer.aboutStats":
+    "Best is your fastest recorded solve. Ao5 and ao12 are trimmed averages of your last 5 and 12 solves, with the fastest and slowest times removed.",
+  "timer.aboutStorage":
+    "Solves and settings stay in this browser (local storage). Nothing is uploaded, and clearing site data removes your history.",
   "search.palettePlaceholder": "Search algorithms, notation, pages…",
   "search.paletteDescription": "Search algorithms, notation, and pages.",
   "search.paletteTitle": "Command Palette",
@@ -340,6 +347,13 @@ const id: Record<MessageKey, string> = {
   "timer.ariaHoldToStart": "Tahan untuk memulai timer",
   "timer.ariaReleaseToStart": "Lepas untuk memulai timer",
   "timer.ariaStop": "Hentikan timer",
+  "timer.aboutHeading": "Cara kerja timer",
+  "timer.aboutHow":
+    "Tahan spacebar (atau tekan dan tahan pad) sampai timer armed, lalu lepas untuk mulai. Tekan space atau ketuk lagi untuk berhenti. Scramble baru berformat WCA dibuat untuk puzzle yang dipilih setelah setiap solve, dan preview 3D menampilkan kubus dalam keadaan teracak.",
+  "timer.aboutStats":
+    "Terbaik adalah solve tercepat yang tercatat. Ao5 dan ao12 adalah rata-rata terpangkas dari 5 dan 12 solve terakhir, dengan waktu tercepat dan terlambat dibuang.",
+  "timer.aboutStorage":
+    "Solve dan pengaturan tersimpan hanya di browser ini (penyimpanan lokal). Tidak ada yang diunggah, dan menghapus data situs akan menghapus riwayatmu.",
   "search.palettePlaceholder": "Cari algoritma, notasi, halaman…",
   "search.paletteDescription": "Cari algoritma, notasi, dan halaman.",
   "search.paletteTitle": "Palet perintah",
@@ -521,6 +535,13 @@ const jv: Record<MessageKey, string> = {
   "timer.ariaHoldToStart": "Tahana kanggo miwiti timer",
   "timer.ariaReleaseToStart": "Uculna kanggo miwiti timer",
   "timer.ariaStop": "Mungkasi timer",
+  "timer.aboutHeading": "Carane timer iki mlaku",
+  "timer.aboutHow":
+    "Tahana spacebar (utawa penceten lan tahana pad) nganti timere armed, banjur culna kanggo miwiti. Pencet space utawa ndemok maneh kanggo mungkasi. Scramble format WCA anyar digawe kanggo puzzle sing dipilih sawise saben solve, lan preview 3D nuduhake kubus ing kahanan wis diacak.",
+  "timer.aboutStats":
+    "Tercepat yaiku solve paling cepet sing kacathet. Ao5 lan ao12 yaiku rata-rata sing dipangkas saka 5 lan 12 solve pungkasan, karo wektu paling cepet lan paling suwe dibuwang.",
+  "timer.aboutStorage":
+    "Solve lan pengaturan mung disimpen ing browser iki (panyimpenan lokal). Ora ana sing diunggah, lan mbusak data situs bakal mbusak riwayatmu.",
   "search.palettePlaceholder": "Goleki algoritma, notasi, kaca…",
   "search.paletteDescription": "Goleki algoritma, notasi, lan kaca.",
   "search.paletteTitle": "Palet perintah",

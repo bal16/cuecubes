@@ -239,6 +239,15 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
         statsForEntry={statsForEntry}
         onDelete={deleteEntry}
       />
+
+      <section className="mt-10 max-w-3xl">
+        <h2 className="text-xl font-semibold">{t(language, "timer.aboutHeading")}</h2>
+        <div className="mt-3 flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
+          <p>{t(language, "timer.aboutHow")}</p>
+          <p>{t(language, "timer.aboutStats")}</p>
+          <p>{t(language, "timer.aboutStorage")}</p>
+        </div>
+      </section>
     </main>
   );
 }

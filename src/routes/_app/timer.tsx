@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/page-metadata";
 export const Route = createFileRoute("/_app/timer")({
   head: () =>
     buildPageMetadata({
-      title: "Timer",
+      title: "Rubik's Cube Scramble Timer",
       description:
         "Speedcubing timer with official scrambles and statistics for the selected puzzle.",
       path: "/timer",
