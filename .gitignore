@@ -40,3 +40,7 @@ todos.json
 
 # spike experiment scaffolds (their results are committed under docs/spikes/)
 docs/spikes/spike-*/
+
+.dev.vars*
+!.dev.vars.example
+.cloudflare/

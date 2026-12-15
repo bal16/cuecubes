@@ -11,6 +11,8 @@
     "generate-routes": "vite build",
     "build": "vite build",
     "preview": "vite preview",
+    "deploy": "bun run build && cf deploy --prebuilt",
+    "cf-typegen": "cf workers types",
     "lint": "oxlint .",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
@@ -38,11 +40,13 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "cf": "^1.1.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "tailwindcss": "^4.3.5",
