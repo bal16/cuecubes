@@ -43,6 +43,10 @@ export const Route = createRootRoute({
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "theme-color", content: "#1C1710" },
+        {
+          name: "google-site-verification",
+          content: "QOqJM6dqKvr9jamSkf7pioTV8x1XQwPt4f8krjqy_aQ",
+        },
         ...page.meta,
       ],
       // Routes own their canonical link via buildPageMetadata; root meta is the fallback set.
