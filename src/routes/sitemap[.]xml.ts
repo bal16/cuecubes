@@ -18,7 +18,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           localNotationRepository.list(),
         ]);
 
-        const paths: string[] = ["/", "/about", "/timer", "/favorites"];
+        const paths: string[] = ["/", "/about", "/timer"];
         for (const puzzleId of CONTENT_PUZZLE_IDS) {
           paths.push(`/algorithms?puzzle=${puzzleId}`);
           const categories = [
