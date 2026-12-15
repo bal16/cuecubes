@@ -5,7 +5,7 @@ import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import interFontUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import spaceGroteskFontUrl from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/config/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, absoluteUrl } from "@/config/site";
 import { NotFoundScreen } from "@/features/home/screens/NotFoundScreen";
 import { buildPageMetadata } from "@/lib/page-metadata";
 
@@ -55,6 +55,24 @@ export const Route = createRootRoute({
         // browser starts them alongside the stylesheet instead of after it.
         ...fontPreloadLinks,
         { rel: "stylesheet", href: appCss },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: SITE_NAME,
+            url: absoluteUrl("/"),
+            description: SITE_DESCRIPTION,
+            inLanguage: "en",
+            publisher: {
+              "@type": "Organization",
+              name: SITE_NAME,
+              logo: { "@type": "ImageObject", url: absoluteUrl("/logo.svg") },
+            },
+          }),
+        },
       ],
     };
   },

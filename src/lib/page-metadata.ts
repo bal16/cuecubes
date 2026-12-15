@@ -27,6 +27,7 @@ export function buildPageMetadata({ title, description, path }: PageMetadataInpu
       { name: "description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_US" },
       { property: "og:title", content: fullTitle },
       { property: "og:description", content: description },
       { property: "og:url", content: url },

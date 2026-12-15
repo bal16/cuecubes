@@ -19,6 +19,10 @@ describe("buildPageMetadata", () => {
     });
   });
 
+  it("declares the site language for social platforms", () => {
+    expect(meta).toContainEqual({ property: "og:locale", content: "en_US" });
+  });
+
   it("declares the social card size and a large Twitter card", () => {
     expect(meta).toContainEqual({ property: "og:image:width", content: "1200" });
     expect(meta).toContainEqual({ property: "og:image:height", content: "630" });
