@@ -41,20 +41,27 @@ export function NotationDetailScreen({ move }: NotationDetailScreenProps) {
         <ArrowLeftIcon />
         {t(language, "notation.title")}
       </Link>
-      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
-        <section className="flex flex-col items-start gap-3">
-          <p className="font-mono text-6xl">{move.token}</p>
-          <h1 className="text-3xl font-semibold">{move.name}</h1>
-          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-            {move.puzzleId}
-          </p>
-          <p className="text-muted-foreground">
-            {resolveLocalizedText(language, move.description)}
-          </p>
-          <p className="font-mono text-lg">{selectedAlg}</p>
-          <p className="text-muted-foreground">{t(language, VARIANT_DESCRIPTION_KEYS[variant])}</p>
+      <div className="mt-4 flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+        {/* contents on mobile lets the viewer slot between header and body */}
+        <section className="contents lg:col-start-1 lg:flex lg:flex-col lg:items-start lg:gap-3">
+          <div className="order-1 flex flex-col items-start gap-3">
+            <p className="font-mono text-6xl">{move.token}</p>
+            <h1 className="text-3xl font-semibold">{move.name}</h1>
+            <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+              {move.puzzleId}
+            </p>
+          </div>
+          <div className="order-3 flex flex-col items-start gap-3">
+            <p className="text-muted-foreground">
+              {resolveLocalizedText(language, move.description)}
+            </p>
+            <p className="font-mono text-lg">{selectedAlg}</p>
+            <p className="text-muted-foreground">
+              {t(language, VARIANT_DESCRIPTION_KEYS[variant])}
+            </p>
+          </div>
         </section>
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
+        <aside className="order-2 flex flex-col gap-4 lg:col-start-2 lg:sticky lg:top-6 lg:self-start">
           <div className="hatch-behind rounded-lg border-2 border-foreground/70 bg-background p-2">
             <CubeViewer
               puzzle={move.puzzleId}

@@ -86,154 +86,159 @@ export function AlgorithmDetailScreen({ algorithm, previous, next }: AlgorithmDe
         </span>
       </nav>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-        <section className="flex min-w-0 flex-col gap-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={CHIP_CLASS_NAME}>{algorithm.puzzleId}</span>
-            <span className={CHIP_CLASS_NAME}>{algorithm.category}</span>
-            <span className="ml-auto flex items-center gap-2">
-              <MasteredToggleButton slug={algorithm.slug} />
-              <FavoriteButton slug={algorithm.slug} />
-            </span>
-          </div>
-          <h1 className="text-3xl font-semibold">{algorithm.name}</h1>
-          {algorithm.aliases?.length ? (
-            <p className="-mt-3 text-muted-foreground">{algorithm.aliases.join(" · ")}</p>
-          ) : null}
-
-          <div>
-            <p
-              className="font-mono text-xl leading-relaxed"
-              aria-label={`Algorithm: ${displayedAlg}`}
-            >
-              {tokens.map((token, index) => (
-                <button
-                  key={`${token}-${index}`}
-                  type="button"
-                  onClick={() => setSeekRequest({ index, nonce: Date.now() })}
-                  aria-pressed={highlightIndex === index}
-                  className={cn(
-                    "min-h-11 rounded px-2 transition-colors hover:bg-accent",
-                    highlightIndex === index &&
-                      "bg-primary text-primary-foreground hover:bg-primary",
-                  )}
-                >
-                  {token}
-                </button>
-              ))}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {customAlg
-                ? t(language, "detail.customAlgHint")
-                : t(language, "detail.clickTokenHint")}
-            </p>
+      <div className="mt-4 flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+        {/* contents on mobile lets the viewer slot between header and body */}
+        <section className="contents lg:col-start-1 lg:flex lg:min-w-0 lg:flex-col lg:gap-5">
+          <div className="order-1 flex flex-col gap-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={CHIP_CLASS_NAME}>{algorithm.puzzleId}</span>
+              <span className={CHIP_CLASS_NAME}>{algorithm.category}</span>
+              <span className="ml-auto flex items-center gap-2">
+                <MasteredToggleButton slug={algorithm.slug} />
+                <FavoriteButton slug={algorithm.slug} />
+              </span>
+            </div>
+            <h1 className="text-3xl font-semibold">{algorithm.name}</h1>
+            {algorithm.aliases?.length ? (
+              <p className="-mt-3 text-muted-foreground">{algorithm.aliases.join(" · ")}</p>
+            ) : null}
           </div>
 
-          <div>
-            <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-              {t(language, "detail.recognitionHeading")}
-            </h2>
-            <p className="mt-2 leading-7">
-              {resolveLocalizedText(language, algorithm.recognition)}
-            </p>
-          </div>
+          <div className="order-3 flex min-w-0 flex-col gap-5 lg:flex-1">
+            <div>
+              <p
+                className="font-mono text-xl leading-relaxed"
+                aria-label={`Algorithm: ${displayedAlg}`}
+              >
+                {tokens.map((token, index) => (
+                  <button
+                    key={`${token}-${index}`}
+                    type="button"
+                    onClick={() => setSeekRequest({ index, nonce: Date.now() })}
+                    aria-pressed={highlightIndex === index}
+                    className={cn(
+                      "min-h-11 rounded px-2 transition-colors hover:bg-accent",
+                      highlightIndex === index &&
+                        "bg-primary text-primary-foreground hover:bg-primary",
+                    )}
+                  >
+                    {token}
+                  </button>
+                ))}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {customAlg
+                  ? t(language, "detail.customAlgHint")
+                  : t(language, "detail.clickTokenHint")}
+              </p>
+            </div>
 
-          {algorithm.fingertricks ? (
             <div>
               <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                {t(language, "detail.fingertricksHeading")}
+                {t(language, "detail.recognitionHeading")}
               </h2>
               <p className="mt-2 leading-7">
-                {resolveLocalizedText(language, algorithm.fingertricks)}
+                {resolveLocalizedText(language, algorithm.recognition)}
               </p>
             </div>
-          ) : null}
 
-          {algorithm.mirrorOf ? (
-            <p className="text-sm text-muted-foreground">
-              {t(language, "detail.mirrorCase")}{" "}
-              <Link
-                to="/algorithms/$id"
-                params={{ id: algorithm.mirrorOf }}
-                className="font-medium text-foreground underline-offset-4 hover:underline"
-              >
-                {algorithm.mirrorOf}
-              </Link>
-            </p>
-          ) : null}
+            {algorithm.fingertricks ? (
+              <div>
+                <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+                  {t(language, "detail.fingertricksHeading")}
+                </h2>
+                <p className="mt-2 leading-7">
+                  {resolveLocalizedText(language, algorithm.fingertricks)}
+                </p>
+              </div>
+            ) : null}
 
-          <div>
-            <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-              {t(language, "detail.playgroundHeading")}
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {t(language, "detail.playgroundDescription")}
-            </p>
-            <div className="mt-3 flex max-w-md gap-2">
-              <Input
-                value={playgroundInput}
-                onChange={(e) => setPlaygroundInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") applyPlayground();
-                }}
-                placeholder="R U R' U R U2' R'"
-                aria-label={t(language, "detail.customAlgLabel")}
-                className="font-mono"
-              />
-              <Button type="button" onClick={applyPlayground}>
-                {t(language, "detail.apply")}
-              </Button>
-            </div>
-            {playgroundError ? (
-              <p role="alert" className="mt-2 text-sm text-destructive">
-                {t(language, playgroundError)}
+            {algorithm.mirrorOf ? (
+              <p className="text-sm text-muted-foreground">
+                {t(language, "detail.mirrorCase")}{" "}
+                <Link
+                  to="/algorithms/$id"
+                  params={{ id: algorithm.mirrorOf }}
+                  className="font-medium text-foreground underline-offset-4 hover:underline"
+                >
+                  {algorithm.mirrorOf}
+                </Link>
               </p>
             ) : null}
-            {customAlg ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="mt-2"
-                onClick={() => {
-                  setCustomAlg(null);
-                  setPlaygroundError(null);
-                  setHighlightIndex(null);
-                }}
-              >
-                {formatMessage(t(language, "detail.resetTo"), { name: algorithm.name })}
-              </Button>
-            ) : null}
+
+            <div>
+              <h2 className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+                {t(language, "detail.playgroundHeading")}
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {t(language, "detail.playgroundDescription")}
+              </p>
+              <div className="mt-3 flex max-w-md gap-2">
+                <Input
+                  value={playgroundInput}
+                  onChange={(e) => setPlaygroundInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") applyPlayground();
+                  }}
+                  placeholder="R U R' U R U2' R'"
+                  aria-label={t(language, "detail.customAlgLabel")}
+                  className="font-mono"
+                />
+                <Button type="button" onClick={applyPlayground}>
+                  {t(language, "detail.apply")}
+                </Button>
+              </div>
+              {playgroundError ? (
+                <p role="alert" className="mt-2 text-sm text-destructive">
+                  {t(language, playgroundError)}
+                </p>
+              ) : null}
+              {customAlg ? (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="mt-2"
+                  onClick={() => {
+                    setCustomAlg(null);
+                    setPlaygroundError(null);
+                    setHighlightIndex(null);
+                  }}
+                >
+                  {formatMessage(t(language, "detail.resetTo"), { name: algorithm.name })}
+                </Button>
+              ) : null}
+            </div>
+
+            <nav
+              aria-label={t(language, "detail.adjacentLabel")}
+              className="mt-auto flex flex-wrap gap-3 pt-4"
+            >
+              {previous ? (
+                <Link
+                  to="/algorithms/$id"
+                  params={{ id: previous.slug }}
+                  className="hatch-behind-hover inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-foreground/60 px-3 text-sm font-medium transition-colors hover:bg-accent"
+                >
+                  <ArrowLeftIcon />
+                  {previous.name}
+                </Link>
+              ) : null}
+              {next ? (
+                <Link
+                  to="/algorithms/$id"
+                  params={{ id: next.slug }}
+                  className="hatch-behind-hover inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-foreground/60 px-3 text-sm font-medium transition-colors hover:bg-accent"
+                >
+                  {next.name}
+                  <ArrowRightIcon />
+                </Link>
+              ) : null}
+            </nav>
           </div>
-
-          <nav
-            aria-label={t(language, "detail.adjacentLabel")}
-            className="mt-auto flex flex-wrap gap-3 pt-4"
-          >
-            {previous ? (
-              <Link
-                to="/algorithms/$id"
-                params={{ id: previous.slug }}
-                className="hatch-behind-hover inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-foreground/60 px-3 text-sm font-medium transition-colors hover:bg-accent"
-              >
-                <ArrowLeftIcon />
-                {previous.name}
-              </Link>
-            ) : null}
-            {next ? (
-              <Link
-                to="/algorithms/$id"
-                params={{ id: next.slug }}
-                className="hatch-behind-hover inline-flex min-h-11 items-center gap-2 rounded-md border-2 border-foreground/60 px-3 text-sm font-medium transition-colors hover:bg-accent"
-              >
-                {next.name}
-                <ArrowRightIcon />
-              </Link>
-            ) : null}
-          </nav>
         </section>
 
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
+        <aside className="order-2 flex flex-col gap-4 lg:col-start-2 lg:sticky lg:top-6 lg:self-start">
           <div className="hatch-behind rounded-lg border-2 border-foreground/70 bg-background p-2">
             <CubeViewer
               puzzle={algorithm.puzzleId}
