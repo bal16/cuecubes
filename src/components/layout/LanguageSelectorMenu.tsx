@@ -15,6 +15,8 @@ import { SUPPORTED_LANGUAGES, t, type Language } from "@/i18n/messages";
 export interface LanguageSelectorMenuProps {
   language: Language;
   onValueChange: (value: unknown) => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
 const LANGUAGE_LABELS: Record<Language, string> = {
@@ -23,9 +25,14 @@ const LANGUAGE_LABELS: Record<Language, string> = {
   jv: "Basa Jawa",
 };
 
-export function LanguageSelectorMenu({ language, onValueChange }: LanguageSelectorMenuProps) {
+export function LanguageSelectorMenu({
+  language,
+  onValueChange,
+  open,
+  onOpenChange,
+}: LanguageSelectorMenuProps) {
   return (
-    <DropdownMenu>
+    <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger
         render={
           <Button

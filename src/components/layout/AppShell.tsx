@@ -51,11 +51,13 @@ export function AppShell({
   localNav,
   localNavTitle,
   onSearchClick,
+  onSearchIntent,
 }: {
   children: ReactNode;
   localNav?: ReactNode;
   localNavTitle?: string;
   onSearchClick?: () => void;
+  onSearchIntent?: () => void;
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const search = useRouterState({ select: (s) => s.location.search });
@@ -195,6 +197,8 @@ export function AppShell({
               variant="ghost"
               size="sm"
               onClick={onSearchClick}
+              onPointerEnter={onSearchIntent}
+              onFocus={onSearchIntent}
               aria-label={t(language, "shell.search")}
               className="hatch-behind-hover w-full justify-start gap-2 border-2 border-foreground/60 px-2"
             >

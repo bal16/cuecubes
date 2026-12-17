@@ -18,12 +18,17 @@ const NotationLocalNav = lazy(() =>
 );
 
 // Palette code (cmdk + search index wiring) loads only on first open, not on
-// every page in the shell.
+// every page in the shell; hovering/focusing the search trigger preloads it
+// so the first click opens instantly instead of waiting on the chunk fetch.
 const CommandPalette = lazy(() =>
   import("@/features/algorithm-catalog/components/CommandPalette").then((module) => ({
     default: module.CommandPalette,
   })),
 );
+
+function preloadCommandPalette() {
+  void import("@/features/algorithm-catalog/components/CommandPalette");
+}
 
 export const Route = createFileRoute("/_app")({
   component: AppLayout,
@@ -70,7 +75,12 @@ function AppLayout() {
 
   return (
     <TooltipProvider>
-      <AppShell localNav={localNav} localNavTitle={localNavTitle} onSearchClick={openPalette}>
+      <AppShell
+        localNav={localNav}
+        localNavTitle={localNavTitle}
+        onSearchClick={openPalette}
+        onSearchIntent={preloadCommandPalette}
+      >
         <Outlet />
       </AppShell>
       {hasOpenedPalette ? (

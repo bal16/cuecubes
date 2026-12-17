@@ -17,13 +17,20 @@ import { CONTENT_PUZZLE_IDS, type ContentPuzzleId } from "@/types/puzzle-id";
 export interface PuzzleSwitcherMenuProps {
   displayedPuzzle: ContentPuzzleId;
   onValueChange: (value: unknown) => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }
 
-export function PuzzleSwitcherMenu({ displayedPuzzle, onValueChange }: PuzzleSwitcherMenuProps) {
+export function PuzzleSwitcherMenu({
+  displayedPuzzle,
+  onValueChange,
+  open,
+  onOpenChange,
+}: PuzzleSwitcherMenuProps) {
   const language = useSettingsStore((s) => s.language);
 
   return (
-    <DropdownMenu>
+    <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger
         render={
           <Button
