@@ -43,7 +43,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         return new Response(sitemap, {
           headers: {
-            "Content-Type": "application/xml",
+            "Content-Type": "text/xml; charset=UTF-8",
             "Cache-Control": "public, max-age=3600",
           },
         });
