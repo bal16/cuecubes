@@ -1,0 +1,8 @@
+# Keep GitHub language stats representative of the app itself: the installed
+# agent skills (SVG logo library + gallery.html + Python helpers), the generated
+# branding docs, and anti-slop audit reports are tooling/artifacts, not product
+# source.
+.agents/skills/** linguist-vendored
+docs/branding/** linguist-documentation
+anti-slop/** linguist-documentation
+.agents/skills/logo-design/assets/library/gallery.html linguist-generated
