@@ -1,4 +1,4 @@
-import { CONTENT_PUZZLE_IDS } from "@/types/puzzle-id";
+import { INDEXED_PUZZLE_IDS, isIndexedAlgorithmPage, isIndexedNotationPage } from "@/lib/indexing";
 
 export interface SitemapAlgorithm {
   slug: string;
@@ -20,22 +20,20 @@ export function buildSitemapPaths(
 ): string[] {
   const paths: string[] = [...STATIC_PATHS];
 
-  for (const puzzleId of CONTENT_PUZZLE_IDS) {
+  for (const puzzleId of INDEXED_PUZZLE_IDS) {
     paths.push(`/algorithms?puzzle=${puzzleId}`);
-    const categories = [
-      ...new Set(algorithms.filter((a) => a.puzzleId === puzzleId).map((a) => a.category)),
-    ];
-    for (const category of categories) {
-      paths.push(`/algorithms?puzzle=${puzzleId}&category=${category}`);
-    }
     paths.push(`/notation?puzzle=${puzzleId}`);
   }
 
   for (const algorithm of algorithms) {
-    paths.push(`/algorithms/${algorithm.slug}`);
+    if (isIndexedAlgorithmPage(algorithm)) {
+      paths.push(`/algorithms/${algorithm.slug}`);
+    }
   }
   for (const move of notations) {
-    paths.push(`/notation/${move.token}?puzzle=${move.puzzleId}`);
+    if (isIndexedNotationPage(move.puzzleId)) {
+      paths.push(`/notation/${move.token}?puzzle=${move.puzzleId}`);
+    }
   }
 
   return paths;
