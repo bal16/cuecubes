@@ -28,4 +28,19 @@ describe("buildPageMetadata", () => {
     expect(meta).toContainEqual({ property: "og:image:height", content: "630" });
     expect(meta).toContainEqual({ name: "twitter:card", content: "summary_large_image" });
   });
+
+  it("emits a robots noindex, follow entry when noindex is true", () => {
+    const { meta: noindexMeta } = buildPageMetadata({
+      title: "About",
+      description: "About CueCubes.",
+      path: "/about",
+      noindex: true,
+    });
+
+    expect(noindexMeta).toContainEqual({ name: "robots", content: "noindex, follow" });
+  });
+
+  it("emits no robots meta entry when noindex is omitted", () => {
+    expect(meta.some((entry) => "name" in entry && entry.name === "robots")).toBe(false);
+  });
 });

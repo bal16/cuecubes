@@ -3,6 +3,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { localAlgorithmRepository } from "@/features/algorithm-catalog/api/algorithm-repository";
 import { AlgorithmCatalogScreen } from "@/features/algorithm-catalog/screens/AlgorithmCatalogScreen";
 import type { AlgorithmCategory } from "@/features/algorithm-catalog/types/algorithm";
+import { isIndexedPuzzleHub } from "@/lib/indexing";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { isContentPuzzleId, type PuzzleId } from "@/types/puzzle-id";
 
@@ -49,7 +50,12 @@ export const Route = createFileRoute("/_app/algorithms/")({
     const path = category
       ? `/algorithms?puzzle=${puzzle}&category=${category}`
       : `/algorithms?puzzle=${puzzle}`;
-    return buildPageMetadata({ title, description, path });
+    return buildPageMetadata({
+      title,
+      description,
+      path,
+      noindex: category !== undefined || !isIndexedPuzzleHub(puzzle),
+    });
   },
   component: AlgorithmCatalogRoute,
 });

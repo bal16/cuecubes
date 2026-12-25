@@ -12,6 +12,7 @@ export const Route = createFileRoute("/_app/favorites")({
       title: "Favorites",
       description: "Your starred and mastered algorithms, saved in your browser.",
       path: "/favorites",
+      noindex: true,
     }),
   component: FavoritesRoute,
 });

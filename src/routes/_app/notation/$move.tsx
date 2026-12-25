@@ -2,6 +2,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 
 import { localNotationRepository } from "@/features/notation/api/notation-repository";
 import { NotationDetailScreen } from "@/features/notation/screens/NotationDetailScreen";
+import { isIndexedNotationPage } from "@/lib/indexing";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { isContentPuzzleId, type PuzzleId } from "@/types/puzzle-id";
 
@@ -37,6 +38,7 @@ export const Route = createFileRoute("/_app/notation/$move")({
       title: `${move.token} notation (${move.puzzleId})`,
       description: move.description.en,
       path: `/notation/${move.token}?puzzle=${move.puzzleId}`,
+      noindex: !isIndexedNotationPage(move.puzzleId),
     });
   },
   component: NotationDetailRoute,

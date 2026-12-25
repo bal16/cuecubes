@@ -11,20 +11,29 @@ export interface PageMetadataInput {
   description: string;
   /** Canonical path, e.g. "/algorithms/3x3x3-oll-27". */
   path: string;
+  /** Keep the page out of the index while its content is thin; crawlers still follow links. */
+  noindex?: boolean;
 }
 
 const OG_IMAGE_PATH = "/og-image.png";
 const OG_IMAGE_ALT = "CueCubes logo with the tagline Learn Rubik's-cube algorithms in 3D";
-export function buildPageMetadata({ title, description, path }: PageMetadataInput): {
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  noindex = false,
+}: PageMetadataInput): {
   meta: PageMetaEntry[];
   links: { rel: string; href: string }[];
 } {
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} · ${SITE_NAME}`;
   const url = absoluteUrl(path);
+  const robots: PageMetaEntry[] = noindex ? [{ name: "robots", content: "noindex, follow" }] : [];
   return {
     meta: [
       { title: fullTitle },
       { name: "description", content: description },
+      ...robots,
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "en_US" },

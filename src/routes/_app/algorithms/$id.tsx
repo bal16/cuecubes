@@ -2,6 +2,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 
 import { localAlgorithmRepository } from "@/features/algorithm-catalog/api/algorithm-repository";
 import { AlgorithmDetailScreen } from "@/features/algorithm-catalog/screens/AlgorithmDetailScreen";
+import { isIndexedAlgorithmPage } from "@/lib/indexing";
 import { buildPageMetadata } from "@/lib/page-metadata";
 
 export const Route = createFileRoute("/_app/algorithms/$id")({
@@ -40,6 +41,7 @@ export const Route = createFileRoute("/_app/algorithms/$id")({
       title: `${algorithm.name} (${algorithm.puzzleId})`,
       description: `${algorithm.name} ${algorithm.category} algorithm for ${algorithm.puzzleId}: ${algorithm.alg} — step through it in interactive 3D.`,
       path: `/algorithms/${algorithm.slug}`,
+      noindex: !isIndexedAlgorithmPage(algorithm),
     });
   },
   component: AlgorithmDetailRoute,
