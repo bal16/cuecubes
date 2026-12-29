@@ -29,6 +29,13 @@ Measured before this policy: 440 sitemap URLs, detail pages 39–69 words in
 3. Run `bun run sitemap` and commit the regenerated `public/sitemap.xml`.
 4. After deploying, submit `/sitemap.xml` again in Search Console.
 
+## Mirror sitemap path
+
+`scripts/generate-sitemap.ts` writes the same XML to `/sitemap.xml` and
+`/sitemap-2.xml`. The mirror only exists so a Search Console sitemap entry
+whose fetch keeps failing on the original path can be replaced with a fresh
+URL; remove it once that entry reports success.
+
 ## Reverting
 
 Removing a puzzle from `INDEXED_PUZZLE_IDS` (or a category from
