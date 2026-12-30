@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useMemo, type KeyboardEvent, type PointerEvent } from "react";
 
-import { ArrowClockwiseIcon, SquaresFourIcon, TextAaIcon } from "@phosphor-icons/react";
+import {
+  ArrowClockwiseIcon,
+  CaretDownIcon,
+  SquaresFourIcon,
+  TextAaIcon,
+} from "@phosphor-icons/react";
 import { Link, useNavigate } from "@tanstack/react-router";
 
 import { CubeViewer } from "@/components/cube/CubeViewer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Toaster } from "@/components/ui/toast";
 import { formatMessage, t, type MessageKey } from "@/i18n/messages";
 import { useSettingsStore } from "@/stores/settings-store";
@@ -280,12 +286,21 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
 
       <section className="mt-10 max-w-3xl">
         <h2 className="text-xl font-semibold">{t(language, "timer.faqHeading")}</h2>
-        <div className="mt-3 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground">
+        <div className="mt-3 flex flex-col text-sm leading-relaxed">
           {FAQ_ITEMS.map((item) => (
-            <div key={item.question} className="flex flex-col gap-1">
-              <h3 className="font-medium text-foreground">{t(language, item.question)}</h3>
-              <p>{t(language, item.answer)}</p>
-            </div>
+            <Collapsible key={item.question} className="border-b border-border last:border-b-0">
+              <CollapsibleTrigger className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-sm text-left font-medium text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
+                <span>{t(language, item.question)}</span>
+                <CaretDownIcon
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]:rotate-180 motion-reduce:transition-none"
+                />
+              </CollapsibleTrigger>
+              {/* keepMounted leaves answers in the SSR HTML while visually collapsed. */}
+              <CollapsibleContent keepMounted>
+                <p className="pb-3 text-muted-foreground">{t(language, item.answer)}</p>
+              </CollapsibleContent>
+            </Collapsible>
           ))}
         </div>
       </section>
