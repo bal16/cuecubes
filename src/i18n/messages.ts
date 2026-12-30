@@ -164,7 +164,6 @@ const en = {
     "New to notation? Read the notation guide to decode each algorithm, or browse algorithms to find a case to practice.",
   "timer.aboutNotationLink": "Read the notation guide",
   "timer.aboutCatalogLink": "Browse algorithms",
-  "timer.faqHeading": "Timer questions",
   "timer.faqHistoryQuestion": "Is my solve history permanent?",
   "timer.faqHistoryAnswer":
     "No. Solves stay in this browser only; clearing site data or switching devices starts an empty history.",
@@ -383,7 +382,6 @@ const id: Record<MessageKey, string> = {
     "Baru mengenal notasi? Baca panduan notasi untuk memahami setiap algoritma, atau jelajahi algoritma untuk mencari kasus yang mau dilatih.",
   "timer.aboutNotationLink": "Baca panduan notasi",
   "timer.aboutCatalogLink": "Jelajahi algoritma",
-  "timer.faqHeading": "Pertanyaan seputar timer",
   "timer.faqHistoryQuestion": "Apakah riwayat solve saya tersimpan permanen?",
   "timer.faqHistoryAnswer":
     "Tidak. Solve hanya tersimpan di browser ini; menghapus data situs atau berpindah perangkat akan memulai riwayat kosong.",
@@ -592,7 +590,6 @@ const jv: Record<MessageKey, string> = {
     "Lagi sinau notasi? Wacanen pandhuan notasi kanggo mangerteni saben algoritma, utawa jelajahna algoritma kanggo golek kasus sing arep dilatih.",
   "timer.aboutNotationLink": "Waca pandhuan notasi",
   "timer.aboutCatalogLink": "Jelajahna algoritma",
-  "timer.faqHeading": "Pitakonan babagan timer",
   "timer.faqHistoryQuestion": "Apa riwayat solve-ku kesimpen permanen?",
   "timer.faqHistoryAnswer":
     "Ora. Solve mung kesimpen ing browser iki; mbusak data situs utawa pindhah piranti bakal miwiti riwayat kosong.",

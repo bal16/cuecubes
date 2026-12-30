@@ -282,11 +282,7 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
             {t(language, "timer.aboutCatalogLink")}
           </Button>
         </div>
-      </section>
-
-      <section className="mt-10 max-w-3xl">
-        <h2 className="text-xl font-semibold">{t(language, "timer.faqHeading")}</h2>
-        <div className="mt-3 flex flex-col text-sm leading-relaxed">
+        <div className="mt-6 flex flex-col border-t border-border text-sm leading-relaxed">
           {FAQ_ITEMS.map((item) => (
             <Collapsible key={item.question} className="border-b border-border last:border-b-0">
               <CollapsibleTrigger className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-sm text-left font-medium text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none">
