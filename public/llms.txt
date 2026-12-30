@@ -1,0 +1,19 @@
+# CueCubes
+
+> Learn Rubik's-cube algorithms in interactive 3D: F2L, OLL and PLL for 3x3x3, Ortega for 2x2x2, plus notation, patterns and a scramble timer.
+
+CueCubes is a browser-based learning app for speedcubing algorithms. Each algorithm page
+pairs notation with a 3D cube viewer, step-by-step playback, recognition notes and a
+notation playground. Favorites, mastered flags and solve history stay in local storage.
+
+## Use policy
+
+Reference and practice use only. Automated training use is disallowed: see `/robots.txt`
+(`Content-Signal: search=yes,ai-train=no,use=reference`).
+
+## Start here
+
+- [Algorithms catalog](https://cube.blly.my.id/algorithms?puzzle=3x3x3): browse 3x3x3 F2L, OLL and PLL cases.
+- [Notation guide](https://cube.blly.my.id/notation?puzzle=3x3x3): move tokens and what each one turns.
+- [Scramble timer](https://cube.blly.my.id/timer): hold-to-start timer with Best, Ao5 and Ao12 statistics.
+- [About CueCubes](https://cube.blly.my.id/about): puzzle coverage and how the app works.
