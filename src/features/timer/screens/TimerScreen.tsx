@@ -171,7 +171,7 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
         : t(language, "timer.ariaHoldToStart");
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10">
+    <main className="mx-auto w-full max-w-5xl px-4 py-10">
       <Toaster />
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-3xl font-semibold">{t(language, "timer.title")}</h1>
@@ -188,8 +188,8 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
         />
       ) : null}
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-        <section className="flex min-w-0 flex-col gap-5">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
+        <section className="flex min-w-0 flex-col gap-4">
           <Card>
             <CardContent>
               <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -211,22 +211,23 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
             onKeyDown={handlePadKeyDown}
             onKeyUp={handlePadKeyUp}
           />
-          <p aria-live="polite" className="-mt-3 text-sm text-muted-foreground">
-            {phase === "result"
-              ? `${formatMessage(t(language, "timer.recordedTime"), { time: formatTime(elapsedMs) })} ${scramble ? t(language, "timer.hintHoldNext") : t(language, "timer.hintGeneratingNext")}`
-              : !scramble
-                ? t(language, "timer.generatingScramble")
-                : t(language, PHASE_HINT_KEYS[phase])}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" className="min-h-11" onClick={handleNewScramble}>
-              <ArrowClockwiseIcon />
-              {t(language, "timer.newScramble")}
-            </Button>
-            {phase === "result" && latestEntry ? (
-              <ShareButton entry={latestEntry} stats={statsForEntry(latestEntry)} />
-            ) : null}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p aria-live="polite" className="text-sm text-muted-foreground">
+              {phase === "result"
+                ? `${formatMessage(t(language, "timer.recordedTime"), { time: formatTime(elapsedMs) })} ${scramble ? t(language, "timer.hintHoldNext") : t(language, "timer.hintGeneratingNext")}`
+                : !scramble
+                  ? t(language, "timer.generatingScramble")
+                  : t(language, PHASE_HINT_KEYS[phase])}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button type="button" className="min-h-11" onClick={handleNewScramble}>
+                <ArrowClockwiseIcon />
+                {t(language, "timer.newScramble")}
+              </Button>
+              {phase === "result" && latestEntry ? (
+                <ShareButton entry={latestEntry} stats={statsForEntry(latestEntry)} />
+              ) : null}
+            </div>
           </div>
         </section>
 
@@ -240,10 +241,10 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
                 showControls={false}
                 keyboardTogglePlay={false}
                 speed={10}
-                className="h-80 w-full"
+                className="h-72 w-full"
               />
             ) : (
-              <div className="flex h-80 items-center justify-center text-sm text-muted-foreground">
+              <div className="flex h-72 items-center justify-center text-sm text-muted-foreground">
                 {t(language, "timer.loadingCube")}
               </div>
             )}
