@@ -146,8 +146,11 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
     if (event.key === "Enter" && !event.repeat) {
       event.preventDefault();
       machine.startFromEnter();
-    } else if (event.code === "Space" && !event.repeat) {
+    } else if (event.code === "Space") {
       event.preventDefault();
+      if (event.repeat) {
+        return;
+      }
       if (phase === "running") {
         machine.stopTimer();
       } else {

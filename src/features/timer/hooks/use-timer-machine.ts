@@ -145,13 +145,17 @@ export function useTimerMachine({
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.code !== "Space" || event.repeat || isTypingTarget(event.target)) {
+      if (event.code !== "Space" || isTypingTarget(event.target)) {
         return;
       }
       if (event.target instanceof HTMLButtonElement) {
         return;
       }
+      // Prevent scrolling on every keydown, including repeats while held.
       event.preventDefault();
+      if (event.repeat) {
+        return;
+      }
       if (phase === "running") {
         stopTimer();
       } else {
