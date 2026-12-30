@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_app/timer")({
     buildPageMetadata({
       title: "Rubik's Cube Scramble Timer",
       description:
-        "Speedcubing timer for five puzzles with hold-to-arm start, Best, Ao5 and Ao12 statistics, and solve history saved in your browser.",
+        "Speedcubing timer for five puzzles with hold-to-start timing, Best, Ao5 and Ao12 statistics, and solve history saved in your browser.",
       path: "/timer",
     }),
   validateSearch: (search: Record<string, unknown>): { result?: string } => ({
