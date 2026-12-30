@@ -170,58 +170,10 @@ export function HomeScreen({ algorithmOfDay }: HomeScreenProps) {
         <p className="max-w-2xl leading-relaxed text-muted-foreground">
           {t(language, "home.heroDescription")}
         </p>
-      </div>
-
-      <section
-        aria-label={t(language, "home.audienceHeading")}
-        className="flex max-w-3xl flex-col gap-3"
-      >
-        <h2 className={SECTION_HEADING_CLASS_NAME}>{t(language, "home.audienceHeading")}</h2>
-        <p className="leading-relaxed text-muted-foreground">{t(language, "home.audienceText")}</p>
-        <div>
-          <Button
-            nativeButton={false}
-            variant="outline"
-            className="min-h-11"
-            render={<Link to="/about" />}
-          >
-            {t(language, "home.aboutLink")}
-          </Button>
-        </div>
-      </section>
-
-      <section
-        aria-label={t(language, "home.howToStartHeading")}
-        className="flex max-w-3xl flex-col gap-3"
-      >
-        <h2 className={SECTION_HEADING_CLASS_NAME}>{t(language, "home.howToStartHeading")}</h2>
-        <ol className="flex list-decimal flex-col gap-2 pl-5 leading-relaxed text-muted-foreground">
-          <li>{t(language, "home.stepNotation")}</li>
-          <li>{t(language, "home.stepPath")}</li>
-          <li>{t(language, "home.stepMastered")}</li>
-        </ol>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            nativeButton={false}
-            variant="outline"
-            className="min-h-11"
-            render={<Link to="/notation" search={{ puzzle: activePuzzle }} />}
-          >
-            {t(language, "home.notationLink")}
-          </Button>
-          <Button
-            nativeButton={false}
-            variant="outline"
-            className="min-h-11"
-            render={<Link to="/algorithms" search={{ puzzle: "3x3x3" }} />}
-          >
-            {t(language, "home.catalogLink")}
-          </Button>
-        </div>
-        <p className="leading-relaxed text-muted-foreground">
-          {t(language, "home.differenceText")}
+        <p className="max-w-2xl leading-relaxed text-muted-foreground">
+          {t(language, "home.intro")}
         </p>
-      </section>
+      </div>
 
       <section aria-label={t(language, "home.learningPathHeading")} className="flex flex-col gap-3">
         <h2 className={SECTION_HEADING_CLASS_NAME}>{t(language, "home.learningPathHeading")}</h2>
