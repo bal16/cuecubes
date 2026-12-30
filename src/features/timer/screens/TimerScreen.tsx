@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, type KeyboardEvent, type PointerEvent } from "react";
 
-import { ArrowClockwiseIcon } from "@phosphor-icons/react";
-import { useNavigate } from "@tanstack/react-router";
+import { ArrowClockwiseIcon, SquaresFourIcon, TextAaIcon } from "@phosphor-icons/react";
+import { Link, useNavigate } from "@tanstack/react-router";
 
 import { CubeViewer } from "@/components/cube/CubeViewer";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,13 @@ const PHASE_HINT_KEYS: Record<Exclude<TimerPhase, "result">, MessageKey> = {
   armed: "timer.hintArmed",
   running: "timer.hintRunning",
 };
+
+const FAQ_ITEMS: { question: MessageKey; answer: MessageKey }[] = [
+  { question: "timer.faqHistoryQuestion", answer: "timer.faqHistoryAnswer" },
+  { question: "timer.faqAverageQuestion", answer: "timer.faqAverageAnswer" },
+  { question: "timer.faqPuzzlesQuestion", answer: "timer.faqPuzzlesAnswer" },
+  { question: "timer.faqScrambleQuestion", answer: "timer.faqScrambleAnswer" },
+];
 
 export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string }) {
   const navigate = useNavigate();
@@ -244,8 +251,42 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
         <h2 className="text-xl font-semibold">{t(language, "timer.aboutHeading")}</h2>
         <div className="mt-3 flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
           <p>{t(language, "timer.aboutHow")}</p>
+          <p>{t(language, "timer.aboutScramble")}</p>
           <p>{t(language, "timer.aboutStats")}</p>
           <p>{t(language, "timer.aboutStorage")}</p>
+          <p>{t(language, "timer.aboutLinksIntro")}</p>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button
+            nativeButton={false}
+            variant="outline"
+            className="min-h-11"
+            render={<Link to="/notation" search={{ puzzle: activePuzzle }} />}
+          >
+            <TextAaIcon />
+            {t(language, "timer.aboutNotationLink")}
+          </Button>
+          <Button
+            nativeButton={false}
+            variant="outline"
+            className="min-h-11"
+            render={<Link to="/algorithms" search={{ puzzle: activePuzzle }} />}
+          >
+            <SquaresFourIcon />
+            {t(language, "timer.aboutCatalogLink")}
+          </Button>
+        </div>
+      </section>
+
+      <section className="mt-10 max-w-3xl">
+        <h2 className="text-xl font-semibold">{t(language, "timer.faqHeading")}</h2>
+        <div className="mt-3 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground">
+          {FAQ_ITEMS.map((item) => (
+            <div key={item.question} className="flex flex-col gap-1">
+              <h3 className="font-medium text-foreground">{t(language, item.question)}</h3>
+              <p>{t(language, item.answer)}</p>
+            </div>
+          ))}
         </div>
       </section>
     </main>

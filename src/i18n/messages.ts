@@ -92,7 +92,7 @@ const en = {
   "about.featureNotation":
     "Notation reference for every puzzle, from face turns and slices to wide and inner-slice moves, each explained with a 3D demo.",
   "about.featureTimer":
-    "A built-in timer with WCA-format scrambles for the selected puzzle, hold-to-arm start, and best / Ao5 / Ao12 statistics with a persistent solve history.",
+    "A built-in timer with hold-to-arm start, Best / Ao5 / Ao12 statistics, and a solve history saved in your browser.",
   "about.featureFavorites":
     "Favorites and mastered tracking, search from the command palette (Cmd/Ctrl+K), dark mode, and three interface languages. All preferences stay in your browser.",
   "about.learningHeading": "How to learn with CueCubes",
@@ -100,7 +100,7 @@ const en = {
     "On 3x3x3, follow CFOP in order: notation first, then F2L, OLL, and PLL. The other puzzles have their own paths. Ortega is the path for 2x2x2 and layer-by-layer is the path for Pyraminx. Megaminx uses a staged last layer, and 4x4x4 uses reduction plus parity. Start from the puzzle switcher in the sidebar.",
   "about.sourcesHeading": "Data sources and credits",
   "about.sourcesDescription":
-    "We curate algorithms from the Speedsolving Wiki and SpeedCubeDB, taking the first-listed algorithm per case and verifying it against the cubing.js puzzle model. All recognition text is original writing. The 3D playback and scrambles use cubing.js under the MPL-2.0 license.",
+    "We curate algorithms from the Speedsolving Wiki and SpeedCubeDB, taking the first-listed algorithm per case and verifying it against the cubing.js puzzle model. All recognition text is original writing. The 3D playback and primary scrambles use cubing.js under the MPL-2.0 license, with a local random-move fallback for scrambles.",
   "about.licenseDescription":
     "CueCubes is released under the PolyForm Noncommercial License 1.0.0, free for personal and noncommercial use. Copyright © 2026 CueCubes contributors.",
   "about.contributeHeading": "Contribute",
@@ -164,11 +164,30 @@ const en = {
   "timer.ariaStop": "Stop timer",
   "timer.aboutHeading": "How the timer works",
   "timer.aboutHow":
-    "Hold the spacebar (or press and hold the pad) until the timer arms, then release to start. Press space or tap again to stop. A fresh WCA-format scramble is generated for the selected puzzle after every solve, and the 3D preview shows the cube in its scrambled state.",
+    "Hold space or press and hold the pad until the timer arms, then release to start. Press space or tap again to stop. Timing covers the solve only; there is no 15-second inspection phase.",
+  "timer.aboutScramble":
+    "Scrambles are generated locally. The timer asks cubing.js for a random-state scramble and falls back to its own random-move generator if the library cannot load.",
   "timer.aboutStats":
-    "Best is your fastest recorded solve. Ao5 and ao12 are trimmed averages of your last 5 and 12 solves, with the fastest and slowest times removed.",
+    "Best is your fastest solve for the active puzzle. Ao5 drops the fastest and slowest of your last 5 solves and averages the other 3. Ao12 does the same with your last 12 solves, averaging the remaining 10. A stat stays blank until enough solves are recorded.",
   "timer.aboutStorage":
-    "Solves and settings stay in this browser (local storage). Nothing is uploaded, and clearing site data removes your history.",
+    "Solve history and settings stay in this browser's local storage. Nothing is uploaded, and clearing site data removes your history.",
+  "timer.aboutLinksIntro":
+    "New to notation? Read the notation guide to decode each algorithm, or browse algorithms to find a case to practice.",
+  "timer.aboutNotationLink": "Read the notation guide",
+  "timer.aboutCatalogLink": "Browse algorithms",
+  "timer.faqHeading": "Timer questions",
+  "timer.faqHistoryQuestion": "Is my solve history permanent?",
+  "timer.faqHistoryAnswer":
+    "No. Solves stay in this browser only; clearing site data or switching devices starts an empty history.",
+  "timer.faqAverageQuestion": "Why are Ao5 and Ao12 blank?",
+  "timer.faqAverageAnswer":
+    "An average appears once you have enough solves for the active puzzle: 5 for Ao5 and 12 for Ao12.",
+  "timer.faqPuzzlesQuestion": "Which puzzles can I time?",
+  "timer.faqPuzzlesAnswer":
+    "3x3x3, 2x2x2, Pyraminx, Megaminx, and 4x4x4. Each puzzle keeps its own history, and you switch puzzles from the sidebar.",
+  "timer.faqScrambleQuestion": "Are these official WCA scrambles?",
+  "timer.faqScrambleAnswer":
+    "No. Random-state scrambles follow the WCA approach but are generated in your browser, not issued by WCA. Fallback scrambles are random-move sequences.",
   "search.palettePlaceholder": "Search algorithms, notation, pages…",
   "search.paletteDescription": "Search algorithms, notation, and pages.",
   "search.paletteTitle": "Command Palette",
@@ -302,7 +321,7 @@ const id: Record<MessageKey, string> = {
   "about.featureNotation":
     "Referensi notasi untuk setiap puzzle, dari gerakan wajah dan slice sampai wide dan inner-slice, masing-masing dijelaskan dengan demo 3D.",
   "about.featureTimer":
-    "Timer bawaan dengan scramble format WCA untuk puzzle terpilih, mulai dengan tahan-untuk-arm, dan statistik best / Ao5 / Ao12 dengan riwayat solve yang tersimpan.",
+    "Timer bawaan dengan mulai tahan-untuk-arm, statistik Best / Ao5 / Ao12, dan riwayat solve yang tersimpan di browser.",
   "about.featureFavorites":
     "Pelacakan favorit dan mastered, pencarian lewat palet perintah (Cmd/Ctrl+K), mode gelap, dan tiga bahasa antarmuka. Semua preferensi tetap di browsermu.",
   "about.learningHeading": "Cara belajar dengan CueCubes",
@@ -310,7 +329,7 @@ const id: Record<MessageKey, string> = {
     "Di 3x3x3, ikuti CFOP secara berurutan: notasi dulu, lalu F2L, OLL, dan PLL. Puzzle lain punya jalurnya sendiri. Ortega untuk 2x2x2 dan layer-by-layer untuk Pyraminx. Megaminx memakai last layer bertahap, sedangkan 4x4x4 memakai reduksi plus parity. Mulai dari pengalih puzzle di sidebar.",
   "about.sourcesHeading": "Sumber data dan kredit",
   "about.sourcesDescription":
-    "Kami mengkurasi algoritma dari Speedsolving Wiki dan SpeedCubeDB, memakai algoritma pertama per kasus yang terverifikasi melawan model puzzle cubing.js. Semua teks recognition adalah tulisan asli. Playback 3D dan scramble memakai cubing.js dengan lisensi MPL-2.0.",
+    "Kami mengkurasi algoritma dari Speedsolving Wiki dan SpeedCubeDB, memakai algoritma pertama per kasus yang terverifikasi melawan model puzzle cubing.js. Semua teks recognition adalah tulisan asli. Playback 3D dan scramble utama memakai cubing.js dengan lisensi MPL-2.0, dengan fallback random-move lokal untuk scramble.",
   "about.licenseDescription":
     "CueCubes dirilis dengan PolyForm Noncommercial License 1.0.0, gratis untuk penggunaan pribadi dan nonkomersial. Copyright © 2026 kontributor CueCubes.",
   "about.contributeHeading": "Berkontribusi",
@@ -375,11 +394,30 @@ const id: Record<MessageKey, string> = {
   "timer.ariaStop": "Hentikan timer",
   "timer.aboutHeading": "Cara kerja timer",
   "timer.aboutHow":
-    "Tahan spacebar (atau tekan dan tahan pad) sampai timer armed, lalu lepas untuk mulai. Tekan space atau ketuk lagi untuk berhenti. Scramble baru berformat WCA dibuat untuk puzzle yang dipilih setelah setiap solve, dan preview 3D menampilkan kubus dalam keadaan teracak.",
+    "Tahan space atau tekan dan tahan pad sampai timer armed, lalu lepas untuk mulai. Tekan space atau ketuk lagi untuk berhenti. Waktu yang diukur hanya solve-nya; tidak ada fase inspeksi 15 detik.",
+  "timer.aboutScramble":
+    "Scramble dibuat secara lokal. Timer meminta scramble random-state ke cubing.js dan memakai generator random-move lokal sebagai fallback kalau library gagal dimuat.",
   "timer.aboutStats":
-    "Terbaik adalah solve tercepat yang tercatat. Ao5 dan ao12 adalah rata-rata terpangkas dari 5 dan 12 solve terakhir, dengan waktu tercepat dan terlambat dibuang.",
+    "Best adalah solve tercepat untuk puzzle aktif. Ao5 membuang yang tercepat dan terlambat dari 5 solve terakhir, lalu merata-ratakan 3 sisanya. Ao12 melakukan hal yang sama dengan 12 solve terakhir dan merata-ratakan 10 sisanya. Statistik tetap kosong sampai solve-nya cukup.",
   "timer.aboutStorage":
-    "Solve dan pengaturan tersimpan hanya di browser ini (penyimpanan lokal). Tidak ada yang diunggah, dan menghapus data situs akan menghapus riwayatmu.",
+    "Riwayat solve dan pengaturan tersimpan di local storage browser ini. Tidak ada yang diunggah, dan menghapus data situs akan menghapus riwayatmu.",
+  "timer.aboutLinksIntro":
+    "Baru mengenal notasi? Baca panduan notasi untuk memahami setiap algoritma, atau jelajahi algoritma untuk mencari kasus yang mau dilatih.",
+  "timer.aboutNotationLink": "Baca panduan notasi",
+  "timer.aboutCatalogLink": "Jelajahi algoritma",
+  "timer.faqHeading": "Pertanyaan seputar timer",
+  "timer.faqHistoryQuestion": "Apakah riwayat solve saya tersimpan permanen?",
+  "timer.faqHistoryAnswer":
+    "Tidak. Solve hanya tersimpan di browser ini; menghapus data situs atau berpindah perangkat akan memulai riwayat kosong.",
+  "timer.faqAverageQuestion": "Kenapa Ao5 dan Ao12 kosong?",
+  "timer.faqAverageAnswer":
+    "Rata-rata baru muncul setelah solve untuk puzzle aktif cukup: 5 untuk Ao5 dan 12 untuk Ao12.",
+  "timer.faqPuzzlesQuestion": "Puzzle apa saja yang didukung timer?",
+  "timer.faqPuzzlesAnswer":
+    "3x3x3, 2x2x2, Pyraminx, Megaminx, dan 4x4x4. Tiap puzzle punya riwayat sendiri, dan puzzle diganti lewat sidebar.",
+  "timer.faqScrambleQuestion": "Apakah ini scramble resmi WCA?",
+  "timer.faqScrambleAnswer":
+    "Bukan. Scramble random-state memakai pendekatan yang sama dengan event WCA, tetapi dibuat di browsermu dan bukan terbitan WCA. Scramble fallback berupa rangkaian random-move.",
   "search.palettePlaceholder": "Cari algoritma, notasi, halaman…",
   "search.paletteDescription": "Cari algoritma, notasi, dan halaman.",
   "search.paletteTitle": "Palet perintah",
@@ -505,7 +543,7 @@ const jv: Record<MessageKey, string> = {
   "about.featureNotation":
     "Referensi notasi kanggo saben puzzle, saka gerakan wajah lan slice nganti wide lan inner-slice, saben-saben dijlentrehake nganggo demo 3D.",
   "about.featureTimer":
-    "Timer bawaan kanthi scramble format WCA kanggo puzzle sing dipilih, miwiti karo tahan-kanggo-arm, lan statistik best / Ao5 / Ao12 kanthi riwayat solve sing kesimpen.",
+    "Timer bawaan kanthi miwiti tahan-kanggo-arm, statistik Best / Ao5 / Ao12, lan riwayat solve sing kesimpen ing browser.",
   "about.featureFavorites":
     "Pelacakan favorit lan mastered, panelusuran liwat palet prentah (Cmd/Ctrl+K), mode peteng, lan telung basa antarmuka. Kabeh pilihan tetep ing browsermu.",
   "about.learningHeading": "Carane sinau nganggo CueCubes",
@@ -513,7 +551,7 @@ const jv: Record<MessageKey, string> = {
     "Ing 3x3x3, melu CFOP kanthi urutan: notasi dhisik, banjur F2L, OLL, lan PLL. Puzzle liyane nduweni dalane dhewe. Ortega kanggo 2x2x2 lan layer-by-layer kanggo Pyraminx. Megaminx nganggo last layer bertahap, dene 4x4x4 nganggo reduksi plus parity. Awitna saka pangalih puzzle ing sidebar.",
   "about.sourcesHeading": "Sumber data lan kredit",
   "about.sourcesDescription":
-    "Kita ngkurasi algoritma saka Speedsolving Wiki lan SpeedCubeDB, nganggo algoritma pisanan saben kasus sing diverifikasi nglawan model puzzle cubing.js. Kabeh teks recognition iku tulisan asli. Playback 3D lan scramble nganggo cubing.js kanthi lisensi MPL-2.0.",
+    "Kita ngkurasi algoritma saka Speedsolving Wiki lan SpeedCubeDB, nganggo algoritma pisanan saben kasus sing diverifikasi nglawan model puzzle cubing.js. Kabeh teks recognition iku tulisan asli. Playback 3D lan scramble utama nganggo cubing.js kanthi lisensi MPL-2.0, kanthi fallback random-move lokal kanggo scramble.",
   "about.licenseDescription":
     "CueCubes dirilis nganggo PolyForm Noncommercial License 1.0.0, gratis kanggo panggunaan pribadi lan nonkomersial. Copyright © 2026 kontributor CueCubes.",
   "about.contributeHeading": "Nyumbang",
@@ -577,11 +615,30 @@ const jv: Record<MessageKey, string> = {
   "timer.ariaStop": "Mungkasi timer",
   "timer.aboutHeading": "Carane timer iki mlaku",
   "timer.aboutHow":
-    "Tahana spacebar (utawa penceten lan tahana pad) nganti timere armed, banjur culna kanggo miwiti. Pencet space utawa ndemok maneh kanggo mungkasi. Scramble format WCA anyar digawe kanggo puzzle sing dipilih sawise saben solve, lan preview 3D nuduhake kubus ing kahanan wis diacak.",
+    "Tahana space utawa penceten lan tahana pad nganti timere armed, banjur culna kanggo miwiti. Pencet space utawa ndemok maneh kanggo mungkasi. Sing diukur mung solve-ne; ora ana fase inspeksi 15 detik.",
+  "timer.aboutScramble":
+    "Scramble digawe sacara lokal. Timer njaluk scramble random-state menyang cubing.js lan nganggo generator random-move lokal minangka fallback yen library gagal dimuat.",
   "timer.aboutStats":
-    "Tercepat yaiku solve paling cepet sing kacathet. Ao5 lan ao12 yaiku rata-rata sing dipangkas saka 5 lan 12 solve pungkasan, karo wektu paling cepet lan paling suwe dibuwang.",
+    "Best yaiku solve paling cepet kanggo puzzle aktif. Ao5 mbuwang sing paling cepet lan paling suwe saka 5 solve pungkasan, banjur ngitung rata-rata 3 sisane. Ao12 nindakake bab sing padha karo 12 solve pungkasan lan ngitung rata-rata 10 sisane. Statistik isih kosong nganti solve-ne cukup.",
   "timer.aboutStorage":
-    "Solve lan pengaturan mung disimpen ing browser iki (panyimpenan lokal). Ora ana sing diunggah, lan mbusak data situs bakal mbusak riwayatmu.",
+    "Riwayat solve lan setelan kesimpen ing local storage browser iki. Ora ana sing diunggah, lan mbusak data situs bakal mbusak riwayatmu.",
+  "timer.aboutLinksIntro":
+    "Lagi sinau notasi? Wacanen pandhuan notasi kanggo mangerteni saben algoritma, utawa jelajahna algoritma kanggo golek kasus sing arep dilatih.",
+  "timer.aboutNotationLink": "Waca pandhuan notasi",
+  "timer.aboutCatalogLink": "Jelajahna algoritma",
+  "timer.faqHeading": "Pitakonan babagan timer",
+  "timer.faqHistoryQuestion": "Apa riwayat solve-ku kesimpen permanen?",
+  "timer.faqHistoryAnswer":
+    "Ora. Solve mung kesimpen ing browser iki; mbusak data situs utawa pindhah piranti bakal miwiti riwayat kosong.",
+  "timer.faqAverageQuestion": "Kenapa Ao5 lan Ao12 kosong?",
+  "timer.faqAverageAnswer":
+    "Rata-rata anyar katon yen solve kanggo puzzle aktif wis cukup: 5 kanggo Ao5 lan 12 kanggo Ao12.",
+  "timer.faqPuzzlesQuestion": "Puzzle apa wae sing didhukung timer?",
+  "timer.faqPuzzlesAnswer":
+    "3x3x3, 2x2x2, Pyraminx, Megaminx, lan 4x4x4. Saben puzzle nduweni riwayat dhewe, lan puzzle diganti liwat sidebar.",
+  "timer.faqScrambleQuestion": "Apa iki scramble resmi WCA?",
+  "timer.faqScrambleAnswer":
+    "Ora. Scramble random-state nganggo pendekatan sing padha karo event WCA, nanging digawe ing browsermu lan dudu terbitan WCA. Scramble fallback awujud rangkaian random-move.",
   "search.palettePlaceholder": "Goleki algoritma, notasi, kaca…",
   "search.paletteDescription": "Goleki algoritma, notasi, lan kaca.",
   "search.paletteTitle": "Palet perintah",
