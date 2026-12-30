@@ -133,7 +133,11 @@ const en = {
   "timer.scrambleLabel": "Scramble",
   "timer.statBest": "Best",
   "timer.statAo5": "Ao5",
+  "timer.statAo5Tooltip":
+    "Average of 5: drop the fastest and slowest solve, then average the other 3.",
   "timer.statAo12": "Ao12",
+  "timer.statAo12Tooltip":
+    "Average of 12: drop the fastest and slowest solve, then average the other 10.",
   "timer.statSolves": "Solves",
   "timer.newScramble": "New scramble",
   "timer.solveHistoryLabel": "Solve history",
@@ -155,9 +159,9 @@ const en = {
   "timer.aboutHow":
     "Hold space (or press and hold the pad) until the timer is ready, then release to start. Press space or tap again to stop. The clock runs only while you solve, with no inspection countdown.",
   "timer.aboutScramble":
-    "Each solve starts with a scramble generated in your browser for the selected puzzle. Scrambles are for practice and are not official WCA scrambles.",
+    "Each solve starts with a scramble generated in your browser for the selected puzzle. Scrambles are for practice and are not official World Cube Association (WCA) scrambles.",
   "timer.aboutStats":
-    "Best is your fastest solve for the active puzzle. Ao5 takes your last 5 solves, drops the fastest and slowest, and averages the other 3. Ao12 does the same with 12 solves. A stat stays blank until enough solves are recorded.",
+    "Best is your fastest solve for the active puzzle. Ao5 (average of 5) takes your last 5 solves, drops the fastest and slowest, and averages the other 3. Ao12 (average of 12) does the same with 12 solves. A stat stays blank until enough solves are recorded.",
   "timer.aboutStorage":
     "Solves and settings stay in this browser. Nothing is uploaded, and clearing site data removes them.",
   "timer.aboutLinksIntro":
@@ -173,9 +177,9 @@ const en = {
   "timer.faqPuzzlesQuestion": "Which puzzles can I time?",
   "timer.faqPuzzlesAnswer":
     "3x3x3, 2x2x2, Pyraminx, Megaminx, and 4x4x4. Each puzzle keeps its own history, and you switch puzzles from the sidebar.",
-  "timer.faqScrambleQuestion": "Are these official WCA scrambles?",
+  "timer.faqScrambleQuestion": "Are these official competition scrambles?",
   "timer.faqScrambleAnswer":
-    "No. Scrambles are generated in your browser for practice and are not issued by WCA.",
+    "No. Scrambles are generated in your browser for practice and are not issued by the World Cube Association (WCA).",
   "search.palettePlaceholder": "Search algorithms, notation, pages…",
   "search.paletteDescription": "Search algorithms, notation, and pages.",
   "search.paletteTitle": "Command Palette",
@@ -351,7 +355,11 @@ const id: Record<MessageKey, string> = {
   "timer.scrambleLabel": "Scramble",
   "timer.statBest": "Terbaik",
   "timer.statAo5": "Ao5",
+  "timer.statAo5Tooltip":
+    "Rata-rata 5 solve: buang yang tercepat dan terlambat, lalu rata-ratakan 3 sisanya.",
   "timer.statAo12": "Ao12",
+  "timer.statAo12Tooltip":
+    "Rata-rata 12 solve: buang yang tercepat dan terlambat, lalu rata-ratakan 10 sisanya.",
   "timer.statSolves": "Solve",
   "timer.newScramble": "Scramble baru",
   "timer.solveHistoryLabel": "Riwayat solve",
@@ -373,9 +381,9 @@ const id: Record<MessageKey, string> = {
   "timer.aboutHow":
     "Tahan space (atau tekan dan tahan pad) sampai timer siap, lalu lepas untuk mulai. Tekan space atau ketuk lagi untuk berhenti. Waktu hanya berjalan selama solve, tanpa hitung mundur inspeksi.",
   "timer.aboutScramble":
-    "Setiap solve dimulai dengan scramble yang dibuat di browsermu untuk puzzle yang dipilih. Scramble ini untuk latihan dan bukan scramble resmi WCA.",
+    "Setiap solve dimulai dengan scramble yang dibuat di browsermu untuk puzzle yang dipilih. Scramble ini untuk latihan dan bukan scramble resmi World Cube Association (WCA).",
   "timer.aboutStats":
-    "Best adalah solve tercepat untuk puzzle aktif. Ao5 mengambil 5 solve terakhir, membuang yang tercepat dan terlambat, lalu merata-ratakan 3 sisanya. Ao12 melakukan hal yang sama dengan 12 solve. Statistik tetap kosong sampai solve-nya cukup.",
+    "Best adalah solve tercepat untuk puzzle aktif. Ao5 (rata-rata 5 solve) mengambil 5 solve terakhir, membuang yang tercepat dan terlambat, lalu merata-ratakan 3 sisanya. Ao12 (rata-rata 12 solve) melakukan hal yang sama dengan 12 solve. Statistik tetap kosong sampai solve-nya cukup.",
   "timer.aboutStorage":
     "Solve dan pengaturan tersimpan di browser ini. Tidak ada yang diunggah, dan menghapus data situs akan menghapusnya.",
   "timer.aboutLinksIntro":
@@ -391,9 +399,9 @@ const id: Record<MessageKey, string> = {
   "timer.faqPuzzlesQuestion": "Puzzle apa saja yang didukung timer?",
   "timer.faqPuzzlesAnswer":
     "3x3x3, 2x2x2, Pyraminx, Megaminx, dan 4x4x4. Tiap puzzle punya riwayat sendiri, dan puzzle diganti lewat sidebar.",
-  "timer.faqScrambleQuestion": "Apakah ini scramble resmi WCA?",
+  "timer.faqScrambleQuestion": "Apakah ini scramble resmi kompetisi?",
   "timer.faqScrambleAnswer":
-    "Bukan. Scramble dibuat di browsermu untuk latihan dan bukan terbitan WCA.",
+    "Bukan. Scramble dibuat di browsermu untuk latihan dan bukan terbitan World Cube Association (WCA).",
   "search.palettePlaceholder": "Cari algoritma, notasi, halaman…",
   "search.paletteDescription": "Cari algoritma, notasi, dan halaman.",
   "search.paletteTitle": "Palet perintah",
@@ -559,7 +567,11 @@ const jv: Record<MessageKey, string> = {
   "timer.scrambleLabel": "Scramble",
   "timer.statBest": "Tercepat",
   "timer.statAo5": "Ao5",
+  "timer.statAo5Tooltip":
+    "Rata-rata 5 solve: buwang sing paling cepet lan paling suwe, banjur rata-rata 3 sisane.",
   "timer.statAo12": "Ao12",
+  "timer.statAo12Tooltip":
+    "Rata-rata 12 solve: buwang sing paling cepet lan paling suwe, banjur rata-rata 10 sisane.",
   "timer.statSolves": "Solve",
   "timer.newScramble": "Scramble anyar",
   "timer.solveHistoryLabel": "Riwayat solve",
@@ -581,9 +593,9 @@ const jv: Record<MessageKey, string> = {
   "timer.aboutHow":
     "Tahana space (utawa penceten lan tahana pad) nganti timer siap, banjur culna kanggo miwiti. Pencet space utawa ndemok maneh kanggo mungkasi. Wektu mung mlaku sajrone solve, tanpa hitung mundur inspeksi.",
   "timer.aboutScramble":
-    "Saben solve diwiwiti scramble sing digawe ing browsermu kanggo puzzle sing dipilih. Scramble iki kanggo latihan lan dudu scramble resmi WCA.",
+    "Saben solve diwiwiti scramble sing digawe ing browsermu kanggo puzzle sing dipilih. Scramble iki kanggo latihan lan dudu scramble resmi World Cube Association (WCA).",
   "timer.aboutStats":
-    "Best yaiku solve paling cepet kanggo puzzle aktif. Ao5 njupuk 5 solve pungkasan, mbuwang sing paling cepet lan paling suwe, banjur ngitung rata-rata 3 sisane. Ao12 nindakake bab sing padha karo 12 solve. Statistik isih kosong nganti solve-ne cukup.",
+    "Best yaiku solve paling cepet kanggo puzzle aktif. Ao5 (rata-rata 5 solve) njupuk 5 solve pungkasan, mbuwang sing paling cepet lan paling suwe, banjur ngitung rata-rata 3 sisane. Ao12 (rata-rata 12 solve) nindakake bab sing padha karo 12 solve. Statistik isih kosong nganti solve-ne cukup.",
   "timer.aboutStorage":
     "Solve lan setelan kesimpen ing browser iki. Ora ana sing diunggah, lan mbusak data situs bakal mbusak kabeh.",
   "timer.aboutLinksIntro":
@@ -599,9 +611,9 @@ const jv: Record<MessageKey, string> = {
   "timer.faqPuzzlesQuestion": "Puzzle apa wae sing didhukung timer?",
   "timer.faqPuzzlesAnswer":
     "3x3x3, 2x2x2, Pyraminx, Megaminx, lan 4x4x4. Saben puzzle nduweni riwayat dhewe, lan puzzle diganti liwat sidebar.",
-  "timer.faqScrambleQuestion": "Apa iki scramble resmi WCA?",
+  "timer.faqScrambleQuestion": "Apa iki scramble resmi kompetisi?",
   "timer.faqScrambleAnswer":
-    "Ora. Scramble digawe ing browsermu kanggo latihan lan dudu terbitan WCA.",
+    "Ora. Scramble digawe ing browsermu kanggo latihan lan dudu terbitan World Cube Association (WCA).",
   "search.palettePlaceholder": "Goleki algoritma, notasi, kaca…",
   "search.paletteDescription": "Goleki algoritma, notasi, lan kaca.",
   "search.paletteTitle": "Palet perintah",

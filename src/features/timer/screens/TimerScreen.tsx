@@ -105,8 +105,16 @@ export function TimerScreen({ sharedResultParam }: { sharedResultParam?: string 
   const formatStat = (value: number | null) => (value === null ? "—" : formatTime(value));
   const stats = [
     { label: t(language, "timer.statBest"), display: formatStat(bestMs) },
-    { label: t(language, "timer.statAo5"), display: formatStat(ao5Ms) },
-    { label: t(language, "timer.statAo12"), display: formatStat(ao12Ms) },
+    {
+      label: t(language, "timer.statAo5"),
+      display: formatStat(ao5Ms),
+      tooltip: t(language, "timer.statAo5Tooltip"),
+    },
+    {
+      label: t(language, "timer.statAo12"),
+      display: formatStat(ao12Ms),
+      tooltip: t(language, "timer.statAo12Tooltip"),
+    },
     { label: t(language, "timer.statSolves"), display: String(times.length) },
   ];
 
