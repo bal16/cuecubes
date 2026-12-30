@@ -27,6 +27,19 @@ const en = {
   "home.heroDescription":
     "Watch every move from any angle, step through notation one turn at a time, and drill the cases until they stick.",
   "home.heroTitle": "Learn algorithms with 3D playback",
+  "home.audienceHeading": "Who it is for",
+  "home.audienceText":
+    "CueCubes is for cubers learning notation and solving methods. It holds 343 algorithms across five puzzles and runs in the browser with no account or install.",
+  "home.aboutLink": "About CueCubes",
+  "home.howToStartHeading": "How to start",
+  "home.stepNotation": "Learn the notation symbols so each algorithm string makes sense.",
+  "home.stepPath": "Pick a path: F2L, OLL, then PLL on 3x3x3, or the method for another puzzle.",
+  "home.stepMastered":
+    "Open a case, step through it in 3D, and mark it mastered when you can recall it.",
+  "home.notationLink": "Read the notation guide",
+  "home.catalogLink": "Browse the 3x3x3 catalog",
+  "home.differenceText":
+    "Each case opens in a 3D viewer you can step through move by move, and the playground accepts your own sequences. Favorites and mastered flags stay in your browser. The timer keeps Best, Ao5, and Ao12 per puzzle.",
   "home.learningPathHeading": "Learning path",
   "home.morePuzzlesHeading": "More puzzles",
   "home.algorithmOfDayHeading": "Algorithm of the day",
@@ -223,6 +236,19 @@ const id: Record<MessageKey, string> = {
   "home.heroDescription":
     "Tonton setiap gerakan dari berbagai sudut, pelajari notasi satu per satu, dan latih kasus-kasusnya sampai melekat.",
   "home.heroTitle": "Pelajari algoritma dengan playback 3D",
+  "home.audienceHeading": "Untuk siapa ini",
+  "home.audienceText":
+    "CueCubes untuk cuber yang sedang belajar notasi dan metode penyelesaian. Isinya 343 algoritma di lima puzzle, dan semuanya berjalan di browser tanpa akun atau instalasi.",
+  "home.aboutLink": "Tentang CueCubes",
+  "home.howToStartHeading": "Cara memulai",
+  "home.stepNotation": "Pelajari simbol notasi supaya setiap rangkaian algoritma bisa dibaca.",
+  "home.stepPath": "Pilih jalur: F2L, OLL, lalu PLL di 3x3x3, atau metode untuk puzzle lain.",
+  "home.stepMastered":
+    "Buka sebuah kasus, telusuri gerakannya dalam 3D, lalu tandai mastered kalau sudah bisa mengingatnya.",
+  "home.notationLink": "Baca panduan notasi",
+  "home.catalogLink": "Jelajahi katalog 3x3x3",
+  "home.differenceText":
+    "Setiap kasus terbuka di viewer 3D yang bisa ditelusuri gerakan per gerakan, dan playground menerima rangkaianmu sendiri. Favorit dan tanda mastered tersimpan di browsermu. Timer mencatat Best, Ao5, dan Ao12 per puzzle.",
   "home.learningPathHeading": "Jalur belajar",
   "home.morePuzzlesHeading": "Puzzle lain",
   "home.algorithmOfDayHeading": "Algoritma hari ini",
@@ -412,6 +438,20 @@ const jv: Record<MessageKey, string> = {
   "home.heroDescription":
     "Delengen saben gerakan saka endi wae, sinau notasi siji-siji, lan latihanen kasus-kasuse nganti apal.",
   "home.heroTitle": "Sinau algoritma nganggo playback 3D",
+  "home.audienceHeading": "Kanggo sapa iki",
+  "home.audienceText":
+    "CueCubes kanggo cuber sing lagi sinau notasi lan metode ngrampungi kubus. Isine 343 algoritma ing limang puzzle, lan kabeh mlaku ing browser tanpa akun utawa instalasi.",
+  "home.aboutLink": "Babagan CueCubes",
+  "home.howToStartHeading": "Carane miwiti",
+  "home.stepNotation": "Sinau simbol notasi supaya saben rangkaian algoritma bisa diwaca.",
+  "home.stepPath":
+    "Pilih dalan: F2L, OLL, banjur PLL ing 3x3x3, utawa metode kanggo puzzle liyane.",
+  "home.stepMastered":
+    "Bukak siji kasus, telusuri gerakane ing 3D, banjur tandhani mastered yen wis bisa ngelingi.",
+  "home.notationLink": "Waca pandhuan notasi",
+  "home.catalogLink": "Jelajah katalog 3x3x3",
+  "home.differenceText":
+    "Saben kasus mbukak ing viewer 3D sing bisa ditelusuri gerakan siji-siji, lan playground nampa rangkaianmu dhewe. Favorit lan tandha mastered kesimpen ing browsermu. Timer nyathet Best, Ao5, lan Ao12 saben puzzle.",
   "home.learningPathHeading": "Dalan sinau",
   "home.morePuzzlesHeading": "Puzzle liyane",
   "home.algorithmOfDayHeading": "Algoritma dina iki",
